@@ -1,0 +1,450 @@
+/* Luis Fader Arte — motor de dibujo y páginas del sitio */
+(function () {
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const mk = (tag, attrs = {}) => { const n = document.createElementNS(SVGNS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ease = p => p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+  const flat = a => (a || []).flat(Infinity);
+  let uid = 0;
+
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* sin almacenamiento */ } }
+  };
+  const getLang = () => document.documentElement.dataset.lang || 'both';
+
+  // Texto bilingüe: bloque (T) y en línea (TI)
+  const T = o => typeof o === 'string' ? o : `<span class="es b" lang="es">${o.es}</span><span class="ru b" lang="ru">${o.ru}</span>`;
+  const TI = (es, ru) => `<span class="ti"><span class="es" lang="es">${es}</span><span class="sep"> · </span><span class="ru" lang="ru">${ru}</span></span>`;
+
+  // =====================================================================
+  // Pizarra: dibuja los pasos de una lección y anima el paso actual
+  // =====================================================================
+  class Board {
+    constructor(svg, opts = {}) { this.svg = svg; this.opts = opts; this.raf = 0; this.speed = 1; }
+
+    stop() { if (this.raf) cancelAnimationFrame(this.raf); this.raf = 0; }
+
+    erasedAt(steps, item, k, limit) {
+      for (let j = k + 1; j <= limit; j++) {
+        const er = steps[j - 1].erase;
+        if (!er) continue;
+        if (er.includes(item.kind) || (item.id && er.includes(item.id))) return j;
+      }
+      return 0;
+    }
+
+    mask(item) {
+      const key = (item.clip || '') + '|' + (item.minus || []).join('|');
+      if (this.masks.has(key)) return this.masks.get(key);
+      const id = 'lfm' + (++uid);
+      const m = mk('mask', { id, maskUnits: 'userSpaceOnUse', x: -100, y: -100, width: 1000, height: 800 });
+      m.append(item.clip ? mk('path', { d: item.clip, fill: '#fff' }) : mk('rect', { x: -100, y: -100, width: 1000, height: 800, fill: '#fff' }));
+      (item.minus || []).forEach(d => m.append(mk('path', { d, fill: '#000' })));
+      this.defs.append(m);
+      this.masks.set(key, id);
+      return id;
+    }
+
+    label(item) {
+      const t = mk('text', { x: item.x, y: item.y, 'text-anchor': item.anchor || 'middle', class: 'lbl' });
+      const txt = item.text;
+      if (typeof txt === 'string') {
+        const s = mk('tspan', { class: 'lbl-pt' }); s.textContent = txt; t.append(s); return t;
+      }
+      const lang = getLang();
+      const parts = lang === 'es' ? [['es', txt.es]] : lang === 'ru' ? [['ru', txt.ru]] : [['es', txt.es], ['ru', txt.ru]];
+      parts.forEach(([c, s], i) => {
+        const sp = mk('tspan', { x: item.x, dy: i ? 19 : 0, class: 'lbl-' + c }); sp.textContent = s; t.append(sp);
+      });
+      return t;
+    }
+
+    create(item, isCur) {
+      const kind = item.kind || 'main';
+      const isNew = isCur && /^(main|guide|hidden|dot)$/.test(kind) ? ' is-new' : '';
+      let n;
+      if (item.type === 'dot') n = mk('circle', { cx: item.x, cy: item.y, r: item.r || 5, class: 'dot' + isNew });
+      else if (item.type === 'label') n = this.label(item);
+      else if (item.type === 'fill') n = mk('path', { d: item.d, class: 'f f-' + kind, 'fill-rule': 'evenodd' });
+      else {
+        n = mk('path', { d: item.d, class: 's s-' + kind + (item.light ? ' light' : '') + isNew });
+        if (item.width) n.style.strokeWidth = item.width;
+      }
+      if (item.clip || item.minus) n.setAttribute('mask', `url(#${this.mask(item)})`);
+      return n;
+    }
+
+    prep(node, item) {
+      const kind = item.kind || 'main', type = item.type || 'path';
+      const e = { node, item, type, kind };
+      if (type === 'path') {
+        const len = node.getTotalLength() + 1;
+        e.len = len;
+        if (kind === 'hidden') {
+          // las líneas discontinuas se revelan con una máscara
+          const id = 'lfr' + (++uid);
+          const m = mk('mask', { id, maskUnits: 'userSpaceOnUse', x: -100, y: -100, width: 1000, height: 800 });
+          const rp = mk('path', { d: item.d, fill: 'none', stroke: '#fff', 'stroke-width': 12, 'stroke-linecap': 'round' });
+          rp.style.strokeDasharray = len + ' ' + len; rp.style.strokeDashoffset = len;
+          m.append(rp); this.defs.append(m);
+          node.setAttribute('mask', `url(#${id})`);
+          e.target = rp; e.reveal = true;
+        } else {
+          node.style.strokeDasharray = len + ' ' + len; node.style.strokeDashoffset = len;
+          e.target = node;
+        }
+        if (kind === 'hatch') { e.dur = 170; e.lag = 26; }
+        else if (kind === 'leader') { e.dur = 380; e.lag = 300; }
+        else { e.dur = clamp(len / 0.42, 380, 2600); e.lag = e.dur + 140; }
+        e.tip = /^(main|guide|hidden)$/.test(kind) && item.tip !== false;
+      } else {
+        node.style.opacity = 0;
+        e.dur = type === 'fill' ? 750 : type === 'dot' ? 280 : 450;
+        e.lag = e.dur + (type === 'label' ? 40 : 120);
+      }
+      return e;
+    }
+
+    render(lesson, stepIdx, { animate = false, onDone } = {}) {
+      this.stop();
+      const svg = this.svg;
+      svg.textContent = '';
+      this.defs = mk('defs'); this.masks = new Map();
+      svg.append(this.defs);
+      const root = mk('g', { class: 'drawing' });
+      svg.append(root);
+      const tip = mk('g', { class: 'tip' });
+      tip.append(mk('circle', { r: 11, class: 'tip-halo' }), mk('circle', { r: 4, class: 'tip-dot' }));
+      tip.style.display = 'none';
+
+      const steps = lesson.steps, timeline = [], erasing = [];
+      for (let k = 1; k <= stepIdx; k++) {
+        const isCur = k === stepIdx;
+        for (const item of flat(steps[k - 1].draw)) {
+          if (this.opts.labels === false && (item.type === 'label' || item.kind === 'leader')) continue;
+          const at = this.erasedAt(steps, item, k, stepIdx);
+          if (at && (at < stepIdx || !animate)) continue;
+          const node = this.create(item, isCur && animate);
+          root.append(node);
+          if (isCur && animate) timeline.push(this.prep(node, item));
+          if (at === stepIdx) erasing.push(node);
+        }
+      }
+      root.append(tip);
+      if (!animate) { onDone && onDone(); return; }
+
+      let t = erasing.length ? 480 : 90;
+      for (const e of timeline) { e.start = t; t += e.lag; }
+      const end = timeline.reduce((m, e) => Math.max(m, e.start + e.dur), erasing.length ? 450 : 0);
+
+      let last = performance.now(), el = 0;
+      const frame = now => {
+        el += (now - last) * this.speed; last = now;
+        erasing.forEach(n => { n.style.opacity = 1 - clamp(el / 420, 0, 1); });
+        let pt = null;
+        for (const e of timeline) {
+          const p = clamp((el - e.start) / e.dur, 0, 1), q = e.kind === 'hatch' ? p : ease(p);
+          if (e.type === 'path') e.target.style.strokeDashoffset = e.len * (1 - q);
+          else {
+            e.node.style.opacity = q;
+            if (e.type === 'dot') e.node.setAttribute('r', (e.item.r || 5) * (0.3 + 0.7 * q));
+          }
+          if (e.tip && p > 0 && p < 1) pt = e.node.getPointAtLength((e.len - 1) * q);
+        }
+        if (pt) { tip.style.display = ''; tip.setAttribute('transform', `translate(${pt.x} ${pt.y})`); }
+        else tip.style.display = 'none';
+        if (el >= end) {
+          this.raf = 0;
+          for (const e of timeline) {
+            if (e.type === 'path') {
+              if (e.reveal) e.node.removeAttribute('mask');
+              else { e.node.style.strokeDasharray = ''; e.node.style.strokeDashoffset = ''; }
+            } else e.node.style.opacity = '';
+          }
+          erasing.forEach(n => n.remove());
+          tip.style.display = 'none';
+          onDone && onDone();
+          return;
+        }
+        this.raf = requestAnimationFrame(frame);
+      };
+      this.raf = requestAnimationFrame(frame);
+    }
+  }
+
+  // =====================================================================
+  // Páginas
+  // =====================================================================
+  const app = $('#app');
+  let cleanup = [];
+  let onLang = null;
+
+  const lessonsOf = mid => LESSONS.filter(l => l.module === mid);
+  const boardSVG = (cls = 'board') => `<svg class="${cls}" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet" role="img"></svg>`;
+
+  function renderHome() {
+    document.title = 'Luis Fader Arte · Dibujo para principiantes';
+    const first = LESSONS[0];
+    app.innerHTML = `
+      <section class="hero">
+        <div class="hero-text">
+          <p class="kicker">${TI('Dibujo para principiantes', 'Рисунок для начинающих')}</p>
+          <h1 class="sig" aria-label="Luis Fader Arte">
+            <svg class="sig-svg" viewBox="0 0 560 170" aria-hidden="true">
+              <text x="6" y="118" class="sig-text">Luis Fader</text>
+              <path class="sig-line" d="M14 146 C150 128, 330 150, 548 122" />
+            </svg>
+            <span class="sig-sub">Arte</span>
+          </h1>
+          <p class="lead">${T({
+            es: 'Aprende a dibujar paso a paso. Cada vez que presionas el botón aparece una nueva línea, como en mi pizarra, pero puedes repetirla todas las veces que quieras.',
+            ru: 'Учись рисовать шаг за шагом. Каждое нажатие кнопки добавляет новую линию — как на моей доске, только повторять можно сколько угодно.'
+          })}</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#/leccion/${first.id}">${TI('Empezar', 'Начать')} <span aria-hidden="true">→</span></a>
+            <button class="btn btn-ghost" data-scroll="temas">${TI('Ver temas', 'Все темы')}</button>
+          </div>
+          <p class="materials"><span class="pencil" aria-hidden="true">✎</span> ${T({
+            es: 'Necesitas: lápices HB y 2B, goma y hojas blancas.',
+            ru: 'Понадобится: карандаши HB и 2B, ластик и белая бумага.'
+          })}</p>
+        </div>
+        <figure class="hero-board sheet">
+          ${boardSVG()}
+          <figcaption class="tape">${TI('Bodegón', 'Натюрморт')}</figcaption>
+        </figure>
+      </section>
+
+      <section class="how">
+        <h2 class="section-title">${TI('Cómo funciona', 'Как это работает')}</h2>
+        <ol class="how-list">
+          <li><span class="num">1</span><div>${T({ es: 'Elige una lección.', ru: 'Выбери урок.' })}</div></li>
+          <li><span class="num">2</span><div>${T({ es: 'Presiona «Siguiente» y mira cómo aparece cada línea, del punto A al punto B.', ru: 'Нажимай «Далее» и смотри, как появляется каждая линия — от точки A к точке B.' })}</div></li>
+          <li><span class="num">3</span><div>${T({ es: 'Repite cada paso en tu hoja, a tu ritmo.', ru: 'Повторяй каждый шаг на своём листе в своём темпе.' })}</div></li>
+        </ol>
+        <p class="teacher-tip">${T({
+          es: 'En clase: abre una lección, pulsa pantalla completa y avanza con las flechas, la barra espaciadora o el presentador.',
+          ru: 'На уроке: открой урок, включи полноэкранный режим и переключай шаги стрелками, пробелом или кликером.'
+        })}</p>
+      </section>
+
+      <section id="temas" class="modules">
+        ${MODULES.map(m => `
+          <div class="module">
+            <header class="module-head">
+              <span class="module-n">${m.n}</span>
+              <div>
+                <h2 class="module-title">${T(m.title)}</h2>
+                <p class="module-desc">${T(m.desc)}</p>
+              </div>
+            </header>
+            <div class="cards">
+              ${lessonsOf(m.id).map(l => `
+                <a class="card" href="#/leccion/${l.id}">
+                  <div class="thumb sheet" data-thumb="${l.id}">${boardSVG()}</div>
+                  <div class="card-body">
+                    <h3>${T(l.title)}</h3>
+                    <p class="card-meta">${TI(l.steps.length + ' pasos', l.steps.length + ' шагов')}</p>
+                  </div>
+                </a>`).join('')}
+            </div>
+          </div>`).join('')}
+        <div class="module module-soon">
+          <header class="module-head">
+            <span class="module-n">05</span>
+            <div>
+              <h2 class="module-title">${TI('Próximamente', 'Скоро')}</h2>
+              <p class="module-desc">${T({ es: 'Nuevos temas en camino.', ru: 'Новые темы уже в пути.' })}</p>
+            </div>
+          </header>
+        </div>
+      </section>
+
+      <section class="about">
+        <div class="about-mark" aria-hidden="true">LF</div>
+        <div>
+          <h2 class="section-title">${TI('Sobre mí', 'Обо мне')}</h2>
+          <p>${T({
+            es: 'Hola, soy Luis Fader. Hice este sitio para mis estudiantes: aquí puedes repetir cada ejercicio de la clase todas las veces que quieras, a tu ritmo, paso a paso. Toma un lápiz, una hoja y dibuja conmigo.',
+            ru: 'Привет, я Луис Фадер. Я сделал этот сайт для своих учеников: здесь можно повторить любое упражнение с урока столько раз, сколько нужно, в своём темпе, шаг за шагом. Возьми карандаш, лист бумаги — и рисуй вместе со мной.'
+          })}</p>
+          <p class="about-sign">Luis Fader</p>
+        </div>
+      </section>`;
+
+    // miniaturas: el dibujo terminado de cada lección
+    $$('[data-thumb]', app).forEach(el => {
+      const l = LESSONS.find(x => x.id === el.dataset.thumb);
+      new Board($('svg', el), { labels: false }).render(l, l.steps.length);
+    });
+
+    // dibujo animado de la portada
+    const demo = LESSONS.find(l => l.id === 'bodegon');
+    const hero = new Board($('.hero-board svg', app), { labels: false });
+    hero.speed = 1.7;
+    let k = 0, timer = 0, alive = true;
+    const play = () => {
+      if (!alive) return;
+      k = k >= demo.steps.length ? 1 : k + 1;
+      hero.render(demo, k, {
+        animate: true,
+        onDone: () => { timer = setTimeout(play, k === demo.steps.length ? 6000 : 700); }
+      });
+    };
+    timer = setTimeout(play, 500);
+    cleanup.push(() => { alive = false; clearTimeout(timer); hero.stop(); });
+
+    $$('[data-scroll]', app).forEach(b => b.addEventListener('click', () => {
+      document.getElementById(b.dataset.scroll).scrollIntoView({ behavior: 'smooth' });
+    }));
+  }
+
+  function renderLesson(id) {
+    const L = LESSONS.find(l => l.id === id);
+    if (!L) { location.hash = '#/'; return; }
+    const mod = MODULES.find(m => m.id === L.module);
+    const idx = LESSONS.indexOf(L), next = LESSONS[idx + 1], prev = LESSONS[idx - 1];
+    const n = L.steps.length;
+    document.title = `${L.title.es} · Luis Fader Arte`;
+
+    app.innerHTML = `
+      <nav class="crumbs">
+        <a href="#/">${TI('Inicio', 'Главная')}</a>
+        <span aria-hidden="true">/</span>
+        <span>${mod.n} · ${T(mod.title)}</span>
+      </nav>
+      <header class="lesson-head">
+        <h1>${T(L.title)}</h1>
+      </header>
+      <section class="player">
+        <div class="board-wrap sheet">
+          ${boardSVG()}
+          <button class="start-overlay" type="button">
+            <span class="play" aria-hidden="true">▶</span>
+            <span>${TI('Empezar', 'Начать')}</span>
+          </button>
+          <div class="board-tools">
+            <div class="speed" role="group" aria-label="Velocidad · Скорость">
+              ${[0.5, 1, 2].map(s => `<button type="button" data-speed="${s}">${s}×</button>`).join('')}
+            </div>
+            <button type="button" class="tool-btn" data-fs title="Pantalla completa · Во весь экран">⛶</button>
+          </div>
+        </div>
+        <aside class="panel">
+          <div class="progress"><span></span></div>
+          <p class="step-count"></p>
+          <div class="step-text" aria-live="polite"></div>
+          <div class="step-dots"></div>
+          <div class="controls">
+            <button type="button" class="btn btn-ghost" data-prev>← ${TI('Atrás', 'Назад')}</button>
+            <button type="button" class="btn btn-ghost icon" data-repeat title="Repetir · Повторить">↻</button>
+            <button type="button" class="btn btn-primary" data-next></button>
+          </div>
+          <p class="kbd-hint">${TI('Flechas o espacio para avanzar', 'Стрелки или пробел — следующий шаг')}</p>
+        </aside>
+      </section>
+      <nav class="lesson-nav">
+        ${prev ? `<a href="#/leccion/${prev.id}">← ${T(prev.title)}</a>` : '<span></span>'}
+        ${next ? `<a href="#/leccion/${next.id}">${T(next.title)} →</a>` : '<span></span>'}
+      </nav>`;
+
+    const player = $('.player', app);
+    const board = new Board($('.board-wrap svg', app));
+    board.speed = parseFloat(store.get('lfa-speed', '1')) || 1;
+    let step = 0;
+
+    const dots = $('.step-dots', app);
+    dots.innerHTML = L.steps.map((_, i) => `<button type="button" aria-label="${i + 1}">${i + 1}</button>`).join('');
+    $$('button', dots).forEach((b, i) => b.addEventListener('click', () => go(i + 1)));
+
+    function panel() {
+      $('.progress span', app).style.width = (step / n * 100) + '%';
+      $('.step-count', app).innerHTML = step === 0
+        ? TI('Introducción', 'Введение')
+        : TI(`Paso ${step} de ${n}`, `Шаг ${step} из ${n}`);
+      const text = step === 0 ? L.intro : L.steps[step - 1].t;
+      const done = step === n ? `<p class="done">${T({ es: '¡Muy bien! Ahora dibújalo tú en tu hoja.', ru: 'Отлично! Теперь нарисуй это сам на своём листе.' })}</p>` : '';
+      const box = $('.step-text', app);
+      box.innerHTML = `<p>${T(text)}</p>${done}`;
+      box.classList.remove('fade'); void box.offsetWidth; box.classList.add('fade');
+      $$('button', dots).forEach((b, i) => {
+        b.classList.toggle('on', i + 1 === step);
+        b.classList.toggle('seen', i + 1 < step);
+      });
+      $('[data-prev]', app).disabled = step === 0;
+      $('[data-repeat]', app).disabled = step === 0;
+      const nb = $('[data-next]', app);
+      if (step === 0) nb.innerHTML = `${TI('Empezar', 'Начать')} →`;
+      else if (step < n) nb.innerHTML = `${TI('Siguiente', 'Далее')} →`;
+      else if (next) nb.innerHTML = `${TI('Siguiente lección', 'Следующий урок')} →`;
+      else nb.innerHTML = `${TI('Volver al inicio', 'На главную')}`;
+      $('.start-overlay', app).hidden = step !== 0;
+      $$('[data-speed]', app).forEach(b => b.classList.toggle('on', parseFloat(b.dataset.speed) === board.speed));
+    }
+
+    function go(s, animate = true) {
+      step = clamp(s, 0, n);
+      board.render(L, step, { animate: animate && step > 0 });
+      panel();
+    }
+    function forward() {
+      if (step < n) go(step + 1);
+      else location.hash = next ? `#/leccion/${next.id}` : '#/';
+    }
+
+    $('[data-next]', app).addEventListener('click', forward);
+    $('[data-prev]', app).addEventListener('click', () => go(step - 1, false));
+    $('[data-repeat]', app).addEventListener('click', () => go(step));
+    $('.start-overlay', app).addEventListener('click', () => go(1));
+    $('.board-wrap svg', app).addEventListener('click', () => { if (step > 0 && step < n) go(step + 1); });
+    $$('[data-speed]', app).forEach(b => b.addEventListener('click', () => {
+      board.speed = parseFloat(b.dataset.speed); store.set('lfa-speed', board.speed); panel();
+    }));
+    $('[data-fs]', app).addEventListener('click', () => toggleFullscreen(player));
+
+    const onKey = e => {
+      if (e.target.closest('input, textarea')) return;
+      if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); forward(); }
+      else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(step - 1, false); }
+      else if (e.key === 'r' || e.key === 'R') go(step);
+      else if (e.key === 'f' || e.key === 'F') toggleFullscreen(player);
+    };
+    document.addEventListener('keydown', onKey);
+    onLang = () => board.render(L, step);
+    cleanup.push(() => { document.removeEventListener('keydown', onKey); board.stop(); onLang = null; });
+
+    go(0, false);
+  }
+
+  function toggleFullscreen(el) {
+    const fs = document.fullscreenElement || document.webkitFullscreenElement;
+    if (fs) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+    else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+  }
+
+  // =====================================================================
+  // Idioma y rutas
+  // =====================================================================
+  function setLang(l) {
+    document.documentElement.dataset.lang = l;
+    store.set('lfa-lang', l);
+    $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+    if (onLang) onLang();
+  }
+  $$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  setLang(store.get('lfa-lang', 'both'));
+
+  function route() {
+    cleanup.forEach(f => f()); cleanup = [];
+    const h = location.hash.slice(1) || '/';
+    const m = h.match(/^\/leccion\/([\w-]+)/);
+    if (m) renderLesson(m[1]); else renderHome();
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();

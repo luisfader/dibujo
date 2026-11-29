@@ -1,0 +1,55 @@
+# Luis Fader Arte
+
+Sitio para aprender a dibujar paso a paso, para principiantes, en español y ruso.
+Cada vez que se presiona **Siguiente** aparece una nueva línea, animada del punto A al punto B.
+
+Сайт для обучения рисунку шаг за шагом для начинающих, на испанском и русском языках.
+
+## Temas
+
+| Módulo | Lecciones |
+|---|---|
+| 01 · Formas | La línea · Del cuadrado al cubo · El círculo y la esfera · El cilindro |
+| 02 · Teoría | Luz y sombra · Perspectiva con un punto de fuga · Composición: la regla de los tercios |
+| 03 · Figura y fondo | ¿Qué es figura y fondo? · El jarrón de Rubin |
+| 04 · Naturaleza muerta | La manzana · Bodegón: jarra y manzana |
+
+## Uso en clase
+
+- **→**, **espacio**, **PageDown** o el presentador (clicker): siguiente paso
+- **←**: paso anterior · **R**: repetir el paso · **F**: pantalla completa
+- Hacer clic en el dibujo también avanza.
+- Velocidad: 0.5×, 1× o 2×. Idioma: ES + RU, solo ES o solo RU.
+
+## Ver el sitio
+
+Es un sitio estático, sin instalación: basta con abrir `index.html` en el navegador.
+Para publicarlo gratis: en GitHub, **Settings → Pages → Deploy from a branch → `main` / root**.
+
+## Añadir una lección
+
+Las lecciones están en `js/lessons.js`. El lienzo mide 800 × 600. Cada lección tiene pasos; cada paso tiene:
+
+```js
+{
+  t: { es: 'Texto en español', ru: 'Текст на русском' },
+  draw: [
+    line(100, 100, 500, 100),                    // línea firme (se dibuja de A a B)
+    circle(300, 300, 80, { kind: 'guide' }),      // línea guía (suave)
+    line(0, 0, 50, 50, { kind: 'hidden' }),       // arista oculta (discontinua)
+    hatch([x0, y0, x1, y1], 6, 45, { clip: d }),  // rayado recortado a una forma
+    dot(100, 100), label(100, 80, 'A')            // punto y etiqueta
+  ],
+  erase: ['guide']                                // borra las guías de pasos anteriores
+}
+```
+
+Las líneas nuevas aparecen en color terracota y pasan a grafito en el paso siguiente.
+
+## Archivos
+
+- `index.html`: página
+- `css/styles.css`: estilo
+- `js/geometry.js`: formas (líneas, elipses, rayados, sombras)
+- `js/lessons.js`: contenido de las lecciones
+- `js/app.js`: animación, navegación e idiomas
