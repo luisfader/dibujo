@@ -336,8 +336,11 @@
         : TI(`Paso ${step} de ${n}`, `Шаг ${step} из ${n}`);
       const text = step === 0 ? L.intro : L.steps[step - 1].t;
       const done = step === n ? `<p class="done">${T({ es: '¡Muy bien! Ahora dibújalo tú en tu hoja.', ru: 'Отлично! Теперь нарисуйте это сами на своём листе.' })}</p>` : '';
+      const reference = L.reference && (step === 0 || step === n)
+        ? `<p><a href="${L.reference}" target="_blank" rel="noopener">${TI('Ver retrato de referencia', 'Открыть портрет-образец')} ↗</a></p>`
+        : '';
       const box = $('.step-text', app);
-      box.innerHTML = `<p>${T(text)}</p>${done}`;
+      box.innerHTML = `<p>${T(text)}</p>${done}${reference}`;
       box.classList.remove('fade'); void box.offsetWidth; box.classList.add('fade');
       $$('button', dots).forEach((b, i) => {
         b.classList.toggle('on', i + 1 === step);
