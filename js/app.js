@@ -70,7 +70,7 @@
       else if (item.type === 'label') n = this.label(item);
       else if (item.type === 'fill') n = mk('path', { d: item.d, class: 'f f-' + kind, 'fill-rule': 'evenodd' });
       else {
-        n = mk('path', { d: item.d, class: 's s-' + kind + (item.light ? ' light' : '') + isNew });
+        n = mk('path', { d: item.d, class: 's s-' + kind + (item.light ? ' light' : '') + (item.dark ? ' dark' : '') + isNew });
         if (item.width) n.style.strokeWidth = item.width;
       }
       if (item.clip || item.minus) n.setAttribute('mask', `url(#${this.mask(item)})`);

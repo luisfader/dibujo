@@ -21,6 +21,14 @@
     const ns = Array.from({ length: oct }, (_, k) => noise1(seed * 7 + k * 31));
     return x => { let a = 0, amp = 1, fr = 1, nm = 0; ns.forEach(n => { a += amp * (n(x * fr) - .5); nm += amp; amp *= .5; fr *= 2.03; }); return 2 * a / nm; };
   }
+  function noise2(seed) {
+    const h = (i, j) => { let n = (Math.imul(i, 374761393) + Math.imul(j, 668265263) + Math.imul(seed, 982451653)) | 0; n = Math.imul(n ^ (n >>> 13), 1274126177); n ^= n >>> 16; return (n >>> 0) / 4294967296; };
+    return (x, y) => {
+      const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
+      const a = h(i, j), b = h(i + 1, j), c = h(i, j + 1), d = h(i + 1, j + 1);
+      return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+    };
+  }
   const plD = pts => 'M' + pts.map(P).join(' L');
   const sample = (x0, x1, step, fn) => { const o = []; for (let x = x0; x <= x1 + 1e-6; x += step) o.push([x, fn(x)]); return o; };
   const closeTo = (pts, y) => polyD(pts.concat([[pts[pts.length - 1][0], y], [pts[0][0], y]]));
@@ -73,7 +81,7 @@
     const sp = o.spacing || 5, st = o.step || 3, out = [];
     for (let off = -Rr; off <= Rr; off += sp * (.75 + .5 * r())) {
       const a = ((o.angle ?? 45) + (r() - .5) * (o.ajit ?? 5)) * Math.PI / 180, dx = Math.cos(a), dy = Math.sin(a);
-      const px = cx - dy * off, py = cy + dx * off, thr = r();
+      const px = cx - dy * off, py = cy + dx * off, thr = o.thr ?? r();
       const pts = []; for (let t = -Rr; t <= Rr; t += st) pts.push([px + dx * t, py + dy * t]);
       const okw = o.weight ? (x, y) => ok(x, y) && o.weight(x, y) > thr : ok;
       const maxN = o.maxLen ? Math.max(2, Math.round(o.maxLen / st)) : 1e9;
@@ -83,7 +91,7 @@
           const s = run.slice(i, i + len + 1);
           i += len + (maxN > 1e8 ? 0 : 1 + Math.floor(r() * maxN * .5));
           if (s.length < 2) continue;
-          out.push(path(`M${P(s[0])} L${P(s[s.length - 1])}`, { kind: 'hatch', light: o.light, width: o.width }));
+          out.push(path(`M${P(s[0])} L${P(s[s.length - 1])}`, { kind: 'hatch', light: o.light, dark: o.dark, width: o.width }));
         }
       }
     }
@@ -132,7 +140,7 @@
         const w = h * .32 * Math.pow(t, .95) * (.78 + .44 * r()) + 4, dr = w * (.16 + .14 * r());
         const S = [x + sg * 1.5, y - 2], E = [x + sg * w, y + dr], C = [x + sg * w * .55, y + dr * 1.2 + 2];
         const H = [E[0] + sg * 2.5, E[1] - 2.5];
-        branches.push(path(`M${P(S)} Q${P(C)} ${P(E)} L${P(H)}`, { width: 1.25, dur: 150, tip: false }));
+        branches.push(path(`M${P(S)} Q${P(C)} ${P(E)} L${P(H)}`, { width: 1.6, dur: 150, tip: false }));
         (sg < 0 ? tipsL : tipsR).push([E[0] + sg * 2, E[1] + 10 * k]);
         const m = Math.max(3, Math.round(w / 4.2)), snowPts = [];
         for (let j = 1; j <= m; j++) {
@@ -143,8 +151,8 @@
           const dark = sg > 0 ? 1.25 : .9;
           const len = (6 + 10 * (1 - u * .5)) * (.7 + .6 * r()) * Math.max(.7, k) * dark;
           const dx = sg * (.25 + .3 * r()), q0 = [p[0], p[1] + off], q1 = [p[0] + dx * len, p[1] + off + len];
-          needles.push(line(q0[0], q0[1], q1[0], q1[1], { kind: 'hatch', width: .95 }));
-          if (sg > 0 && r() < .55) needles.push(line(q0[0] - 1.5, q0[1] + len * .25, q0[0] - 1.5 + dx * len * .7, q0[1] + len, { kind: 'hatch', width: .9 }));
+          needles.push(line(q0[0], q0[1], q1[0], q1[1], { kind: 'hatch', width: 1, dark: true }));
+          if (sg > 0 && r() < .55) needles.push(line(q0[0] - 1.5, q0[1] + len * .25, q0[0] - 1.5 + dx * len * .7, q0[1] + len, { kind: 'hatch', width: .95, dark: true }));
         }
         if (th && snowPts.length > 1) snowLines.push(path(smoothD([[S[0], S[1] + th * .8]].concat(snowPts)), { width: .9, dur: 120, tip: false }));
       });
@@ -209,15 +217,15 @@
       [-172, -148, -122, -95, -62, -35, -10].forEach(deg => {
         const a = (deg + (r() - .5) * 10) * Math.PI / 180, L = 34 + 12 * r();
         const E = [T[0] + Math.cos(a) * L, T[1] + Math.sin(a) * L + L * .45], Cc = [T[0] + Math.cos(a) * L * .55, T[1] + Math.sin(a) * L * .55 - L * .25];
-        fronds.push(path(`M${P(T)} Q${P(Cc)} ${P(E)}`, { width: 1.6, dur: 260 }));
+        fronds.push(path(`M${P(T)} Q${P(Cc)} ${P(E)}`, { width: 2, dur: 260 }));
         for (let k = 2; k <= 9; k++) {
           const t = k / 10, u = 1 - t;
           const p = [u * u * T[0] + 2 * u * t * Cc[0] + t * t * E[0], u * u * T[1] + 2 * u * t * Cc[1] + t * t * E[1]];
           const len = (1 - t) * 11 + 4, side = Math.cos(a) < 0 ? -1 : 1;
-          leaves.push(line(p[0], p[1], p[0] + side * len * .35, p[1] + len, { kind: 'hatch', width: 1 }));
+          leaves.push(line(p[0], p[1], p[0] + side * len * .35, p[1] + len, { kind: 'hatch', width: 1.1, dark: true }));
         }
       });
-      return { trunk: [path(smoothD(left), { width: 1.5 }), path(smoothD(right), { width: 1.5 })], rings, fronds, leaves };
+      return { trunk: [path(smoothD(left), { width: 1.9 }), path(smoothD(right), { width: 1.9 })], rings, fronds, leaves };
     }
     const p1 = palm(296, 88, -20, 5), p2 = palm(348, 70, 15, 9);
 
@@ -252,14 +260,14 @@
         draw: [wline([[30, HZ], [770, HZ]], .7, 2, { width: 1.8 })] },
       { t: { es: 'La isla: su contorno sube y baja de forma irregular, como las rocas y los árboles. Arriba, pequeñas ondulaciones sugieren la vegetación.',
              ru: 'Остров: его контур неровно поднимается и опускается, как скалы и деревья. Мелкие волны наверху передают растительность.' },
-        draw: [path(plD(ISL), { width: 1.9 }), wline([[222, HZ + 3], [380, HZ + 4], [556, HZ + 2]], 1, 4, { width: 1.1 })] },
+        draw: [path(plD(ISL), { width: 2.3 }), wline([[222, HZ + 3], [380, HZ + 4], [556, HZ + 2]], 1, 4, { width: 1.1 })] },
       { t: { es: 'Las palmeras: troncos curvos que se afinan hacia arriba, con anillos. Cada hoja es un arco del que cuelgan las hojitas.',
              ru: 'Пальмы: изогнутые стволы, сужающиеся кверху, с кольцами. Каждый лист — дуга, с которой свисают маленькие листочки.' },
         draw: [p1.trunk, p2.trunk, p1.rings, p2.rings, p1.fronds, p2.fronds, p1.leaves, p2.leaves] },
       { t: { es: 'El velero está más cerca, por eso es más grande. El casco es curvo, el mástil vertical y las velas se hinchan con el viento: sus bordes no son rectos.',
              ru: 'Парусник ближе, поэтому крупнее. Корпус изогнутый, мачта вертикальная, а паруса наполнены ветром — их края не прямые.' },
-        draw: [paper([hullD, mainD, jibD].join(' ')), path('M520 415 C548 440, 630 441, 662 411', { width: 2 }), wline([[520, 415], [662, 411]], .6, 8, { width: 1.6 }),
-               line(588, 413, 588, 284, { width: 1.8 }), path(mainD, { width: 1.6 }), path(jibD, { width: 1.6 }),
+        draw: [paper([hullD, mainD, jibD].join(' ')), path('M520 415 C548 440, 630 441, 662 411', { width: 2.6 }), wline([[520, 415], [662, 411]], .6, 8, { width: 2.2 }),
+               line(588, 413, 588, 284, { width: 2.4 }), path(mainD, { width: 2.2 }), path(jibD, { width: 2.2 }),
                path('M588 284 L602 288 L588 292', { width: 1.2 })] },
       { t: { es: 'El cielo: un sol bajo, nubes de algodón con la base plana y unas gaviotas. Las nubes nunca son círculos perfectos.',
              ru: 'Небо: низкое солнце, ватные облака с плоским низом и несколько чаек. Облака никогда не бывают идеальными кругами.' },
@@ -268,15 +276,15 @@
                gull(230, 225, 1), gull(275, 248, .8), gull(470, 205, .6)] },
       { t: { es: 'El agua: pequeñas ondas que crecen al acercarse a nosotros. Bajo el sol, destellos brillantes. Bajo el barco, su reflejo roto por el oleaje.',
              ru: 'Вода: маленькие волны, которые растут по мере приближения к нам. Под солнцем — блики. Под лодкой — её отражение, разбитое волнами.' },
-        draw: [softCurves(both(sea, both(notBoat, not(zone(islD)))), waveCurves, { seed: 4, ragged: .2 }), glitter,
-               ...[0, 1, 2, 3, 4].map(k => wline([[528 + k * 4, 426 + k * 7], [600, 428 + k * 7], [655 - k * 5, 425 + k * 7]], 2.5, 20 + k, { kind: 'hatch', width: 1.3 }))] },
+        draw: [softCurves(both(sea, both(notBoat, not(zone(islD)))), waveCurves, { seed: 4, ragged: .2, light: true }), glitter,
+               ...[0, 1, 2, 3, 4].map(k => wline([[528 + k * 4, 426 + k * 7], [600, 428 + k * 7], [655 - k * 5, 425 + k * 7]], 2.5, 20 + k, { kind: 'hatch', width: 1.4, dark: true }))] },
       { t: { es: 'Sombra suave: la luz viene de la derecha, así que el lado izquierdo de la isla, de las nubes y del casco es más oscuro. El rayado termina irregular, sin bordes duros.',
              ru: 'Мягкая тень: свет справа, поэтому левая сторона острова, облаков и корпуса темнее. Штрих заканчивается неровно, без жёстких краёв.' },
-        draw: [soft(zone(islD), [212, 238, 566, 302], { spacing: 3.5, angle: 70, seed: 6, weight: x => clamp(1.2 - (x - 212) / 260, 0, 1) }),
+        draw: [soft(zone(islD), [212, 238, 566, 302], { spacing: 2.8, angle: 70, seed: 6, dark: true, weight: x => clamp(1.2 - (x - 212) / 260, 0, 1) }),
                soft(zone(c1), [80, 80, 330, 165], { spacing: 6, angle: -25, seed: 7, light: true, weight: (x, y) => clamp((y - 110) / 50 + (200 - x) / 300, 0, 1) }),
                soft(zone(c2), [380, 55, 510, 105], { spacing: 6, angle: -25, seed: 8, light: true, weight: (x, y) => clamp((y - 80) / 25, 0, 1) }),
-               soft(zone(hullD), [520, 410, 662, 442], { spacing: 3, angle: 80, seed: 9 }),
-               soft(zone(mainD), [528, 298, 586, 410], { spacing: 6, angle: 75, seed: 10, light: true, weight: x => clamp((600 - x) / 60, 0, 1) })] }
+               soft(zone(hullD), [520, 410, 662, 442], { spacing: 2.4, angle: 80, seed: 9, dark: true, ragged: .15 }),
+               soft(zone(mainD), [528, 298, 586, 410], { spacing: 4.5, angle: 75, seed: 10, weight: x => clamp((600 - x) / 60, 0, 1) })] }
     ];
   }
 
@@ -285,23 +293,62 @@
   // =======================================================================
   function buildLago() {
     const BASE = 300, SH = 336;
-    const M = mountain([{ x: 150, h: 140, w: 170 }, { x: 330, h: 205, w: 150 }, { x: 470, h: 150, w: 135 }, { x: 640, h: 185, w: 165 }], BASE, 12, 23);
-    const MT = sample(25, 775, 3, M);
-    const mtD = closeTo(MT, SH);
-    const sn = fbm(29, 3), snowY = x => 175 + sn(x / 30) * 22;
-    const face = x => M(x + 4) - M(x - 4) > 0;
-    const okM = zone(mtD);
+    // Cordillera principal: picos asimétricos, una ladera más empinada que la otra
+    const PK = [{ x: 105, h: 92, wl: 100, wr: 70 }, { x: 190, h: 150, wl: 120, wr: 118 }, { x: 265, h: 108, wl: 62, wr: 78 }, { x: 345, h: 228, wl: 112, wr: 178 },
+      { x: 428, h: 150, wl: 58, wr: 72 }, { x: 530, h: 168, wl: 118, wr: 102 }, { x: 598, h: 124, wl: 52, wr: 62 }, { x: 655, h: 196, wl: 110, wr: 170 }, { x: 738, h: 140, wl: 62, wr: 70 }];
+    const contrib = (p, x) => { const d = x < p.x ? (p.x - x) / p.wl : (x - p.x) / p.wr; return d < 1 ? p.h * Math.pow(1 - d, x < p.x ? 1.1 : 1.5) : 0; };
+    const owner = x => { let bi = 0, bv = -1; PK.forEach((p, i) => { const v = contrib(p, x); if (v > bv) { bv = v; bi = i; } }); return bi; };
+    const jg = fbm(23, 5), jg2 = noise1(24), jg3 = fbm(25, 3);
+    const M = x => { const m = contrib(PK[owner(x)], x); return BASE - m + jg(x / 30) * (4 + m * .08) + jg3(x / 80) * m * .07 + (jg2(x / 4) - .5) * (1.2 + m * .016); };
+    const MT = sample(25, 775, 2.5, M), mtD = closeTo(MT, SH), okM = zone(mtD);
+    // Cordillera lejana: solo asoma por encima de la principal
+    const PF = [{ x: 75, h: 118, wl: 90, wr: 130 }, { x: 440, h: 168, wl: 130, wr: 120 }, { x: 760, h: 140, wl: 120, wr: 90 }];
+    const jf = fbm(77, 4), MF = x => BASE - Math.max(...PF.map(p => contrib(p, x))) + jf(x / 40) * 6;
+    const farSegs = []; let cur = [];
+    for (let x = 25; x <= 775; x += 3) { const y = MF(x); if (y < M(x) - 2) cur.push([x, y]); else { if (cur.length > 3) farSegs.push(cur); cur = []; } }
+    if (cur.length > 3) farSegs.push(cur);
+    const farD = closeTo(sample(25, 775, 3, MF), BASE);
 
-    const ribs = [], rr = R(31);
-    [[150, 170], [330, 150], [470, 135], [640, 165]].forEach(([px, w]) => {
-      for (let k = 0; k < 4; k++) {
-        const sx = px + (rr() - .3) * w * .7; let x = sx, y = M(sx) + 2; const pts = [[x, y]];
-        const dir = sx > px ? 1 : -1, len = 6 + Math.floor(rr() * 10);
-        for (let s = 0; s < len && y < BASE - 8; s++) { x += dir * (1.5 + rr() * 2.5) + (rr() - .5) * 3; y += 6 + rr() * 3; pts.push([x, y]); }
-        if (pts.length > 3) ribs.push(path(smoothD(pts), { width: 1.1, dur: 260, tip: false }));
+    // Relieve: aristas que irradian desde cada cumbre (ruido en coordenadas polares)
+    const n2 = noise2(91), sF = (u, v) => .62 * n2(u, v) + .38 * n2(u * 2.1 + 7, v * 2.1), K = 9;
+    const polar = (x, y) => { const i = owner(x), p = PK[i], dy = Math.max(1, y - (BASE - p.h)); return { i, p, a: Math.atan2(x - p.x, dy + 25), dy }; };
+    const dark = (x, y) => {
+      const { p, a, dy } = polar(x, y), u = a * K, v = dy / 95, e = .04;
+      const du = (sF(u + e, v) - sF(u - e, v)) / (2 * e);
+      let d = (x > p.x ? .78 : .1) - du * .9;
+      const snowD = p.h * .45 + (n2(a * 5 + 3, 1.7) - .5) * 46;
+      if (dy < snowD) d = (d - .42) * 1.4;
+      return clamp(d, 0, 1);
+    };
+    const ribs = [];
+    PK.forEach((p, i) => {
+      const top = BASE - p.h, starts = [];
+      for (let a = -1.3; a <= 1.3; a += .01) {
+        const v = .25, s0 = sF((a - .01) * K, v), s1 = sF(a * K, v), s2 = sF((a + .01) * K, v);
+        if (s1 > s0 && s1 >= s2 && s1 > .42) starts.push(a);
       }
+      starts.forEach((a0, k) => {
+        let a = a0; const pts = [], rj = R(i * 31 + k + 1), maxDy = 40 + rj() * p.h * 1.0;
+        for (let dy = 4; dy < maxDy; dy += 5) {
+          let best = a, bv = -1;
+          for (let da = -.05; da <= .0501; da += .0125) { const v = sF((a + da) * K, dy / 95); if (v > bv) { bv = v; best = a + da; } }
+          a = best;
+          const x = p.x + Math.tan(a) * (dy + 25), y = top + dy;
+          if (y <= M(x) + 1.5) { if (pts.length) break; else continue; }
+          if (owner(x) !== i || y > BASE + 8) break;
+          pts.push([x + (rj() - .5) * 2.2, y]);
+        }
+        if (pts.length > 3) ribs.push(path(plD(pts), { width: 1.25, dur: 240, tip: false }));
+      });
     });
-
+    const mtTone = [];
+    PK.forEach((p, i) => [0, 1].forEach(side => {
+      const okS = (x, y) => okM(x, y) && owner(x) === i && (x > p.x) === !!side;
+      const box = [p.x - p.wl - 5, BASE - p.h - 5, p.x + p.wr + 5, SH];
+      mtTone.push(...soft(okS, box, { spacing: 2.6, angle: side ? 68 : 112, seed: 100 + i * 2 + side, maxLen: 20, ragged: .2, thr: .38, weight: dark }));
+      mtTone.push(...soft((x, y) => okS(x, y) && dark(x, y) < .38, box, { spacing: 6.5, angle: side ? 68 : 112, seed: 300 + i * 2 + side, maxLen: 9, ragged: .5, light: true, weight: (x, y) => dark(x, y) * 3 + (y - (BASE - p.h)) / p.h * .5 - .25 }));
+      mtTone.push(...soft(okS, box, { spacing: 3.4, angle: side ? 150 : 30, seed: 200 + i * 2 + side, maxLen: 10, ragged: .3, thr: .72, weight: dark }));
+    }));
     const ground = x => SH - 6 - 10 * Math.sin(x / 140) - 6 * Math.sin(x / 47 + 1);
     const FE = forestEdge(25, 775, ground, 7, { hMin: 22, hMax: 62, gap: 6, slope: 3.6 });
     const feD = closeTo(FE, SH + 1);
@@ -329,23 +376,21 @@
     }
 
     return [
-      { t: { es: 'Las montañas: una línea quebrada pero viva, con picos de distinta altura y pequeños dientes de roca. Dibújala ligera: están lejos.',
-             ru: 'Горы: ломаная, но живая линия, с вершинами разной высоты и мелкими зубцами скал. Рисуй легко — они далеко.' },
-        draw: [path(plD(MT), { width: 1.5 })] },
-      { t: { es: 'Las aristas bajan desde las cumbres como las raíces de un árbol. Ayudan a mostrar el relieve.',
-             ru: 'Рёбра спускаются от вершин, как корни дерева. Они помогают показать рельеф.' },
+      { t: { es: 'Dos cordilleras: la lejana, apenas una línea fina; la cercana, con picos asimétricos (una ladera más empinada que la otra) y la cresta llena de pequeños dientes de roca.',
+             ru: 'Две гряды: дальняя — едва заметная тонкая линия; ближняя — с несимметричными вершинами (один склон круче другого) и гребнем, полным мелких скальных зубцов.' },
+        draw: [...farSegs.map(sg => path(plD(sg), { width: 1, dur: 900 })), path(plD(MT), { width: 1.7, dur: 3200 })] },
+      { t: { es: 'Las aristas bajan desde las cumbres y se ramifican, como las raíces de un árbol. Entre ellas quedan los barrancos: son el esqueleto de la montaña.',
+             ru: 'Рёбра спускаются от вершин и ветвятся, как корни дерева. Между ними — ущелья: это скелет горы.' },
         draw: [ribs] },
-      { t: { es: 'Sombrea siguiendo la pendiente: las laderas de la derecha en sombra, las de la izquierda casi blancas. Arriba deja la nieve sin rayar.',
-             ru: 'Штрихуй по склону: правые склоны в тени, левые почти белые. Наверху оставь снег незаштрихованным.' },
-        draw: [soft(both(okM, (x, y) => face(x) && y > snowY(x)), [25, 90, 775, SH], { spacing: 3.6, angle: 68, seed: 5, maxLen: 26, ragged: .5 }),
-               soft(both(okM, (x, y) => face(x) && y <= snowY(x)), [25, 90, 775, SH], { spacing: 6, angle: 68, seed: 6, maxLen: 18, light: true }),
-               soft(both(okM, (x, y) => !face(x) && y > snowY(x) + 15), [25, 90, 775, SH], { spacing: 9, angle: 112, seed: 7, maxLen: 18, light: true })] },
+      { t: { es: 'Luz y sombra por caras: la luz viene de la izquierda, así que a la derecha de cada arista hay sombra. Arriba la nieve queda blanca y solo asoman las rocas oscuras. La cordillera lejana, casi sin tono.',
+             ru: 'Свет и тень по граням: свет слева, поэтому справа от каждого ребра — тень. Наверху снег остаётся белым, проступают только тёмные скалы. Дальняя гряда — почти без тона.' },
+        draw: [mtTone, soft(both(zone(farD, [mtD]), (x, y) => y < BASE), [25, 100, 775, BASE], { spacing: 6, angle: 70, seed: 9, maxLen: 10, light: true, weight: x => MF(x + 4) - MF(x - 4) > 0 ? .8 : .1 })] },
       { t: { es: 'El bosque se dibuja como una masa: una línea de copas puntiagudas, cada una de distinta altura. No dibujes cada árbol.',
              ru: 'Лес рисуем массой: линия острых верхушек, каждая своей высоты. Не нужно рисовать каждое дерево.' },
         draw: [paper(feD), path(plD(FE), { width: 1.4, dur: 2400 }), path(plD(shore), { width: 1.5 })] },
       { t: { es: 'El bosque está más cerca que las montañas, por eso es la mancha más oscura. Trazos verticales y densos.',
              ru: 'Лес ближе гор, поэтому это самое тёмное пятно. Вертикальные плотные штрихи.' },
-        draw: [soft(zone(feD), [25, 250, 775, SH], { spacing: 2.6, angle: 92, seed: 11, ragged: .2 }),
+        draw: [soft(zone(feD), [25, 250, 775, SH], { spacing: 3.4, angle: 92, seed: 11, ragged: .2 }),
                soft(zone(feD), [25, 250, 775, SH], { spacing: 4, angle: 72, seed: 12, ragged: .4, maxLen: 10, weight: (x, y) => clamp((y - 285) / 40, 0, 1) })] },
       { t: { es: 'El lago refleja todo como un espejo, pero roto por pequeñas ondas: el bosque invertido con trazos verticales, las montañas muy suaves, y rayitas horizontales encima.',
              ru: 'Озеро отражает всё, как зеркало, но разбитое мелкой рябью: перевёрнутый лес вертикальными штрихами, горы — совсем светло, а сверху горизонтальные штрихи.' },
@@ -355,8 +400,8 @@
       { t: { es: 'La orilla de delante: una línea irregular, rocas con sus caras y matas de hierba. Junto al agua, unos juncos.',
              ru: 'Ближний берег: неровная линия, камни с гранями и пучки травы. У воды — камыши.' },
         draw: [paper(closeTo(bank, 600)), path(plD(bank), { width: 1.8 }),
-               ...rocks.flatMap((k, i) => [paper(k.d), path(smoothD(k.outline), { width: 1.7 }), path(smoothD(k.facet), { width: 1.1 }),
-                 ...soft(zone(k.d), [k.cx - k.rw * 1.2, k.cy - k.rh * 1.3, k.cx + k.rw * 1.2, k.cy + 2], { spacing: 3, angle: 70, seed: 20 + i, weight: x => clamp((x - k.cx) / 25 + .4, 0, 1) })]),
+               ...rocks.flatMap((k, i) => [paper(k.d), path(smoothD(k.outline), { width: 2.2 }), path(smoothD(k.facet), { width: 1.1 }),
+                 ...soft(zone(k.d), [k.cx - k.rw * 1.2, k.cy - k.rh * 1.3, k.cx + k.rw * 1.2, k.cy + 2], { spacing: 2.6, angle: 70, seed: 20 + i, dark: true, weight: x => clamp((x - k.cx) / 25 + .5, 0, 1) })]),
                tufts, reeds] },
       { t: { es: 'Delante, dos abetos grandes: el eje, las ramas como arcos que cuelgan y las agujas en trazos cortos debajo. Son lo más cercano, así que van con más contraste y detalle.',
              ru: 'Впереди две большие ели: ось, ветки-дуги и хвоя короткими штрихами под ними. Они ближе всего, поэтому контрастнее и детальнее.' },
@@ -397,7 +442,7 @@
         const a = (-160 + i * 17 + (r() - .5) * 12) * Math.PI / 180, L = 12 + r() * 14;
         d += `M${x} ${y} Q${f1(x + Math.cos(a) * L * .5)} ${f1(y + Math.sin(a) * L * .5 - 2)} ${f1(x + Math.cos(a) * L)} ${f1(y + Math.sin(a) * L)} `;
       }
-      return path(d.trim(), { width: 1.1, dur: 300, tip: false });
+      return path(d.trim(), { width: 1.5, dur: 300, tip: false });
     }
     function camel(x, y, s) {
       const pts = [[3, 0], [3, -8], [1, -11], [4, -15], [9, -20], [14, -16], [18, -14], [21, -17], [24, -21], [28, -22], [29, -20], [25, -19], [22, -12], [21, -8], [21, 0], [19, 0], [19, -7], [7, -7], [6, 0]];
@@ -411,11 +456,11 @@
     return [
       { t: { es: 'Al fondo, mesetas de roca: cimas planas y paredes casi verticales. El horizonte queda bajo para que el cielo sea grande.',
              ru: 'Вдали — скалистые столовые горы: плоские вершины и почти отвесные стены. Горизонт низкий, чтобы небо было большим.' },
-        draw: [path(smoothD(mesaPts), { width: 1.6 }), path(smoothD(buttePts), { width: 1.5 }),
+        draw: [path(smoothD(mesaPts), { width: 1.3 }), path(smoothD(buttePts), { width: 1.2 }),
                wline([[325, HZ], [470, HZ]], .6, 3, { width: 1.2 }), wline([[625, HZ], [772, HZ]], .6, 4, { width: 1.2 })] },
       { t: { es: 'Las dunas son curvas largas y suaves. La duna grande tiene una cresta afilada: es la línea más importante del dibujo.',
              ru: 'Дюны — длинные плавные кривые. У большой дюны острый гребень — это главная линия рисунка.' },
-        draw: [path(midD, { width: 1.5 }), path(bigD, { width: 2 })] },
+        draw: [path(midD, { width: 1.4 }), path(bigD, { width: 2.4 })] },
       { t: { es: 'Un sol enorme y bajo, a la derecha, y unas franjas de calima en el aire caliente.',
              ru: 'Огромное низкое солнце справа и несколько полос марева в горячем воздухе.' },
         draw: [wring(690, 175, 36, 36, .8, 5, { width: 1.6 }),
@@ -423,15 +468,16 @@
                wline([[600, 250], [700, 249]], 1, 3, { kind: 'hatch', light: true })] },
       { t: { es: 'El saguaro: un tronco redondeado con brazos que suben haciendo curvas suaves. Las costillas verticales siguen su forma. Añade matorrales secos.',
              ru: 'Сагуаро: округлый ствол и ветви, плавно изгибающиеся вверх. Вертикальные рёбра повторяют форму. Добавь сухие кустики.' },
-        draw: [paper(cactusZ), path(cactusD, { width: 2 }), ...ribs.map(d => path(d, { width: 1, dur: 400, tip: false })),
+        draw: [paper(cactusZ), path(cactusD, { width: 2.6 }), ...ribs.map(d => path(d, { width: 1.4, dur: 400, tip: false })),
                shrub(200, 528, 1), shrub(470, 548, 2), shrub(742, 526, 3)] },
       { t: { es: 'Sombras: el sol está a la derecha, así que la ladera empinada de la duna, el lado izquierdo del cactus y las paredes de roca que miran a la izquierda quedan oscuros.',
              ru: 'Тени: солнце справа, поэтому крутой склон дюны, левая сторона кактуса и стены скал, обращённые влево, в тени.' },
         draw: [soft(zone(slipD), [50, 440, 380, 600], { spacing: 4, angle: 72, seed: 1, ragged: .5, weight: (x, y) => clamp(1.1 - (y - 450) / 170 + (380 - x) / 900, 0, 1) }),
-               soft(okMesa, [30, 230, 330, HZ], { spacing: 3.5, angle: 92, seed: 2, maxLen: 20, weight: x => clamp((140 - x) / 70, 0, 1) }),
-               soft(okButte, [470, 285, 625, HZ], { spacing: 3.5, angle: 92, seed: 3, maxLen: 18, weight: x => clamp((525 - x) / 40, 0, 1) }),
-               soft(zone(cactusZ), [555, 365, 662, 550], { spacing: 3, angle: 88, seed: 4, ragged: .2, weight: x => clamp((606 - x) / 18, 0, 1) + (x > 640 && x < 648 ? .8 : 0) }),
-               soft(zone(ellipseD(540, 553, 58, 7), [cactusZ]), [480, 544, 600, 562], { spacing: 3, angle: 10, seed: 5 })] },
+               soft(okMesa, [30, 230, 330, HZ], { spacing: 4.5, angle: 92, seed: 2, maxLen: 20, light: true, weight: x => clamp((140 - x) / 70, 0, 1) }),
+               soft(okButte, [470, 285, 625, HZ], { spacing: 4.5, angle: 92, seed: 3, maxLen: 18, light: true, weight: x => clamp((525 - x) / 40, 0, 1) }),
+               soft(zone(cactusZ), [555, 365, 662, 550], { spacing: 2.2, angle: 88, seed: 4, ragged: .15, dark: true, thr: .3, weight: x => clamp((614 - x) / 14, 0, 1) + (x > 638 && x < 648 ? .8 : 0) + (x < 572 ? .8 : 0) }),
+               soft(zone(cactusZ), [555, 365, 662, 550], { spacing: 4, angle: 84, seed: 14, ragged: .4, maxLen: 16 }),
+               soft(zone(ellipseD(540, 553, 58, 7), [cactusZ]), [480, 544, 600, 562], { spacing: 2.5, angle: 10, seed: 5, dark: true })] },
       { t: { es: 'El viento dibuja ondulaciones en la arena: líneas paralelas que siguen la forma de la duna y se cortan de vez en cuando.',
              ru: 'Ветер рисует на песке рябь: параллельные линии, которые повторяют форму дюны и иногда прерываются.' },
         draw: [softCurves(both(dune, not(zone(cactusZ))), ripC.slice(0, 13), { seed: 6, ragged: .6, width: 1.1 }),
@@ -460,11 +506,13 @@
     const snowBottom = 'M279 358 C284 364, 292 362, 296 357 C320 336, 350 310, 384 280 C418 310, 450 336, 474 357 C478 362, 486 364, 491 358';
     const win = [[362, 375], [408, 375], [408, 417], [362, 417]];
     const winZ = polyD([[350, 350], [420, 350], [420, 426], [350, 426]]);
-    const logs = [364, 377, 391, 404, 418, 431, 444].map((y, i) => path(smoothD(wob([[308, y], [462, y + (i % 2) * .8]], 1, 40 + i)), { width: 1.3, dur: 380, minus: [winZ] }));
+    const logs = [364, 377, 391, 404, 418, 431, 444].map((y, i) => path(smoothD(wob([[308, y], [462, y + (i % 2) * .8]], 1, 40 + i)), { width: 1.7, dur: 380, minus: [winZ] }));
+    const wallTone = soft(zone(polyD([[310, 358], [460, 358], [460, 450], [310, 450]]), [winZ]), [308, 356, 462, 452], { spacing: 3.2, angle: 82, seed: 44, maxLen: 11, ragged: .4, dark: true, weight: (x, y) => .45 + .4 * clamp((y - 358) / 90, 0, 1) });
+    const gableTone = soft(zone(polyD([[300, 356], [385, 284], [470, 356]]), [ellipseD(385, 322, 11, 11)]), [296, 280, 474, 358], { spacing: 3, angle: 82, seed: 45, maxLen: 9, dark: true, weight: (x, y) => clamp(1 - (y - 290) / 70, .25, .9) });
     const ends = [];
     [357, 370, 384, 397, 411, 424, 438].forEach((y, i) => [303, 467].forEach((x, j) => {
       const rr = R(i * 7 + j + 1), rad = 5.5 + rr() * 1.5;
-      ends.push(path(smoothD(wob(ring(x, y + 1, rad, rad * .92, 330), .5, i + j + 1, true), true), { width: 1.2, dur: 160, tip: false }));
+      ends.push(path(smoothD(wob(ring(x, y + 1, rad, rad * .92, 330), .5, i + j + 1, true), true), { width: 1.5, dur: 160, tip: false }));
     }));
     const chim = [[420, 284], [437, 284], [437, 318], [420, 303]];
     const fence = [];
@@ -518,21 +566,21 @@
         draw: [path(plD(farHill), { width: 1.1 }), paper(feD), path(plD(FE), { width: 1.4, dur: 2400 })] },
       { t: { es: 'La taiga es oscura contra la nieve: sombréala con trazos verticales. Las colinas del fondo, apenas un toque.',
              ru: 'Тайга тёмная на фоне снега: заштрихуй её вертикальными штрихами. Дальние холмы — едва касаясь.' },
-        draw: [soft(zone(feD), [25, 250, 775, 312], { spacing: 2.6, angle: 92, seed: 3, ragged: .25 }),
+        draw: [soft(zone(feD), [25, 250, 775, 312], { spacing: 3.6, angle: 92, seed: 3, ragged: .25 }),
                soft(zone(closeTo(farHill, 300), [feD]), [25, 220, 775, 300], { spacing: 8, angle: 100, seed: 4, light: true, maxLen: 14, weight: (x, y) => clamp((y - 240) / 50, 0, 1) })] },
       { t: { es: 'La isba: las paredes y el techo a dos aguas. Aunque es una casa, dibújala a mano alzada: la madera nunca es perfectamente recta.',
              ru: 'Изба: стены и двускатная крыша. Хоть это и дом, рисуй от руки: дерево никогда не бывает идеально ровным.' },
-        draw: [paper(houseSil), path(smoothD(W([[308, 356], [308, 452]])), { width: 1.8 }), path(smoothD(W([[462, 356], [462, 452]])), { width: 1.8 }),
-               path(roofD, { width: 1.8 }), path(smoothD(W([[300, 356], [470, 356]])), { width: 1.4 })] },
-      { t: { es: 'Encima, una capa gruesa y blanda de nieve que sobresale del borde. La casa es de troncos: líneas horizontales y extremos redondos en las esquinas. La ventana lleva un marco tallado.',
-             ru: 'Сверху — толстый мягкий слой снега, нависающий над краем. Изба из брёвен: горизонтальные линии и круглые торцы на углах. Окно — с резным наличником.' },
-        draw: [path(snowTop, { width: 1.7 }), path(snowBottom, { width: 1.3 }),
+        draw: [paper(houseSil), path(smoothD(W([[308, 356], [308, 452]])), { width: 2.4 }), path(smoothD(W([[462, 356], [462, 452]])), { width: 2.4 }),
+               path(roofD, { width: 2.2 }), path(smoothD(W([[300, 356], [470, 356]])), { width: 1.8 })] },
+      { t: { es: 'Encima, una capa gruesa y blanda de nieve que sobresale del borde. La casa es de troncos: líneas horizontales y extremos redondos en las esquinas. La ventana lleva un marco tallado. Da tono a la madera, más oscuro bajo el alero: así la casa destaca sobre la nieve.',
+             ru: 'Сверху — толстый мягкий слой снега, нависающий над краем. Изба из брёвен: горизонтальные линии и круглые торцы на углах. Окно — с резным наличником. Добавь тон дереву, темнее под свесом крыши: так изба выделяется на снегу.' },
+        draw: [path(snowTop, { width: 2.2 }), path(snowBottom, { width: 1.7 }),
                ...[300, 312, 458, 470].map((x, i) => path(`M${x - 2} 361 L${x} ${370 + (i % 2) * 6} L${x + 2} 361`, { width: 1, dur: 120, tip: false })),
                wring(385, 322, 9, 9, .5, 2, { width: 1.3 }),
                logs, ends, path(smoothD(W(win.concat([win[0]]))), { width: 1.6 }), line(385, 375, 385, 417, { width: 1.2 }), line(362, 395, 408, 395, { width: 1.2 }),
                path('M352 375 C360 362, 373 357, 385 349 C397 357, 410 362, 418 375', { width: 1.5 }), path('M357 371 C366 364, 376 361, 385 356 C394 361, 404 364, 413 371', { width: 1 }),
                path('M352 421 L418 421 M356 421 q4 6 8 0 q4 6 8 0 q4 6 8 0 q4 6 8 0 q4 6 8 0 q4 6 8 0 q4 6 8 0 q4 6 8 0', { width: 1.1 }),
-               soft(zone(polyD(win)), [362, 375, 408, 417], { spacing: 2.6, angle: 60, seed: 9 })] },
+               soft(zone(polyD(win)), [362, 375, 408, 417], { spacing: 2, angle: 60, seed: 9, dark: true, ragged: .1 }), wallTone, gableTone] },
       { t: { es: 'La chimenea con su gorro de nieve y el humo, que sube y se lo lleva el viento. Junto a la casa, una cerca medio enterrada en la nieve.',
              ru: 'Труба со снежной шапкой и дым, который поднимается и уходит по ветру. Рядом с избой — забор, наполовину утонувший в снегу.' },
         draw: [paper(polyD(chim)), path(smoothD(W(chim.concat([chim[0]]))), { width: 1.5 }), path('M416 286 C417 276, 440 276, 441 286', { width: 1.5 }),
@@ -546,7 +594,7 @@
         draw: [s1.snowLines, s2.snowLines, s1.needles, s2.needles] },
       { t: { es: 'El abedul: tronco blanco que se afina hacia arriba, con marcas oscuras horizontales y ramas finas que cuelgan.',
              ru: 'Берёза: белый ствол, сужающийся кверху, с тёмными поперечными чёрточками и тонкими свисающими ветками.' },
-        draw: [paper(birchSil), path(smoothD(bL), { width: 1.5 }), path(smoothD(bR), { width: 1.5 }), branches, twigs, marks] },
+        draw: [paper(birchSil), path(smoothD(bL), { width: 2 }), path(smoothD(bR), { width: 2 }), branches, twigs, marks] },
       { t: { es: 'La nieve del suelo: montones suaves, apenas unas líneas. Las huellas llevan hasta la casa y las sombras sobre la nieve son muy claras.',
              ru: 'Снег на земле: мягкие сугробы, всего несколько линий. Следы ведут к избе, а тени на снегу очень светлые.' },
         draw: [softCurves(groundOk, drifts, { seed: 3, ragged: .5, width: 1.2, kind: 'main', dur: 700 }),

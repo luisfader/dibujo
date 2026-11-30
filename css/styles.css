@@ -100,6 +100,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; ma
 .s-hidden { stroke: #8f887d; stroke-width: 1.7; stroke-dasharray: 8 8; }
 .s-hatch { stroke: var(--ink); stroke-width: 1.05; opacity: .55; }
 .s-hatch.light { opacity: .28; stroke-width: .9; }
+.s-hatch.dark { opacity: .85; stroke-width: 1.15; }
 .s-leader { stroke: var(--muted); stroke-width: 1; }
 .s-main.is-new, .s-hidden.is-new { stroke: var(--accent); }
 .s-guide.is-new { stroke: var(--accent-soft); stroke-width: 1.6; }
