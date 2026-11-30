@@ -100,6 +100,7 @@
         else if (kind === 'leader') { e.dur = 380; e.lag = 300; }
         else if (item.dur) { e.dur = item.dur; e.lag = item.dur + 60; }
         else { e.dur = clamp(len / 0.42, 380, 2600); e.lag = e.dur + 140; }
+        if (item.lag != null) e.lag = item.lag;
         e.tip = /^(main|guide|hidden)$/.test(kind) && item.tip !== false;
       } else {
         node.style.opacity = 0;
