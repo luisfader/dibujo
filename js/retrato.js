@@ -16,7 +16,7 @@
 
   const steps = [
     { t: { es: 'El encaje: un eje que sigue la inclinación de la cabeza y las líneas de los ojos, la base de la nariz y la boca. Fíjate en que no son horizontales: la cabeza está ligeramente girada e inclinada.',
-           ru: 'Построение: ось, повторяющая наклон головы, и линии глаз, основания носа и рта. Обрати внимание: они не горизонтальны — голова слегка повёрнута и наклонена.' },
+           ru: 'Построение: ось, повторяющая наклон головы, и линии глаз, основания носа и рта. Обратите внимание: они не горизонтальны — голова слегка повёрнута и наклонена.' },
       draw: [guide([640, 560], [790, 1800]), guide([360, 1138], [1000, 1100]), guide([540, 1432], [810, 1420]), guide([480, 1500], [930, 1466])] },
     { t: { es: 'La silueta: una sola línea que recorre el borde exterior del pelo, baja por la mejilla izquierda y el pendiente, y sigue por el cuello hasta el hombro.',
            ru: 'Силуэт: одна линия, которая идёт по внешнему краю волос, спускается по левой щеке и серьге и продолжается по шее до плеча.' },
@@ -39,13 +39,13 @@
            ru: 'Нос: длинная линия спускается по левой стороне и изгибается, образуя кончик и крылья. Справа — мягкая линия и тень ноздри.' },
       draw: [ln('noseL', 1.8, { dur: 2200 }), ln('noseR', 1.3), ln('nostril', 1.4)] },
     { t: { es: 'La boca sonríe: dibuja la abertura, que sube hacia la derecha, después el labio inferior y la comisura izquierda.',
-           ru: 'Рот улыбается: нарисуй разрез рта, поднимающийся вправо, затем нижнюю губу и левый уголок.' },
+           ru: 'Рот улыбается: нарисуйте разрез рта, поднимающийся вправо, затем нижнюю губу и левый уголок.' },
       draw: [ln('mouth', 1.7, { dur: 2000 }), ln('lipLow', 1.5), ln('mouthCornerL', 1.3)] },
     { t: { es: 'La oreja derecha asoma entre el pelo, con su curva interior. Los pendientes son gotas que cuelgan.',
            ru: 'Правое ухо выглядывает из-под волос, с внутренним завитком. Серьги — свисающие капли.' },
       draw: [ln('earInner', 1.3), ln('earringHookR', 1.3), ln('earringR', 1.6), ln('earringL', 1.6)] },
     { t: { es: 'Para terminar, unos mechones que siguen la caída del pelo. Borra el encaje: ¡el retrato lineal está listo!',
-           ru: 'В конце — несколько прядей по направлению волос. Сотри построение — линейный портрет готов!' },
+           ru: 'В конце — несколько прядей по направлению волос. Сотрите построение — линейный портрет готов!' },
       erase: ['guide'],
       draw: ['strand1', 'strand2', 'strand3', 'strand4', 'strand5', 'strand6'].map(k => ln(k, 1.2, { dur: 1100 })) }
   ];

@@ -21,7 +21,8 @@ Cada vez que se presiona **Siguiente** aparece una nueva línea, animada del pun
 - **→**, **espacio**, **PageDown** o el presentador (clicker): siguiente paso
 - **←**: paso anterior · **R**: repetir el paso · **F**: pantalla completa
 - Hacer clic en el dibujo también avanza.
-- Velocidad: 0.5×, 1× o 2×. Idioma: ES + RU, solo ES o solo RU.
+- Velocidad: 0.5×, 1× o 2×. Idioma: español o ruso (se recuerda la elección; por defecto, el idioma del navegador).
+- En español se tutea; en ruso se trata de «вы».
 
 ## Ver el sitio
 
@@ -47,6 +48,15 @@ Las lecciones están en `js/lessons.js`. El lienzo mide 800 × 600. Cada lecció
 ```
 
 Las líneas nuevas aparecen en color terracota y pasan a grafito en el paso siguiente.
+
+## Miniaturas de la portada
+
+La portada no dibuja nada en vivo: muestra imágenes fijas de `img/lecciones/`. Si cambias el dibujo de una lección o añades una nueva, vuelve a generarlas:
+
+```
+pip install playwright pillow && playwright install chromium
+python3 tools/miniaturas.py
+```
 
 ## Archivos
 

@@ -13,7 +13,7 @@
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* sin almacenamiento */ } }
   };
-  const getLang = () => document.documentElement.dataset.lang || 'both';
+  const getLang = () => document.documentElement.dataset.lang === 'ru' ? 'ru' : 'es';
 
   // Texto bilingüe: bloque (T) y en línea (TI)
   const T = o => typeof o === 'string' ? o : `<span class="es b" lang="es">${o.es}</span><span class="ru b" lang="ru">${o.ru}</span>`;
@@ -189,49 +189,32 @@
   const lessonsOf = mid => LESSONS.filter(l => l.module === mid);
   const boardSVG = (cls = 'board') => `<svg class="${cls}" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet" role="img"></svg>`;
 
+  const siteTitle = () => getLang() === 'ru' ? 'Luis Fader Arte · Рисунок для начинающих' : 'Luis Fader Arte · Dibujo para principiantes';
+  const stepsOf = l => l.n || l.steps.length;   // los paisajes no se calculan hasta abrirlos
+
   function renderHome() {
-    document.title = 'Luis Fader Arte · Dibujo para principiantes';
+    document.title = siteTitle();
     const first = LESSONS[0];
     app.innerHTML = `
       <section class="hero">
-        <div class="hero-text">
-          <p class="kicker">${TI('Dibujo para principiantes', 'Рисунок для начинающих')}</p>
-          <h1 class="sig" aria-label="Luis Fader Arte">
-            <svg class="sig-svg" viewBox="0 0 560 170" aria-hidden="true">
-              <text x="6" y="118" class="sig-text">Luis Fader</text>
-              <path class="sig-line" d="M14 146 C150 128, 330 150, 548 122" />
-            </svg>
-            <span class="sig-sub">Arte</span>
-          </h1>
-          <p class="lead">${T({
-            es: 'Aprende a dibujar paso a paso. Cada vez que presionas el botón aparece una nueva línea, como en mi pizarra, pero puedes repetirla todas las veces que quieras.',
-            ru: 'Учись рисовать шаг за шагом. Каждое нажатие кнопки добавляет новую линию — как на моей доске, только повторять можно сколько угодно.'
-          })}</p>
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="#/leccion/${first.id}">${TI('Empezar', 'Начать')} <span aria-hidden="true">→</span></a>
-            <button class="btn btn-ghost" data-scroll="temas">${TI('Ver temas', 'Все темы')}</button>
-          </div>
-          <p class="materials"><span class="pencil" aria-hidden="true">✎</span> ${T({
-            es: 'Necesitas: lápices HB y 2B, goma y hojas blancas.',
-            ru: 'Понадобится: карандаши HB и 2B, ластик и белая бумага.'
-          })}</p>
+        <p class="kicker">${TI('Dibujo para principiantes', 'Рисунок для начинающих')}</p>
+        <h1 class="sig" aria-label="Luis Fader Arte">
+          <svg class="sig-svg" viewBox="0 0 560 170" aria-hidden="true">
+            <text x="6" y="118" class="sig-text">Luis Fader</text>
+            <path class="sig-line" d="M14 146 C150 128, 330 150, 548 122" />
+          </svg>
+          <span class="sig-sub">Arte</span>
+        </h1>
+        <p class="lead">${T({
+          es: 'Aprende a dibujar paso a paso. Elige una lección: cada vez que presiones el botón aparecerá una nueva línea, como en mi pizarra, y podrás repetirla todas las veces que quieras.',
+          ru: 'Учитесь рисовать шаг за шагом. Выберите урок: каждое нажатие кнопки добавляет новую линию — как на моей доске, и повторять можно сколько угодно.'
+        })}</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#/leccion/${first.id}">${TI('Empezar por la primera', 'Начать с первого урока')} <span aria-hidden="true">→</span></a>
         </div>
-        <figure class="hero-board sheet">
-          ${boardSVG()}
-          <figcaption class="tape">${TI('Bodegón', 'Натюрморт')}</figcaption>
-        </figure>
-      </section>
-
-      <section class="how">
-        <h2 class="section-title">${TI('Cómo funciona', 'Как это работает')}</h2>
-        <ol class="how-list">
-          <li><span class="num">1</span><div>${T({ es: 'Elige una lección.', ru: 'Выбери урок.' })}</div></li>
-          <li><span class="num">2</span><div>${T({ es: 'Presiona «Siguiente» y mira cómo aparece cada línea, del punto A al punto B.', ru: 'Нажимай «Далее» и смотри, как появляется каждая линия — от точки A к точке B.' })}</div></li>
-          <li><span class="num">3</span><div>${T({ es: 'Repite cada paso en tu hoja, a tu ritmo.', ru: 'Повторяй каждый шаг на своём листе в своём темпе.' })}</div></li>
-        </ol>
-        <p class="teacher-tip">${T({
-          es: 'En clase: abre una lección, pulsa pantalla completa y avanza con las flechas, la barra espaciadora o el presentador.',
-          ru: 'На уроке: открой урок, включи полноэкранный режим и переключай шаги стрелками, пробелом или кликером.'
+        <p class="materials"><span class="pencil" aria-hidden="true">✎</span> ${T({
+          es: 'Necesitas: lápices HB y 2B, goma y hojas blancas.',
+          ru: 'Понадобится: карандаши HB и 2B, ластик и белая бумага.'
         })}</p>
       </section>
 
@@ -246,26 +229,32 @@
                 ${m.level === 'avanzado' ? `<p class="level">${TI('Nivel avanzado', 'Продвинутый уровень')}</p>` : ''}
               </div>
             </header>
-            <div class="cards">
+            <div class="tiles">
               ${lessonsOf(m.id).map(l => `
-                <a class="card" href="#/leccion/${l.id}">
-                  <div class="thumb sheet" data-thumb="${l.id}">${boardSVG()}</div>
-                  <div class="card-body">
-                    <h3>${T(l.title)}</h3>
-                    <p class="card-meta">${TI(`Lección ${LESSONS.indexOf(l) + 1} · ${l.steps.length} pasos`, `Урок ${LESSONS.indexOf(l) + 1} · ${l.steps.length} шагов`)}</p>
-                  </div>
+                <a class="tile" href="#/leccion/${l.id}">
+                  <span class="tile-img"><img src="img/lecciones/${l.id}.webp" alt="" loading="lazy" decoding="async" width="480" height="360"></span>
+                  <span class="tile-body">
+                    <span class="tile-n">${LESSONS.indexOf(l) + 1}</span>
+                    <span class="tile-title">${T(l.title)}</span>
+                    <span class="tile-meta">${TI(stepsOf(l) + ' pasos', stepsOf(l) + ' шагов')}</span>
+                  </span>
                 </a>`).join('')}
             </div>
           </div>`).join('')}
-        <div class="module module-soon">
-          <header class="module-head">
-            <span class="module-n">${String(MODULES.length + 1).padStart(2, '0')}</span>
-            <div>
-              <h2 class="module-title">${TI('Próximamente', 'Скоро')}</h2>
-              <p class="module-desc">${T({ es: 'Nuevos temas en camino.', ru: 'Новые темы уже в пути.' })}</p>
-            </div>
-          </header>
-        </div>
+        <p class="soon">${T({ es: 'Próximamente, nuevos temas.', ru: 'Скоро — новые темы.' })}</p>
+      </section>
+
+      <section class="how">
+        <h2 class="section-title">${TI('Cómo funciona', 'Как это работает')}</h2>
+        <ol class="how-list">
+          <li><span class="num">1</span><div>${T({ es: 'Elige una lección.', ru: 'Выберите урок.' })}</div></li>
+          <li><span class="num">2</span><div>${T({ es: 'Presiona «Siguiente» y mira cómo aparece cada línea, del punto A al punto B.', ru: 'Нажимайте «Далее» и смотрите, как появляется каждая линия — от точки A к точке B.' })}</div></li>
+          <li><span class="num">3</span><div>${T({ es: 'Repite cada paso en tu hoja, a tu ritmo.', ru: 'Повторяйте каждый шаг на своём листе в своём темпе.' })}</div></li>
+        </ol>
+        <p class="teacher-tip">${T({
+          es: 'En clase: abre una lección, pulsa pantalla completa y avanza con las flechas, la barra espaciadora o el presentador.',
+          ru: 'На уроке: откройте урок, включите полноэкранный режим и переключайте шаги стрелками, пробелом или кликером.'
+        })}</p>
       </section>
 
       <section class="about">
@@ -274,37 +263,11 @@
           <h2 class="section-title">${TI('Sobre mí', 'Обо мне')}</h2>
           <p>${T({
             es: 'Hola, soy Luis Fader. Hice este sitio para mis estudiantes: aquí puedes repetir cada ejercicio de la clase todas las veces que quieras, a tu ritmo, paso a paso. Toma un lápiz, una hoja y dibuja conmigo.',
-            ru: 'Привет, я Луис Фадер. Я сделал этот сайт для своих учеников: здесь можно повторить любое упражнение с урока столько раз, сколько нужно, в своём темпе, шаг за шагом. Возьми карандаш, лист бумаги — и рисуй вместе со мной.'
+            ru: 'Здравствуйте, я Луис Фадер. Я сделал этот сайт для своих учеников: здесь можно повторить любое упражнение с урока столько раз, сколько нужно, в своём темпе, шаг за шагом. Возьмите карандаш, лист бумаги — и рисуйте вместе со мной.'
           })}</p>
           <p class="about-sign">Luis Fader</p>
         </div>
       </section>`;
-
-    // miniaturas: el dibujo terminado de cada lección
-    $$('[data-thumb]', app).forEach(el => {
-      const l = LESSONS.find(x => x.id === el.dataset.thumb);
-      new Board($('svg', el), { labels: false }).render(l, l.steps.length);
-    });
-
-    // dibujo animado de la portada
-    const demo = LESSONS.find(l => l.id === 'bodegon');
-    const hero = new Board($('.hero-board svg', app), { labels: false });
-    hero.speed = 1.7;
-    let k = 0, timer = 0, alive = true;
-    const play = () => {
-      if (!alive) return;
-      k = k >= demo.steps.length ? 1 : k + 1;
-      hero.render(demo, k, {
-        animate: true,
-        onDone: () => { timer = setTimeout(play, k === demo.steps.length ? 6000 : 700); }
-      });
-    };
-    timer = setTimeout(play, 500);
-    cleanup.push(() => { alive = false; clearTimeout(timer); hero.stop(); });
-
-    $$('[data-scroll]', app).forEach(b => b.addEventListener('click', () => {
-      document.getElementById(b.dataset.scroll).scrollIntoView({ behavior: 'smooth' });
-    }));
   }
 
   function renderLesson(id) {
@@ -313,7 +276,7 @@
     const mod = MODULES.find(m => m.id === L.module);
     const idx = LESSONS.indexOf(L), next = LESSONS[idx + 1], prev = LESSONS[idx - 1];
     const n = L.steps.length;
-    document.title = `${L.title.es} · Luis Fader Arte`;
+    document.title = `${L.title[getLang()] || L.title.es} · Luis Fader Arte`;
 
     app.innerHTML = `
       <nav class="crumbs">
@@ -372,7 +335,7 @@
         ? TI('Introducción', 'Введение')
         : TI(`Paso ${step} de ${n}`, `Шаг ${step} из ${n}`);
       const text = step === 0 ? L.intro : L.steps[step - 1].t;
-      const done = step === n ? `<p class="done">${T({ es: '¡Muy bien! Ahora dibújalo tú en tu hoja.', ru: 'Отлично! Теперь нарисуй это сам на своём листе.' })}</p>` : '';
+      const done = step === n ? `<p class="done">${T({ es: '¡Muy bien! Ahora dibújalo tú en tu hoja.', ru: 'Отлично! Теперь нарисуйте это сами на своём листе.' })}</p>` : '';
       const box = $('.step-text', app);
       box.innerHTML = `<p>${T(text)}</p>${done}`;
       box.classList.remove('fade'); void box.offsetWidth; box.classList.add('fade');
@@ -419,7 +382,7 @@
       else if (e.key === 'f' || e.key === 'F') toggleFullscreen(player);
     };
     document.addEventListener('keydown', onKey);
-    onLang = () => board.render(L, step);
+    onLang = () => { board.render(L, step); document.title = `${L.title[getLang()]} · Luis Fader Arte`; };
     cleanup.push(() => { document.removeEventListener('keydown', onKey); board.stop(); onLang = null; });
 
     go(0, false);
@@ -436,13 +399,16 @@
   // Idioma y rutas
   // =====================================================================
   function setLang(l) {
+    if (l !== 'es' && l !== 'ru') l = 'es';
     document.documentElement.dataset.lang = l;
+    document.documentElement.lang = l;
     store.set('lfa-lang', l);
+    if (!/#\/leccion\//.test(location.hash)) document.title = siteTitle();
     $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
     if (onLang) onLang();
   }
   $$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
-  setLang(store.get('lfa-lang', 'both'));
+  setLang(store.get('lfa-lang', /^ru/i.test(navigator.language || '') ? 'ru' : 'es'));
 
   function route() {
     cleanup.forEach(f => f()); cleanup = [];
@@ -451,6 +417,7 @@
     if (m) renderLesson(m[1]); else renderHome();
     window.scrollTo(0, 0);
   }
+  window.LFA = { Board };   // para las herramientas (miniaturas)
   window.addEventListener('hashchange', route);
   route();
 })();
