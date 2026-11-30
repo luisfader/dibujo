@@ -59,14 +59,14 @@
     module: 'paisaje',
     title: { es: 'Una montaña y su reflejo en el lago', ru: 'Гора и её отражение в озере' },
     intro: {
-      es: 'Poné la hoja en horizontal. Con un lápiz HB, una goma y, si tenés, un 2B, vas a dibujar una montaña nevada junto a un lago. Dejá libres los bordes de la hoja y reservá casi la mitad inferior para el agua.',
-      ru: 'Положи лист горизонтально. Возьми карандаш HB, ластик и, если есть, карандаш 2B. Нарисуем заснеженную гору у озера. Оставь поля по краям листа и отведи под воду почти половину рисунка.'
+      es: 'Pon la hoja en horizontal. Con un lápiz HB, una goma y, si tienes, un 2B, vas a dibujar una montaña nevada junto a un lago. Deja libres los bordes de la hoja y reserva casi la mitad inferior para el agua.',
+      ru: 'Положите лист горизонтально. Возьмите карандаш HB, ластик и, если есть, карандаш 2B. Нарисуем заснеженную гору у озера. Оставьте поля по краям листа и отведите под воду почти половину рисунка.'
     },
     steps: [
       {
         t: {
-          es: 'Marcá con suavidad la altura de la orilla lejana, un poco por debajo del centro. Ubicá la cumbre arriba y a la izquierda del centro. La línea vertical te va a ayudar a alinear la cumbre con su reflejo.',
-          ru: 'Легко наметь дальний берег чуть ниже середины листа. Вершину расположи вверху, немного левее центра. Вертикальная линия поможет поместить отражение прямо под вершиной.'
+          es: 'Marca con suavidad la altura de la orilla lejana, un poco por debajo del centro. Ubica la cumbre arriba y a la izquierda del centro. La línea vertical te va a ayudar a alinear la cumbre con su reflejo.',
+          ru: 'Легко наметьте дальний берег чуть ниже середины листа. Вершину расположите вверху, немного левее центра. Вертикальная линия поможет поместить отражение прямо под вершиной.'
         },
         draw: [
           line(42, waterline, 770, waterline, { kind: 'guide', id: 'shore-guide', dur: 1050 }),
@@ -76,23 +76,23 @@
       },
       {
         t: {
-          es: 'Dibujá la silueta de la montaña en dos trazos largos. Subí desde la izquierda hasta la cumbre y bajá por la otra ladera. Alterná escalones cortos con tramos largos para que el perfil parezca rocoso.',
-          ru: 'Нарисуй силуэт горы двумя длинными линиями. Поднимись слева к вершине, затем спустись по правому склону. Чередуй короткие уступы и длинные отрезки, чтобы передать скалистый рельеф.'
+          es: 'Dibuja la silueta de la montaña en dos trazos largos. Sube desde la izquierda hasta la cumbre y baja por la otra ladera. Alterna escalones cortos con tramos largos para que el perfil parezca rocoso.',
+          ru: 'Нарисуйте силуэт горы двумя длинными линиями. Поднимитесь слева к вершине, затем спуститесь по правому склону. Чередуйте короткие уступы и длинные отрезки, чтобы передать скалистый рельеф.'
         },
         draw: [poly(leftSlope, false, { width: 2.15, dur: 1450 }), poly(rightSlope, false, { width: 2.15, dur: 1450 })]
       },
       {
         t: {
-          es: 'Agregá una cumbre más baja detrás, a la derecha. Empezá el trazo donde asoma por detrás de la montaña grande. Dibujá esa silueta con menos presión para alejarla.',
-          ru: 'Справа добавь дальнюю вершину пониже. Начни линию там, где склон выглядывает из-за большой горы. Нажимай на карандаш слабее, чтобы показать расстояние.'
+          es: 'Agrega una cumbre más baja detrás, a la derecha. Empieza el trazo donde asoma por detrás de la montaña grande. Dibuja esa silueta con menos presión para alejarla.',
+          ru: 'Справа добавьте дальнюю вершину пониже. Начните линию там, где склон выглядывает из-за большой горы. Нажимайте на карандаш слабее, чтобы показать расстояние.'
         },
         draw: [poly(farRange, false, { width: 1.35, dur: 1400 }),
           trace('M592 190 L587 225 L607 246 L613 270 L649 301', 1, 680)]
       },
       {
         t: {
-          es: 'Desde la cumbre, trazá una arista quebrada hacia abajo. La luz llega desde arriba a la izquierda. Dejá libre esa cara y agregá unas grietas cortas en la ladera derecha.',
-          ru: 'От вершины проведи вниз ломаную линию гребня. Свет падает сверху слева. Оставь этот склон светлым, а на правом добавь несколько коротких трещин.'
+          es: 'Desde la cumbre, traza una arista quebrada hacia abajo. La luz llega desde arriba a la izquierda. Deja libre esa cara y agrega unas grietas cortas en la ladera derecha.',
+          ru: 'От вершины проведите вниз ломаную линию гребня. Свет падает сверху слева. Оставьте этот склон светлым, а на правом добавьте несколько коротких трещин.'
         },
         draw: [
           poly(ridge, false, { width: 1.9, dur: 1450 }),
@@ -103,8 +103,8 @@
       },
       {
         t: {
-          es: 'Dibujá el borde irregular de la nieve. Hacé lenguas de nieve que bajen entre las rocas. Dejá el papel en blanco en la parte iluminada de la cumbre.',
-          ru: 'Наметь неровную границу снега. Пусть узкие языки снега спускаются между скалами. На освещённой стороне вершины оставь белую бумагу.'
+          es: 'Dibuja el borde irregular de la nieve. Haz lenguas de nieve que bajen entre las rocas. Deja el papel en blanco en la parte iluminada de la cumbre.',
+          ru: 'Наметьте неровную границу снега. Пусть узкие языки снега спускаются между скалами. На освещённой стороне вершины оставьте белую бумагу.'
         },
         draw: [
           poly(snowEdge.slice(0, 7), false, { width: 1.15, dur: 780 }),
@@ -115,8 +115,8 @@
       },
       {
         t: {
-          es: 'Sombreá la cara derecha con líneas diagonales y paralelas. Acercá los trazos debajo de los salientes. En la montaña del fondo y en la nieve, usá un rayado mucho más suave.',
-          ru: 'Заштрихуй правый склон параллельными диагональными линиями. Под выступами клади штрихи плотнее. На дальней горе и на снегу штрихуй гораздо легче.'
+          es: 'Sombrea la cara derecha con líneas diagonales y paralelas. Acerca los trazos debajo de los salientes. En la montaña del fondo y en la nieve, usa un rayado mucho más suave.',
+          ru: 'Заштрихуйте правый склон параллельными диагональными линиями. Под выступами кладите штрихи плотнее. На дальней горе и на снегу штрихуйте гораздо легче.'
         },
         draw: [
           hatch([345, 181, 604, 327], 6, 48, { clip: rockShade }),
@@ -137,8 +137,8 @@
       },
       {
         t: {
-          es: 'Afirmá la orilla lejana con tramos casi horizontales y dejá pequeños claros entre ellos. Sumá unos pinos chiquitos a ambos lados. Conservá por ahora la guía vertical para el reflejo.',
-          ru: 'Уточни дальний берег почти горизонтальными отрезками с небольшими просветами. По краям добавь маленькие ели. Вертикальную направляющую пока оставь для отражения.'
+          es: 'Afirma la orilla lejana con tramos casi horizontales y deja pequeños claros entre ellos. Suma unos pinos pequeños a ambos lados. Conserva por ahora la guía vertical para el reflejo.',
+          ru: 'Уточните дальний берег почти горизонтальными отрезками с небольшими просветами. По краям добавьте маленькие ели. Вертикальную направляющую пока оставьте для отражения.'
         },
         erase: ['shore-guide'],
         draw: [
@@ -153,8 +153,8 @@
       },
       {
         t: {
-          es: 'Ubicá la cumbre reflejada debajo de la original, a la misma distancia de la orilla. Dibujá el reflejo con trazos horizontales cortos. Empezá ancho cerca de la orilla y afiná hacia la punta invertida.',
-          ru: 'Отметь отражение вершины прямо под ней, на таком же расстоянии от берега. Рисуй отражение короткими горизонтальными штрихами. У берега оно широкое, а к перевёрнутой вершине сужается.'
+          es: 'Ubica la cumbre reflejada debajo de la original, a la misma distancia de la orilla. Dibuja el reflejo con trazos horizontales cortos. Empieza ancho cerca de la orilla y afina hacia la punta invertida.',
+          ru: 'Отметьте отражение вершины прямо под ней, на таком же расстоянии от берега. Рисуйте отражение короткими горизонтальными штрихами. У берега оно широкое, а к перевёрнутой вершине сужается.'
         },
         draw: [
           ...reflectedStrokes(reflectedMountain, 5, 6, { light: true }),
@@ -166,8 +166,8 @@
       },
       {
         t: {
-          es: 'Borrá las guías. Agregá ondulaciones finas y cortas cerca de la orilla y un poco más largas hacia abajo. Dejá franjas blancas en el agua para que se vea el brillo.',
-          ru: 'Сотри вспомогательные линии. У дальнего берега добавь тонкую короткую рябь, а ближе к нижнему краю — более длинную. Оставь белые полоски, чтобы вода блестела.'
+          es: 'Borra las guías. Agrega ondulaciones finas y cortas cerca de la orilla y un poco más largas hacia abajo. Deja franjas blancas en el agua para que se vea el brillo.',
+          ru: 'Сотрите вспомогательные линии. У дальнего берега добавьте тонкую короткую рябь, а ближе к нижнему краю — более длинную. Оставьте белые полоски, чтобы вода блестела.'
         },
         erase: ['guide'],
         draw: [
@@ -184,8 +184,8 @@
       },
       {
         t: {
-          es: 'Dibujá unas rocas en las esquinas de abajo. Hacé una grande a la derecha y otras más chicas a la izquierda. Marcá la cara de arriba con una arista para darles volumen.',
-          ru: 'В нижних углах нарисуй камни. Справа помести крупный камень, слева — несколько небольших. Ломаной линией обозначь верхнюю грань, чтобы передать объём.'
+          es: 'Dibuja unas rocas en las esquinas de abajo. Haz una grande a la derecha y otras más pequeñas a la izquierda. Marca la cara de arriba con una arista para darles volumen.',
+          ru: 'В нижних углах нарисуйте камни. Справа поместите крупный камень, слева — несколько небольших. Ломаной линией обозначьте верхнюю грань, чтобы передать объём.'
         },
         draw: [
           trace('M584 540 L596 520 L628 505 L667 510 L702 530 L692 551 L649 557 L611 553 Z', 2.1, 1050),
@@ -201,8 +201,8 @@
       },
       {
         t: {
-          es: 'Oscurecé la base de las rocas y dibujá unos juncos con curvas finas. Variá sus alturas y dejá libre el centro del lago. Reservá los tonos más oscuros para este primer plano.',
-          ru: 'Затемни нижние грани камней и добавь несколько стеблей камыша тонкими дугами. Сделай их разной высоты и оставь середину озера открытой. Самые тёмные тона оставь для переднего плана.'
+          es: 'Oscurece la base de las rocas y dibuja unos juncos con curvas finas. Varía sus alturas y deja libre el centro del lago. Reserva los tonos más oscuros para este primer plano.',
+          ru: 'Затемните нижние грани камней и добавьте несколько стеблей камыша тонкими дугами. Сделайте их разной высоты и оставьте середину озера открытой. Самые тёмные тона оставьте для переднего плана.'
         },
         draw: [
           hatch([584, 520, 703, 558], 4, 52, { clip: polyD([[584, 540], [596, 520], [632, 531],
@@ -228,8 +228,8 @@
       },
       {
         t: {
-          es: 'Agregá unas nubes muy suaves. Alejá la hoja y revisá tres cosas: la nieve se lee por el blanco del papel, el agua por sus líneas horizontales y las rocas de adelante por su contraste.',
-          ru: 'Добавь несколько лёгких облаков. Отодвинь рисунок и проверь три вещи: снег виден благодаря белой бумаге, вода читается по горизонтальным штрихам, а ближние камни выделяются контрастом.'
+          es: 'Agrega unas nubes muy suaves. Aleja la hoja y revisa tres cosas: la nieve se lee por el blanco del papel, el agua por sus líneas horizontales y las rocas de adelante por su contraste.',
+          ru: 'Добавьте несколько лёгких облаков. Отодвиньте рисунок и проверьте три вещи: снег виден благодаря белой бумаге, вода читается по горизонтальным штрихам, а ближние камни выделяются контрастом.'
         },
         draw: marks([
           'M82 171 Q102 161 126 165 Q139 151 163 151 Q184 148 202 158',
