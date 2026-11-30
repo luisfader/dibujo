@@ -14,6 +14,7 @@ Cada vez que se presiona **Siguiente** aparece una nueva línea, animada del pun
 | 03 · Figura y fondo | ¿Qué es figura y fondo? · El jarrón de Rubin |
 | 04 · Naturaleza muerta | La manzana · Bodegón: jarra y manzana |
 | 05 · Paisaje | El mar y la isla · Lago, bosque y montañas · El desierto · Siberia en invierno |
+| 06 · Retrato (avanzado) | Rostro lineal |
 
 ## Uso en clase
 
@@ -53,5 +54,6 @@ Las líneas nuevas aparecen en color terracota y pasan a grafito en el paso sigu
 - `css/styles.css`: estilo
 - `js/geometry.js`: formas (líneas, elipses, rayados, sombras)
 - `js/lessons.js`: contenido de las lecciones (módulos 01–04)
-- `js/paisajes.js`: módulo 05, paisajes
+- `js/paisajes.js`: módulo 05, paisajes (trazo orgánico generado)
+- `js/retrato.js` y `js/retrato-data.js`: módulo 06, rostro lineal calcado de un retrato de Luis Fader
 - `js/app.js`: animación, navegación e idiomas

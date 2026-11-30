@@ -181,6 +181,10 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; ma
 .card-meta { margin: 6px 0 0; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .card-meta .ru { color: var(--muted); }
 .module-soon { opacity: .6; }
+.level { display: inline-block; margin: 10px 0 0; padding: 3px 12px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.level .ru, .level .sep { color: var(--paper); }
+.lesson-num { margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.lesson-num .ru { color: var(--accent); opacity: .8; }
 
 .about {
   display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: start;

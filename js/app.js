@@ -137,6 +137,9 @@
       root.append(tip);
       if (!animate) { onDone && onDone(); return; }
 
+      // muchos trazos de sombreado: se dibujan más juntos para que el paso no se haga eterno
+      const nh = timeline.filter(e => e.kind === 'hatch').length;
+      if (nh > 120) timeline.forEach(e => { if (e.kind === 'hatch') e.lag = Math.max(5, 3200 / nh); });
       let t = erasing.length ? 480 : 90;
       for (const e of timeline) { e.start = t; t += e.lag; }
       const end = timeline.reduce((m, e) => Math.max(m, e.start + e.dur), erasing.length ? 450 : 0);
@@ -153,7 +156,7 @@
             e.node.style.opacity = q;
             if (e.type === 'dot') e.node.setAttribute('r', (e.item.r || 5) * (0.3 + 0.7 * q));
           }
-          if (e.tip && p > 0 && p < 1) pt = e.node.getPointAtLength((e.len - 1) * q);
+          if (e.tip && e.len > 3 && p > 0 && p < 1) pt = e.node.getPointAtLength((e.len - 1) * q);
         }
         if (pt) { tip.style.display = ''; tip.setAttribute('transform', `translate(${pt.x} ${pt.y})`); }
         else tip.style.display = 'none';
@@ -240,6 +243,7 @@
               <div>
                 <h2 class="module-title">${T(m.title)}</h2>
                 <p class="module-desc">${T(m.desc)}</p>
+                ${m.level === 'avanzado' ? `<p class="level">${TI('Nivel avanzado', 'Продвинутый уровень')}</p>` : ''}
               </div>
             </header>
             <div class="cards">
@@ -248,7 +252,7 @@
                   <div class="thumb sheet" data-thumb="${l.id}">${boardSVG()}</div>
                   <div class="card-body">
                     <h3>${T(l.title)}</h3>
-                    <p class="card-meta">${TI(l.steps.length + ' pasos', l.steps.length + ' шагов')}</p>
+                    <p class="card-meta">${TI(`Lección ${LESSONS.indexOf(l) + 1} · ${l.steps.length} pasos`, `Урок ${LESSONS.indexOf(l) + 1} · ${l.steps.length} шагов`)}</p>
                   </div>
                 </a>`).join('')}
             </div>
@@ -318,6 +322,7 @@
         <span>${mod.n} · ${T(mod.title)}</span>
       </nav>
       <header class="lesson-head">
+        <p class="lesson-num">${TI('Lección ' + (idx + 1), 'Урок ' + (idx + 1))}${L.level === 'avanzado' ? ' · ' + TI('Nivel avanzado', 'Продвинутый уровень') : ''}</p>
         <h1>${T(L.title)}</h1>
       </header>
       <section class="player">
