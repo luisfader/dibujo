@@ -13,6 +13,7 @@ Cada vez que se presiona **Siguiente** aparece una nueva línea, animada del pun
 | 02 · Teoría | Luz y sombra · Perspectiva con un punto de fuga · Composición: la regla de los tercios |
 | 03 · Figura y fondo | ¿Qué es figura y fondo? · El jarrón de Rubin |
 | 04 · Naturaleza muerta | La manzana · Bodegón: jarra y manzana |
+| 05 · Paisaje | El mar y la isla · Lago, bosque y montañas · El desierto · Siberia en invierno |
 
 ## Uso en clase
 
@@ -51,5 +52,6 @@ Las líneas nuevas aparecen en color terracota y pasan a grafito en el paso sigu
 - `index.html`: página
 - `css/styles.css`: estilo
 - `js/geometry.js`: formas (líneas, elipses, rayados, sombras)
-- `js/lessons.js`: contenido de las lecciones
+- `js/lessons.js`: contenido de las lecciones (módulos 01–04)
+- `js/paisajes.js`: módulo 05, paisajes
 - `js/app.js`: animación, navegación e idiomas

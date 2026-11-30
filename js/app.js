@@ -98,6 +98,7 @@
         }
         if (kind === 'hatch') { e.dur = 170; e.lag = 26; }
         else if (kind === 'leader') { e.dur = 380; e.lag = 300; }
+        else if (item.dur) { e.dur = item.dur; e.lag = item.dur + 60; }
         else { e.dur = clamp(len / 0.42, 380, 2600); e.lag = e.dur + 140; }
         e.tip = /^(main|guide|hidden)$/.test(kind) && item.tip !== false;
       } else {
@@ -254,7 +255,7 @@
           </div>`).join('')}
         <div class="module module-soon">
           <header class="module-head">
-            <span class="module-n">05</span>
+            <span class="module-n">${String(MODULES.length + 1).padStart(2, '0')}</span>
             <div>
               <h2 class="module-title">${TI('Próximamente', 'Скоро')}</h2>
               <p class="module-desc">${T({ es: 'Nuevos temas en camino.', ru: 'Новые темы уже в пути.' })}</p>
