@@ -195,21 +195,24 @@
   const lessonsOf = mid => LESSONS.filter(l => l.module === mid);
   const boardSVG = (cls = 'board') => `<svg class="${cls}" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet" role="img"></svg>`;
 
-  const siteTitle = () => getLang() === 'ru' ? 'Luis Fader Arte · Рисунок для начинающих' : 'Luis Fader Arte · Dibujo para principiantes';
+  const brand = () => getLang() === 'ru' ? 'Луис Фадер Искусство' : 'Luis Fader Arte';
+  const siteTitle = () => getLang() === 'ru' ? 'Луис Фадер Искусство · Рисунок для начинающих' : 'Luis Fader Arte · Dibujo para principiantes';
   const stepsOf = l => l.n || l.steps.length;   // los paisajes no se calculan hasta abrirlos
 
   function renderHome() {
     document.title = siteTitle();
+    onLang = renderHome;
+    cleanup.push(() => { onLang = null; });
     const first = LESSONS[0];
     app.innerHTML = `
       <section class="hero">
         <p class="kicker">${TI('Dibujo para principiantes', 'Рисунок для начинающих')}</p>
-        <h1 class="sig" aria-label="Luis Fader Arte">
+        <h1 class="sig" aria-label="${brand()}">
           <svg class="sig-svg" viewBox="0 0 560 170" aria-hidden="true">
-            <text x="6" y="118" class="sig-text">Luis Fader</text>
+            <text x="6" y="118" class="sig-text">${getLang() === 'ru' ? 'Луис Фадер' : 'Luis Fader'}</text>
             <path class="sig-line" d="M14 146 C150 128, 330 150, 548 122" />
           </svg>
-          <span class="sig-sub">Arte</span>
+          <span class="sig-sub">${getLang() === 'ru' ? 'Искусство' : 'Arte'}</span>
         </h1>
         <p class="lead">${T({
           es: 'Aprende a dibujar paso a paso. Elige una lección: cada vez que presiones el botón aparecerá una nueva línea, como en mi pizarra, y podrás repetirla todas las veces que quieras.',
@@ -282,7 +285,7 @@
     const mod = MODULES.find(m => m.id === L.module);
     const idx = LESSONS.indexOf(L), next = LESSONS[idx + 1], prev = LESSONS[idx - 1];
     const n = L.steps.length;
-    document.title = `${L.title[getLang()] || L.title.es} · Luis Fader Arte`;
+    document.title = `${L.title[getLang()] || L.title.es} · ${brand()}`;
 
     app.innerHTML = `
       <nav class="crumbs">
@@ -391,7 +394,7 @@
       else if (e.key === 'f' || e.key === 'F') toggleFullscreen(player);
     };
     document.addEventListener('keydown', onKey);
-    onLang = () => { board.render(L, step); document.title = `${L.title[getLang()]} · Luis Fader Arte`; };
+    onLang = () => { board.render(L, step); document.title = `${L.title[getLang()]} · ${brand()}`; };
     cleanup.push(() => { document.removeEventListener('keydown', onKey); board.stop(); onLang = null; });
 
     go(0, false);
