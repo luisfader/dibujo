@@ -50,6 +50,14 @@ Las lecciones están en `js/lessons.js`. El lienzo mide 800 × 600. Cada lecció
 
 Las líneas nuevas aparecen en color terracota y pasan a grafito en el paso siguiente.
 
+## Instalar como aplicación
+
+El sitio es una app instalable (PWA): botón «Instalar app» arriba, funciona sin internet. Si añades o cambias archivos, regenera la lista de la app:
+
+```
+python3 tools/sw.py
+```
+
 ## Miniaturas de la portada
 
 La portada no dibuja nada en vivo: muestra imágenes fijas de `img/lecciones/`. Si cambias el dibujo de una lección o añades una nueva, vuelve a generarlas:

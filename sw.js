@@ -1,0 +1,96 @@
+/* Luis Fader Arte — service worker (generado por tools/sw.py). Permite usar la app sin internet. */
+const CACHE = 'lfa-0a47b59d99';
+const FILES = [
+  './',
+  'index.html',
+  'manifest.webmanifest',
+  'favicon.svg',
+  'css/styles.css',
+  'js/app.js',
+  'js/bogatir-data.js',
+  'js/bogatir.js',
+  'js/eugenia-data.js',
+  'js/eugenia.js',
+  'js/geometry.js',
+  'js/instalar.js',
+  'js/lessons.js',
+  'js/luciana-data.js',
+  'js/luciana.js',
+  'js/montana-lago.js',
+  'js/natalia-data.js',
+  'js/natalia.js',
+  'js/paisajes.js',
+  'js/principito-data.js',
+  'js/principito.js',
+  'js/retrato-cervantes-data.js',
+  'js/retrato-cervantes.js',
+  'js/retrato-sonrisa-data.js',
+  'js/retrato-sonrisa.js',
+  'js/retrato.js',
+  'js/rialto.js',
+  'js/tatiana-data.js',
+  'js/tatiana.js',
+  'img/bogatir.webp',
+  'img/eugenia.webp',
+  'img/icons/apple-touch-icon.png',
+  'img/icons/icon-192.png',
+  'img/icons/icon-512.png',
+  'img/icons/maskable-512.png',
+  'img/lecciones/bodegon.webp',
+  'img/lecciones/bogatir.webp',
+  'img/lecciones/cervantes.webp',
+  'img/lecciones/cilindro.webp',
+  'img/lecciones/composicion.webp',
+  'img/lecciones/cubo.webp',
+  'img/lecciones/desierto.webp',
+  'img/lecciones/esfera.webp',
+  'img/lecciones/eugenia.webp',
+  'img/lecciones/figura-fondo.webp',
+  'img/lecciones/lago-montanas.webp',
+  'img/lecciones/linea.webp',
+  'img/lecciones/luciana.webp',
+  'img/lecciones/luz-sombra.webp',
+  'img/lecciones/manzana.webp',
+  'img/lecciones/mar-isla.webp',
+  'img/lecciones/montana-y-lago.webp',
+  'img/lecciones/natalia.webp',
+  'img/lecciones/perspectiva.webp',
+  'img/lecciones/principito.webp',
+  'img/lecciones/retrato-sonrisa.webp',
+  'img/lecciones/rialto.webp',
+  'img/lecciones/rubin.webp',
+  'img/lecciones/siberia.webp',
+  'img/lecciones/tatiana.webp',
+  'img/luciana.webp',
+  'img/natalia.webp',
+  'img/principito.webp',
+  'img/retrato-cervantes.webp',
+  'img/retrato-sonrisa.webp',
+  'img/rialto.webp',
+  'img/tatiana.webp'
+];
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) {
+    // fuentes de Google: se guardan la primera vez que se usan
+    if (/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname))
+      e.respondWith(caches.open(CACHE).then(c => c.match(req).then(r => r || fetch(req).then(res => { c.put(req, res.clone()); return res; }))));
+    return;
+  }
+  if (req.mode === 'navigate') {
+    e.respondWith(fetch(req).catch(() => caches.match('index.html')));
+    return;
+  }
+  e.respondWith(caches.match(req).then(r => r || fetch(req).then(res => {
+    if (res.ok) caches.open(CACHE).then(c => c.put(req, res.clone()));
+    return res;
+  })));
+});

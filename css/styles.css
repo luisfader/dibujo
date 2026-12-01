@@ -317,3 +317,26 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; ma
   .sig-text { animation: none; fill-opacity: 1; stroke-width: 0; }
   .sig-line { animation: none; stroke-dashoffset: 0; }
 }
+
+/* ---- instalar la app -------------------------------------------------- */
+.header-tools { display: flex; align-items: center; gap: 10px; }
+.install-btn {
+  display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--ink); background: var(--ink); color: var(--paper);
+  border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 700;
+}
+.install-btn:hover { background: var(--accent); border-color: var(--accent); }
+.install-btn .ru, .install-btn .es { color: inherit; }
+.install-btn[hidden] { display: none; }
+.install-help { position: fixed; inset: 0; background: rgba(33, 31, 28, .45); display: grid; place-items: center; z-index: 50; padding: 20px; }
+.install-help[hidden] { display: none; }
+.install-card { background: var(--sheet); border-radius: 14px; padding: 26px; max-width: 420px; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+.install-card h2 { font-size: 30px; margin-bottom: 12px; }
+.install-card p { margin: 0 0 12px; }
+.install-card p[hidden] { display: none; }
+.install-card .muted { color: var(--muted); font-size: 14px; }
+@media (max-width: 560px) {
+  .install-btn { padding: 6px 10px; font-size: 12px; }
+  .install-btn .es, .install-btn .ru { display: none !important; }
+  .install-btn span[aria-hidden] { font-size: 16px; }
+  .header-tools { gap: 6px; }
+}

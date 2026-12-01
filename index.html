@@ -7,6 +7,12 @@
   <meta name="description" content="Luis Fader Arte: lecciones de dibujo paso a paso para principiantes, en español y ruso. Уроки рисунка шаг за шагом для начинающих.">
   <meta name="theme-color" content="#f3ede2">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Luis Fader Arte">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -18,13 +24,26 @@
       <span class="brand-mark" aria-hidden="true">LF</span>
       <span class="brand-name"><span class="es" lang="es">Luis Fader <em>Arte</em></span><span class="ru" lang="ru">Луис Фадер <em>Искусство</em></span></span>
     </a>
+    <div class="header-tools">
+    <button type="button" class="install-btn" hidden><span aria-hidden="true">⤓</span> <span class="es" lang="es">Instalar app</span><span class="ru" lang="ru">Установить</span></button>
     <div class="lang" role="group" aria-label="Idioma · Язык">
       <button type="button" data-lang="es" lang="es">Español</button>
       <button type="button" data-lang="ru" lang="ru">Русский</button>
     </div>
+    </div>
   </header>
 
   <main id="app"></main>
+
+  <div class="install-help" hidden role="dialog" aria-modal="true">
+    <div class="install-card">
+      <h2><span class="es" lang="es">Instalar la app</span><span class="ru" lang="ru">Установить приложение</span></h2>
+      <p class="ios-help"><span class="es" lang="es">En iPhone o iPad: abre este sitio en Safari, toca el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba) y elige <b>«Añadir a pantalla de inicio»</b>.</span><span class="ru" lang="ru">На iPhone или iPad: откройте сайт в Safari, нажмите кнопку <b>«Поделиться»</b> (квадрат со стрелкой вверх) и выберите <b>«На экран „Домой“»</b>.</span></p>
+      <p class="other-help"><span class="es" lang="es">En el ordenador o en Android: abre el menú del navegador (⋮) y elige <b>«Instalar aplicación»</b> o <b>«Añadir a pantalla de inicio»</b>.</span><span class="ru" lang="ru">На компьютере или Android: откройте меню браузера (⋮) и выберите <b>«Установить приложение»</b> или <b>«Добавить на главный экран»</b>.</span></p>
+      <p class="muted"><span class="es" lang="es">Una vez instalada, funciona también sin internet.</span><span class="ru" lang="ru">После установки приложение работает и без интернета.</span></p>
+      <button type="button" class="btn btn-primary install-close"><span class="es" lang="es">Entendido</span><span class="ru" lang="ru">Понятно</span></button>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <span class="brand-name"><span class="es" lang="es">Luis Fader <em>Arte</em></span><span class="ru" lang="ru">Луис Фадер <em>Искусство</em></span></span>
@@ -54,5 +73,6 @@
   <script src="js/principito-data.js"></script>
   <script src="js/principito.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/instalar.js"></script>
 </body>
 </html>

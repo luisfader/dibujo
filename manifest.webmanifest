@@ -1,0 +1,17 @@
+{
+  "name": "Luis Fader Arte · Dibujo para principiantes",
+  "short_name": "Luis Fader Arte",
+  "description": "Lecciones de dibujo paso a paso, en español y ruso. Уроки рисунка шаг за шагом.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3ede2",
+  "theme_color": "#211f1c",
+  "lang": "es",
+  "icons": [
+    { "src": "img/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
