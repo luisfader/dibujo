@@ -1,128 +1,133 @@
-/* Luis Fader Arte — Natalia en Venecia (nivel avanzado).
-   A partir del dibujo a lápiz de Luis Fader (img/natalia.webp). Natalia en línea oscura;
-   la Venecia del fondo, clara, para que ella destaque. Datos en natalia-data.js. */
+/* Luis Fader Arte — Natalia en Venecia, lección de dibujo lineal. */
 (function () {
-  const { path, smoothD, polyD, ellipse, line, hatch, fill, dot } = window.G;
-  const D = window.NATALIA;
-  const pts = a => { const o = []; for (let i = 0; i < a.length; i += 2) o.push([a[i], a[i + 1]]); return o; };
-  const s = .28, T = (x, y) => [167 + x * s, 10 + (y - 90) * s];
-  const BG = '#a9a39a';
-  const ln = (k, w = 1.8, o) => D.L[k].map(a => path(smoothD(pts(a)), Object.assign({ width: w }, o || {})));
-  const bg = (k, w = 1.1, o) => ln(k, w, Object.assign({ color: BG }, o));
-  const g = o => Object.assign({ kind: 'guide' }, o);
-  const zone = k => polyD(pts(D.Z[k]));
-  const box = k => { const p = pts(D.Z[k]), xs = p.map(q => q[0]), ys = p.map(q => q[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; };
-  const shade = (k, sp, ang, o) => hatch(box(k), sp, ang, Object.assign({ clip: zone(k) }, o));
-  const tex = (arr, from, to, o) => arr.slice(from, to).map(a => path(smoothD(pts(a.slice(1))), Object.assign({ width: a[0], kind: 'hatch', dark: true, dur: 260, lag: 25, tip: false }, o)));
-  const NP = D.pelo.length, NF = D.falda.length;
-  const half = Math.ceil(NF / 2);
+  const { path } = window.G;
+  const scale = 0.39;
+  const position = (x, y) => [188 + x * scale, 17 + y * scale];
+  const stroke = (d, options) => path(d.replace(/(\d+(?:\.\d+)?) (\d+(?:\.\d+)?)/g, (_, x, y) =>
+    position(Number(x), Number(y)).map(value => value.toFixed(1)).join(' ')), options);
+  const guide = { kind: 'guide', width: 1.05, dur: 700 };
+  const backdrop = { color: '#b6aea4', width: 0.8, dur: 490, tip: false };
+  const steps = [];
+
+  function add(es, ru, group, options = {}) {
+    const lines = typeof group === 'number' ? window.NATALIA[group - 1] : group;
+    steps.push({ t: { es, ru }, draw: lines.map(d => stroke(d, { width: 1.2, dur: 500, ...options })) });
+  }
+
+  add('Traza el eje de la figura del peinado al pie. Marca la inclinación de los hombros y la cintura. El torso gira y el rostro vuelve hacia quien mira.',
+      'Проведите ось фигуры от макушки до стопы. Наметьте наклон плеч и линию талии. Корпус развёрнут, а лицо обращено к зрителю.', 1, guide);
+  add('Encaja la cabeza en un óvalo y marca la línea oblicua de los ojos. Desde la cintura, abre dos guías para reservar sitio a toda la cola del vestido.',
+      'Впишите голову в овал и наметьте наклонную линию глаз. От талии проведите две направляющие, оставляя место для всего шлейфа.', 2, guide);
+  add('Dibuja el perfil visible de la cara. Une frente, mejilla y mentón con curvas suaves. Marca después los dos lados del cuello.',
+      'Нарисуйте видимый контур лица. Плавно соедините лоб, щёку и подбородок. Затем обозначьте обе стороны шеи.', 3, { width: 1.35, dur: 820 });
+  add('Ubica las cejas y los párpados. El ojo más alejado se ve un poco más estrecho por el giro de la cabeza.',
+      'Наметьте брови и веки. Из-за поворота головы дальний глаз кажется чуть уже.', 4);
+  add('Dibuja el iris parcialmente tapado por el párpado superior. Refuerza la pupila y añade unas pestañas finas para definir la mirada.',
+      'Нарисуйте радужку, частично скрытую верхним веком. Подчеркните зрачок и добавьте несколько тонких ресниц.', 5, { width: .87, dur: 260 });
+  add('Resuelve la nariz con una línea suave en el puente y una curva corta en la punta. Dibuja la sonrisa cerrada y deja más ligero el contorno del labio inferior.',
+      'Наметьте переносицу лёгкой линией, а кончик носа — короткой дугой. Нарисуйте улыбку сомкнутых губ, оставив контур нижней губы более лёгким.', 6, { width: 1 });
+  add('Deja asomar la oreja entre el pelo. Dibuja el pendiente con un pequeño motivo y una gota alargada que cuelgue de él.',
+      'Покажите ухо между прядями. Нарисуйте серьгу в виде небольшого узора с подвеской-каплей.', 7, { width: .95, dur: 330 });
+  add('Desde el hombro cercano, baja por los dos bordes del brazo. Haz una curva suave en el codo y estrecha el contorno hacia la muñeca.',
+      'От ближнего плеча проведите две линии руки. Мягко обозначьте локоть и сузьте контур к запястью.', 8, { width: 1.45, dur: 1260 });
+  add('Dibuja la mano que toma la tela. Empieza por el contorno y separa los dedos con trazos cortos siguiendo el gesto.',
+      'Нарисуйте кисть, придерживающую ткань. Начните с контура и разделите пальцы короткими линиями по направлению жеста.', 9, { width: 1.05 });
+  add('Completa el brazo del lado opuesto y la mano relajada. Empieza cada línea donde reaparece debajo del pelo.',
+      'Дорисуйте дальнюю руку и свободно опущенную кисть. Начинайте линии там, где рука видна из-под волос.', 10);
+  add('Dibuja los bordes del corpiño. Usa dos líneas cercanas para los tirantes y une sus curvas con la banda de la cintura.',
+      'Нарисуйте края лифа. Обозначьте бретели двумя близкими линиями и соедините их изгибы с поясом.', 11, { width: 1.25 });
+  add('Abre la falda en dos grandes curvas. El borde de la izquierda se estira sobre el suelo. El de la derecha desciende primero y se ensancha después.',
+      'Раскройте юбку двумя длинными кривыми. Левый край стелется по земле, правый сначала идёт вниз, а затем расширяется.', 12, { width: 1.45, dur: 1080 });
+  add('Cierra el bajo de la falda con curvas de distintos tamaños. Deja abierto el tramo donde se verá el zapato.',
+      'Замкните подол волнами разного размера. Оставьте промежуток там, где будет видна туфля.', 13, { width: 1.38, dur: 940 });
+  add('En la abertura del vestido, dibuja el contorno de la pierna y el borde de la tela que la enmarca. Mantén las curvas suaves hasta el tobillo.',
+      'В разрезе платья нарисуйте контур ноги и обрамляющий её край ткани. Ведите плавные линии до щиколотки.', 14, { width: 1.28, dur: 840 });
+  add('Construye el zapato siguiendo la inclinación del pie. Dibuja la suela, el tacón, la tira delantera y la hebilla del tobillo.',
+      'Постройте туфлю по наклону стопы. Нарисуйте подошву, каблук, передний ремешок и пряжку у щиколотки.', 15, { width: .98, dur: 400 });
+  add('Marca la raya y el volumen del pelo en la parte alta. Desde la raíz, deja que los mechones cambien de dirección al rodear la frente.',
+      'Наметьте пробор и общий объём волос на макушке. У корней меняйте направление прядей, чтобы они обрамляли лоб.', 16, { width: 1.45, dur: 760 });
+  add('Baja con ondas a la izquierda del rostro. Alterna curvas largas y rizos cortos, dejando despejado el contorno del brazo.',
+      'Спускайтесь волнами слева от лица. Чередуйте длинные дуги и короткие локоны, оставляя контур руки открытым.', 17, { width: 1.38, dur: 730 });
+  add('Completa la silueta del pelo sobre la espalda. Deja que algunas puntas sobresalgan y que otras se vuelvan hacia el interior.',
+      'Завершите силуэт волос на спине. Одни кончики выпустите наружу, другие заверните внутрь.', 18, { width: 1.38, dur: 640 });
+  add('Agrega líneas finas desde la raya hasta las sienes. Júntalas donde el pelo se curva y deja espacios blancos donde recibe luz.',
+      'Добавьте тонкие линии от пробора к вискам. Сближайте их на изгибах и оставляйте белые промежутки на свету.', 19, { width: .82, dur: 470 });
+  add('Dentro de los mechones de la izquierda, dibuja líneas que acompañen el movimiento. Detén el trazo donde una onda cubre a otra.',
+      'В левых прядях проведите линии по направлению движения. Прерывайте штрих там, где одна волна перекрывает другую.', 20, { width: .82, dur: 470 });
+  add('Detalla las ondas sobre el hombro y en la parte alta de la espalda. Conserva franjas de papel blanco entre dos grupos de líneas.',
+      'Уточните волны над плечом и в верхней части спины. Между группами линий оставьте белые полосы бумаги.', 21, { width: .82, dur: 480 });
+  add('Termina el pelo con curvas en S y espirales abiertas. A medida que te acerques a las puntas, aligera la presión del lápiz.',
+      'Завершите волосы S-образными линиями и открытыми спиралями. У самых кончиков ослабьте нажим карандаша.', 22, { width: .82, dur: 490 });
+  add('Haz converger los primeros pliegues en la mano que sujeta la tela. A partir de ese punto, abre las líneas hacia la cintura y hacia abajo.',
+      'Сведите первые складки к кисти, которая держит ткань. От неё разведите линии вверх к талии и вниз.', 23, { width: .95 });
+  add('Traza varios pliegues desde la mano hasta la cola izquierda. Deja respirar la tela con curvas largas y espacios irregulares entre ellas.',
+      'Проведите несколько складок от кисти к левому краю шлейфа. Ведите длинные кривые, оставляя между ними промежутки разной ширины.', 24, { width: .94, dur: 770 });
+  add('A la derecha, los pliegues nacen en la cintura y se separan al tocar el suelo. Varía la presión para sugerir qué bordes quedan más cerca.',
+      'Справа складки начинаются у талии и расходятся у земли. Меняйте нажим, чтобы показать, какие края ближе.', 25, { width: .96, dur: 790 });
+  add('Agrega vueltas suaves al bajo, donde la tela se dobla sobre sí misma. Repite solo algunos bordes para sugerir su grosor.',
+      'Добавьте мягкие завитки по подолу, где ткань подворачивается. Продублируйте лишь отдельные края, чтобы передать толщину.', 26, { width: .88 });
+  add('Las líneas detrás de la pierna corresponden a otra capa de tela. Hazlas más finas y cercanas entre sí para darle profundidad a la abertura.',
+      'Линии за ногой относятся к внутреннему слою ткани. Сделайте их тоньше и ближе друг к другу, чтобы обозначить глубину разреза.', 27, { width: .73 });
+  add('Detalla el corpiño con hojas pequeñas y líneas curvas. Mantén estos detalles más finos que el contorno del vestido.',
+      'Украсьте лиф небольшими листьями и завитками. Эти детали рисуйте тоньше контура платья.', 28, { width: .76, dur: 350 });
+
+  function star(x, y, height, width) {
+    return `M${x} ${y-height} L${x+2} ${y-3} L${x+width} ${y-5} L${x+3} ${y} L${x+width} ${y+4} L${x+1} ${y+3} L${x-1} ${y+height} L${x-3} ${y+2} L${x-width} ${y+5} L${x-4} ${y} L${x-width} ${y-4} L${x-2} ${y-3} Z`;
+  }
+  add('Distribuye algunas estrellas bordadas a lo largo de los pliegues. Cambia su tamaño y deja bastante espacio entre ellas. Ahora puedes borrar las guías.',
+      'Расположите несколько вышитых звёзд вдоль складок. Меняйте их размер и оставляйте между ними достаточно места. Теперь сотрите направляющие.',
+      [[609,619,11,7],[581,694,12,8],[580,791,13,9],[483,898,11,8],[461,984,12,9],[436,1061,12,8],[392,1202,13,9]].map(p => star(...p)),
+      { width: .76, dur: 300 });
+  steps.at(-1).erase = ['guide'];
+
+  add('Al fondo, dibuja los aleros y las bases de los edificios de la izquierda con poca presión. Dirige las líneas de la calle hacia el centro del canal.',
+      'На заднем плане лёгким нажимом наметьте карнизы и основания домов слева. Направляйте линии улицы к середине канала.', 29, backdrop);
+  add('Añade las fachadas de la derecha. Separa los pisos con unas pocas líneas y deja que todo el fondo se interrumpa al llegar al pelo de Natalia.',
+      'Добавьте фасады справа. Разделите этажи несколькими линиями и прерывайте фон там, где начинается силуэт волос Натальи.', 30, backdrop);
+
+  function arch(x, y, w, h) {
+    return `M${x} ${y+h} L${x} ${y+w} Q${x} ${y+4} ${x+w/2} ${y} Q${x+w} ${y+4} ${x+w} ${y+w} L${x+w} ${y+h} Z`;
+  }
+  add('Dibuja ventanas en arco. Las que están más cerca son altas y separadas. A lo lejos se achican y quedan más juntas.',
+      'Нарисуйте арочные окна. Ближние окна выше, а промежутки между ними шире. Вдали окна уменьшаются и сближаются.',
+      [[27,324,13,51],[53,335,12,48],[76,344,11,46],[102,350,13,51],[129,366,11,46],[155,379,11,40],[180,393,9,38],[211,423,8,35],
+       [44,475,21,75],[114,461,15,84],[145,462,14,82],[173,468,12,76],[259,456,8,29],[281,464,8,25],[303,475,7,23],
+       [864,424,8,31],[903,387,11,42],[928,378,12,42],[954,363,12,48],[988,328,14,54],[1014,314,14,57],[1041,302,15,59],
+       [912,479,13,57],[942,466,14,68],[993,449,16,85],[1026,435,16,98],[1050,424,14,107]].map(p => arch(...p)),
+      { ...backdrop, dur: 270, lag: 90 });
+  add('En el centro lejano, sugiere la cúpula y su reflejo con curvas pálidas. Mantén el cielo y casi toda el agua en blanco.',
+      'Вдали по центру лёгкими дугами наметьте купол и его отражение. Оставьте небо и почти всю воду белыми.', 31, backdrop);
+  const ripples = [
+    [23,583,64],[122,579,65],[195,588,72],[275,597,82],[315,610,104],[232,633,101],
+    [865,597,61],[935,623,112],[903,653,77],[48,810,100],[140,817,115],[161,826,98],
+    [127,838,96],[139,848,115],[97,861,84],[125,879,69],[87,898,59],[81,917,36],
+    [341,550,48],[363,559,58],[315,568,78]
+  ].map(([x,y,w]) => `M${x} ${y} Q${x+Math.round(w/2)} ${y-3} ${x+w} ${y}`);
+  steps.at(-1).draw.push(...ripples.slice(-3).map(d => stroke(d, { ...backdrop, dur: 250 })));
+
+  add('Traza primero el hierro curvo de la proa y luego el casco. La curva baja cerca de la proa y se eleva suavemente hacia el asiento.',
+      'Сначала нарисуйте изогнутый носовой гребень гондолы, затем корпус. Его линия опускается у носа и плавно поднимается к сиденью.', 32, { ...backdrop, color:'#8e857b', width: 1.05 });
+  add('Añade el asiento y tres líneas paralelas al borde del casco. Conserva el interior de la góndola claro para que permanezca en segundo plano.',
+      'Добавьте сиденье и три линии вдоль борта. Оставьте гондолу светлой, чтобы она оставалась на втором плане.', 33, { ...backdrop, color:'#a69b90', width: .85 });
+  add('Sugiere el agua con rayas casi horizontales, cortas a lo lejos y más largas junto a la góndola. Deja espacios de papel entre los reflejos.',
+      'Передайте воду почти горизонтальными штрихами: короткими вдали и более длинными у гондолы. Оставляйте белые промежутки между отражениями.',
+      ripples.slice(0,-3), { ...backdrop, dur: 220, lag: 85 });
+  add('Marca unas juntas discretas en la piedra bajo el zapato y el vestido. Compara tu versión con la ilustración completa y revisa que la mirada siga siendo lo primero que se ve.',
+      'Наметьте несколько швов каменной мостовой под туфлей и платьем. Сравните рисунок с образцом и убедитесь, что взгляд Натальи по-прежнему первым привлекает внимание.',
+      ['M427 1379 L521 1379','M439 1393 L522 1392','M645 1396 L719 1397','M901 1414 L1051 1412',
+       'M497 1366 L479 1379','M488 1381 L469 1392','M672 1397 L661 1409','M520 1410 L663 1409','M511 1410 L495 1422',
+       'M45 1413 L137 1410','M155 1402 L144 1411','M870 1423 L1000 1421'], { ...backdrop, dur: 270 });
 
   window.LESSONS.push({
-    id: 'natalia', module: 'retrato', level: 'avanzado',
+    id: 'natalia',
+    module: 'retrato',
+    level: 'avanzado',
     title: { es: 'Natalia en Venecia', ru: 'Наталья в Венеции' },
     intro: {
-      es: 'Natalia, de «La máscara veneciana», con un vestido largo junto al Gran Canal de Venecia. La figura es la protagonista: la dibujaremos con línea firme y oscura, mientras que el fondo irá con líneas suaves y claras para que ella destaque. Necesitas lápices HB, 2B y 4B y una goma.',
-      ru: 'Наталья из «Венецианской маски» в длинном платье у Гранд-канала в Венеции. Главная — фигура: её мы рисуем уверенной тёмной линией, а фон — мягкими светлыми линиями, чтобы она выделялась. Понадобятся карандаши HB, 2B и 4B и ластик.'
+      es: 'Dibuja a Natalia junto al canal, con un vestido largo bordado de estrellas. Empieza por el gesto de la figura y termina con la góndola y Venecia en líneas claras. Puedes abrir la ilustración completa de referencia antes de empezar o al terminar.',
+      ru: 'Нарисуйте Наталью у канала в длинном платье со звёздной вышивкой. Начните с позы и закончите лёгкими линиями гондолы и Венеции. Иллюстрацию-образец можно открыть в начале и в конце урока.'
     },
     reference: 'img/natalia.webp',
-    steps: [
-      // ---- encaje
-      { t: { es: 'El encaje: una línea de acción ligeramente curva, desde la cabeza hasta el pie. Natalia gira el torso y mira hacia nosotros por encima del hombro.',
-             ru: 'Построение: слегка изогнутая линия действия от головы до стопы. Наталья разворачивает корпус и смотрит на нас через плечо.' },
-        draw: [path(smoothD([T(950, 330), T(990, 700), T(1000, 1000), T(960, 1500), T(970, 2040)]), g())] },
-      { t: { es: 'Un óvalo para la cabeza. Mide con él: la figura entera tiene unas siete cabezas y media de alto.',
-             ru: 'Овал для головы. Измеряйте им: вся фигура — примерно семь с половиной голов в высоту.' },
-        draw: [ellipse(...T(945, 505), 78 * s, 100 * s, g())] },
-      { t: { es: 'La línea de los hombros, inclinada, y la cintura. Marca también dónde queda el pie.',
-             ru: 'Линия плеч — наклонная — и талия. Отметьте также, где стоит стопа.' },
-        draw: [line(...T(880, 650), ...T(1120, 700), g()), line(...T(950, 990), ...T(1125, 985), g()), line(...T(900, 2048), ...T(1030, 2048), g())] },
-      { t: { es: 'El vestido es un gran triángulo que se abre desde la cintura hasta el suelo, con la cola hacia la izquierda.',
-             ru: 'Платье — большой треугольник, расширяющийся от талии к земле, со шлейфом влево.' },
-        draw: [path(polyD([T(1040, 990), T(230, 1990), T(1620, 2050)]), g())] },
-      // ---- fondo claro
-      { t: { es: 'Ahora el fondo, siempre con lápiz duro y sin apretar. La línea del agua, recta, a la altura de los hombros.',
-             ru: 'Теперь фон — всегда твёрдым карандашом и без нажима. Линия воды, ровная, на уровне плеч.' },
-        draw: bg('horizonte', 1.2) },
-      { t: { es: 'Los palacios de la izquierda: la línea de los tejados baja hacia el centro en perspectiva. Añade unas verticales.',
-             ru: 'Дворцы слева: линия крыш в перспективе опускается к центру. Добавьте несколько вертикалей.' },
-        draw: [...bg('edifL_techo'), ...bg('edifL_base'), ...bg('edifL_v', .9)] },
-      { t: { es: 'Unas ventanas muy simples, apenas sugeridas: el fondo no debe competir con Natalia.',
-             ru: 'Очень простые окна, лишь намёком: фон не должен спорить с Натальей.' },
-        draw: bg('edifL_ventanas', .8) },
-      { t: { es: 'En el centro, la cúpula de la iglesia: un arco, la linterna arriba y el tambor debajo.',
-             ru: 'В центре — купол собора: дуга, фонарь наверху и барабан внизу.' },
-        draw: [...bg('cupula', 1.1), ...bg('linterna', .9), ...bg('tambor', .9)] },
-      { t: { es: 'Los palacios de la derecha, también en perspectiva, más pequeños hacia el centro.',
-             ru: 'Дворцы справа, тоже в перспективе, уменьшаются к центру.' },
-        draw: [...bg('edifR_techo'), ...bg('edifR_base'), ...bg('edifR_v', .9)] },
-      { t: { es: 'La góndola grande: una curva larga que sube en la proa, y la línea del casco debajo.',
-             ru: 'Большая гондола: длинная кривая, поднимающаяся к носу, и линия корпуса снизу.' },
-        draw: [...bg('gondola_top', 1.3), ...bg('gondola_bot', 1.3), ...bg('gondola_proa', 1.2)] },
-      { t: { es: 'Unas góndolas pequeñas a lo lejos, solo una curva cada una.',
-             ru: 'Несколько маленьких гондол вдали — по одной кривой.' },
-        draw: [...bg('gondola2', 1), ...bg('gondola3', 1), ...bg('gondola4', 1)] },
-      { t: { es: 'El agua: trazos horizontales sueltos, más juntos cerca de la orilla de abajo.',
-             ru: 'Вода: свободные горизонтальные штрихи, гуще ближе к нижнему краю.' },
-        draw: D.fondo.map(a => path(smoothD(pts(a)), { kind: 'hatch', light: true, color: BG, width: .9, dur: 220, lag: 20, tip: false })) },
-      // ---- figura
-      { t: { es: 'Natalia, con lápiz blando: el óvalo de la cara, girado tres cuartos, con la barbilla pequeña.',
-             ru: 'Наталья — мягким карандашом: овал лица в три четверти с маленьким подбородком.' },
-        draw: ln('cara', 2) },
-      { t: { es: 'Las cejas, finas y arqueadas.', ru: 'Брови — тонкие и изогнутые.' },
-        draw: [...ln('cejaL', 1.8), ...ln('cejaR', 1.8)] },
-      { t: { es: 'Los ojos grandes y almendrados; el de atrás se ve más estrecho por el giro. Marca las pupilas oscuras.',
-             ru: 'Большие миндалевидные глаза; дальний уже из-за поворота. Наметьте тёмные зрачки.' },
-        draw: [...ln('ojoL', 2), ...ln('ojoL2', 1.2), ...ln('ojoR', 2.2), ...ln('ojoR2', 1.2),
-               dot(...T(985, 461), { r: 9 * s }), dot(...T(894, 472), { r: 6 * s })] },
-      { t: { es: 'La nariz con una sola línea que baja y la sombra de la base.', ru: 'Нос — одной линией вниз и тень основания.' },
-        draw: ln('nariz', 1.6) },
-      { t: { es: 'La boca: labios llenos, con una sonrisa suave.', ru: 'Рот: полные губы с лёгкой улыбкой.' },
-        draw: [...ln('labioSup', 1.8), ...ln('labioInf', 1.5)] },
-      { t: { es: 'La oreja asoma entre el pelo, con un pendiente largo que cuelga.', ru: 'Ухо выглядывает из-под волос, с длинной висячей серьгой.' },
-        draw: [...ln('oreja', 1.5), ...ln('pendiente', 1.4)] },
-      { t: { es: 'El cuello y el hombro redondeado que se ve de espaldas.', ru: 'Шея и округлое плечо, видное со спины.' },
-        draw: [...ln('cuello', 1.7), ...ln('hombro', 2)] },
-      { t: { es: 'El brazo cae relajado junto al cuerpo: dos líneas que se estrechan hacia la muñeca.', ru: 'Рука свободно опущена вдоль тела: две линии, сужающиеся к запястью.' },
-        draw: [...ln('brazoExt', 2), ...ln('brazoInt', 1.8)] },
-      { t: { es: 'La mano recoge un poco la falda. Sugiere los dedos con dos líneas.', ru: 'Кисть слегка придерживает юбку. Наметьте пальцы двумя линиями.' },
-        draw: [...ln('mano', 1.7), ...ln('dedos', 1.2)] },
-      { t: { es: 'La espalda descubierta: una curva suave hasta la cintura, y el tirante fino del vestido.', ru: 'Открытая спина: плавная дуга до талии и тонкая бретелька платья.' },
-        draw: [...ln('espalda', 1.8), ...ln('tirante', 1.3)] },
-      { t: { es: 'El escote en V de la espalda baja hasta la cintura. Marca la cintura del vestido.', ru: 'V-образный вырез на спине спускается до талии. Наметьте линию талии платья.' },
-        draw: [...ln('escote', 1.8), ...ln('cintura', 1.8)] },
-      { t: { es: 'El borde izquierdo de la falda: una curva larga que se abre en la cola.', ru: 'Левый край юбки: длинная кривая, раскрывающаяся в шлейф.' },
-        draw: ln('faldaL', 2.2, { dur: 2200 }) },
-      { t: { es: 'El borde derecho de la falda cae y se abre hacia el suelo.', ru: 'Правый край юбки ниспадает и расширяется к земле.' },
-        draw: ln('faldaR', 2.2, { dur: 2200 }) },
-      { t: { es: 'La pierna asoma por la abertura del vestido.', ru: 'Нога видна в разрезе платья.' },
-        draw: [...ln('piernaL', 1.8), ...ln('piernaR', 1.8)] },
-      { t: { es: 'La tobillera y el zapato de tacón alto.', ru: 'Браслет на щиколотке и туфля на высоком каблуке.' },
-        draw: [...ln('tobillera', 1.3), ...ln('zapato', 1.9), ...ln('tacon', 1.9)] },
-      { t: { es: 'El bajo del vestido, ondulado, cerrando la cola sobre el suelo.', ru: 'Подол платья, волнистый, замыкает шлейф на земле.' },
-        draw: ln('bajo', 1.8, { dur: 2000 }) },
-      { t: { es: 'La silueta del pelo: largo y ondulado, cae sobre la espalda y llega a la cintura.', ru: 'Силуэт волос: длинные волнистые волосы падают на спину до талии.' },
-        draw: [...ln('peloContorno', 2.2, { dur: 2200 }), ...ln('peloIzq', 2.2, { dur: 2000 })] },
-      { t: { es: 'Los mechones: líneas largas que siguen la caída del pelo.', ru: 'Пряди: длинные линии по направлению волос.' },
-        draw: tex(D.pelo, 0, Math.ceil(NP / 2), { lag: 40 }) },
-      { t: { es: 'Los rizos de las puntas, sueltos y enroscados.', ru: 'Локоны на концах — свободные и закрученные.' },
-        draw: tex(D.pelo, Math.ceil(NP / 2), NP, { lag: 40 }) },
-      { t: { es: 'Los pliegues del vestido, primero los grandes: líneas largas que nacen en la cintura y se abren hacia el suelo.', ru: 'Складки платья, сначала крупные: длинные линии от талии, расходящиеся к земле.' },
-        draw: tex(D.falda, 0, half, { lag: 12 }) },
-      { t: { es: 'Los pliegues finos, entre los grandes.', ru: 'Тонкие складки между крупными.' },
-        draw: tex(D.falda, half, NF, { lag: 10 }) },
-      { t: { es: 'Borra el encaje. Ahora, el tono: el pelo, oscuro, con lápiz blando.', ru: 'Сотрите построение. Теперь тон: волосы — тёмные, мягким карандашом.' },
-        erase: ['guide'],
-        draw: [...shade('peloL', 3.2, 80, { dark: true }), ...shade('peloR', 3.2, 70, { dark: true }), ...shade('peloT', 3.2, 20, { dark: true, minus: [zone('cara')] })] },
-      { t: { es: 'El vestido también va oscuro: rayado que sigue los pliegues hacia el suelo, sin tapar la pierna.', ru: 'Платье тоже тёмное: штриховка по складкам к земле, не закрывая ногу.' },
-        draw: shade('vestido', 4.2, 78, { minus: [zone('pierna')] }) },
-      { t: { es: 'Un segundo rayado, casi vertical, que sigue la caída de la tela y oscurece la falda.', ru: 'Второй слой штриховки, почти вертикальный, по направлению ткани — он затемняет юбку.' },
-        draw: shade('vestido', 5.5, 100, { minus: [zone('pierna')], light: true }) },
-      { t: { es: 'La piel, muy suave: un poco de sombra en el brazo, del lado contrario a la luz.', ru: 'Кожа — очень мягко: немного тени на руке, с противоположной от света стороны.' },
-        draw: shade('brazo', 6, 80, { light: true }) },
-      { t: { es: 'El fondo, apenas un tono gris claro en la góndola. Así Natalia, oscura, destaca sobre una Venecia luminosa.', ru: 'Фон — лишь светло-серый тон на гондоле. Так тёмная Наталья выделяется на фоне светлой Венеции.' },
-        draw: shade('gondola', 7, 15, { light: true, color: BG, minus: [zone('vestido')] }) },
-      { t: { es: 'Un toque de rojo en los labios, como en el original. ¡Natalia en Venecia está lista!', ru: 'Немного красного на губах, как в оригинале. «Наталья в Венеции» готова!' },
-        draw: [fill(zone('labios'), { color: '#b53a3a', fo: .85 })] }
-    ]
+    steps
   });
 })();
