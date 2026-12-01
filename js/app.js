@@ -73,6 +73,11 @@
         n = mk('path', { d: item.d, class: 's s-' + kind + (item.light ? ' light' : '') + (item.dark ? ' dark' : '') + isNew });
         if (item.width) n.style.strokeWidth = item.width;
       }
+      if (item.color) {
+        if (item.type === 'fill') { n.style.fill = item.color; n.style.mixBlendMode = 'multiply'; if (item.fo != null) n.style.fillOpacity = item.fo; }
+        else if (item.type === 'dot') n.style.fill = item.color;
+        else n.style.stroke = item.color;
+      }
       if (item.clip || item.minus) n.setAttribute('mask', `url(#${this.mask(item)})`);
       return n;
     }
