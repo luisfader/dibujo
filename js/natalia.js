@@ -14,8 +14,8 @@
     const draw = lines.map(line => {
       const style = { width: 1.2, dur: 500, ...options };
       if (typeof line === 'string') return stroke(line, style);
-      const [d, width] = line;
-      return stroke(d, { ...style, width });
+      const [d, width, color] = line;
+      return stroke(d, { ...style, width, ...(color ? { color } : {}) });
     });
     steps.push({ t: { es, ru }, draw });
   }
@@ -30,8 +30,8 @@
       'Наметьте брови и веки. Из-за поворота головы дальний глаз кажется чуть уже.', 4);
   add('Dibuja el iris parcialmente tapado por el párpado superior. Refuerza la pupila y añade unas pestañas finas para definir la mirada.',
       'Нарисуйте радужку, частично скрытую верхним веком. Подчеркните зрачок и добавьте несколько тонких ресниц.', 5, { width: .87, dur: 260 });
-  add('Resuelve la nariz con una línea suave en el puente y una curva corta en la punta. Dibuja la sonrisa cerrada y deja más ligero el contorno del labio inferior.',
-      'Наметьте переносицу лёгкой линией, а кончик носа — короткой дугой. Нарисуйте улыбку сомкнутых губ, оставив контур нижней губы более лёгким.', 6, { width: 1 });
+  add('Sugiere el puente y la punta de la nariz con trazos cortos. Para la sonrisa, da más peso a la línea entre los labios y levanta apenas la comisura visible. Indica el volumen del labio inferior con una curva suave.',
+      'Наметьте переносицу и кончик носа короткими линиями. Сделайте линию между губами чуть выразительнее и слегка приподнимите видимый уголок рта. Объём нижней губы передайте мягкой дугой.', 6, { width: 1, dur: 400 });
   add('Deja asomar la oreja entre el pelo. Dibuja el pendiente con un pequeño motivo y una gota alargada que cuelgue de él.',
       'Покажите ухо между прядями. Нарисуйте серьгу в виде небольшого узора с подвеской-каплей.', 7, { width: .95, dur: 330 });
   add('Desde el hombro cercano, baja por los dos bordes del brazo. Haz una curva suave en el codo y estrecha el contorno hacia la muñeca.',
@@ -40,8 +40,8 @@
       'Нарисуйте кисть, придерживающую ткань. Начните с контура и разделите пальцы короткими линиями по направлению жеста.', 9, { width: 1.05 });
   add('Completa el brazo del lado opuesto y la mano relajada. Empieza cada línea donde reaparece debajo del pelo.',
       'Дорисуйте дальнюю руку и свободно опущенную кисть. Начинайте линии там, где рука видна из-под волос.', 10);
-  add('Dibuja los bordes del corpiño. Usa dos líneas cercanas para los tirantes y une sus curvas con la banda de la cintura.',
-      'Нарисуйте края лифа. Обозначьте бретели двумя близкими линиями и соедините их изгибы с поясом.', 11, { width: 1.25 });
+  add('Dibuja el borde del vestido desde el hombro hasta la cintura. Interrumpe el tirante donde lo tapa el mechón y sugiere el omóplato con una curva liviana.',
+      'Проведите край платья от плеча до талии. Прервите линию бретели там, где её скрывает прядь, и наметьте лопатку лёгкой дугой.', 11, { width: 1.25 });
   add('Abre la falda en dos grandes curvas. El borde de la izquierda se estira sobre el suelo. El de la derecha desciende primero y se ensancha después.',
       'Раскройте юбку двумя длинными кривыми. Левый край стелется по земле, правый сначала идёт вниз, а затем расширяется.', 12, { width: 1.45, dur: 1080 });
   add('Cierra el bajo de la falda con curvas de distintos tamaños. Deja abierto el tramo donde se verá el zapato.',
