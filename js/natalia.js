@@ -11,7 +11,13 @@
 
   function add(es, ru, group, options = {}) {
     const lines = typeof group === 'number' ? window.NATALIA[group - 1] : group;
-    steps.push({ t: { es, ru }, draw: lines.map(d => stroke(d, { width: 1.2, dur: 500, ...options })) });
+    const draw = lines.map(line => {
+      const style = { width: 1.2, dur: 500, ...options };
+      if (typeof line === 'string') return stroke(line, style);
+      const [d, width] = line;
+      return stroke(d, { ...style, width });
+    });
+    steps.push({ t: { es, ru }, draw });
   }
 
   add('Traza el eje de la figura del peinado al pie. Marca la inclinación de los hombros y la cintura. El torso gira y el rostro vuelve hacia quien mira.',
