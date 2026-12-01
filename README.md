@@ -14,7 +14,7 @@ Cada vez que se presiona **Siguiente** aparece una nueva línea, animada del pun
 | 03 · Figura y fondo | ¿Qué es figura y fondo? · El jarrón de Rubin |
 | 04 · Naturaleza muerta | La manzana · Bodegón: jarra y manzana |
 | 05 · Paisaje | El mar y la isla · Lago, bosque y montañas · El desierto · Siberia en invierno |
-| 06 · Retrato (avanzado) | Una sonrisa · Miguel de Cervantes · Messi |
+| 06 · Retrato (avanzado) | Una sonrisa · Miguel de Cervantes · Messi · Natalia en Venecia |
 | 07 · Color | El Principito y la rosa |
 
 ## Uso en clase
