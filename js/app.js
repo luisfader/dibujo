@@ -62,8 +62,31 @@
       return t;
     }
 
+    inkLayer(ink, root) {
+      const { src, x, y, width, height } = ink;
+      const bounds = { x, y, width, height };
+      const id = 'lfi' + (++uid);
+      const mask = mk('mask', { ...bounds, id, maskUnits: 'userSpaceOnUse' });
+      const filter = mk('filter', { ...bounds, id: id + '-paper', filterUnits: 'userSpaceOnUse',
+        'color-interpolation-filters': 'sRGB' });
+      // Conserva la intensidad del trazo y deja transparente el papel blanco.
+      filter.append(mk('feColorMatrix', { type: 'matrix', values: [
+        '0 0 0 0 .11',
+        '0 0 0 0 .102',
+        '0 0 0 0 .094',
+        '-.223 -.750 -.077 0 1.035'
+      ].join(' ') }));
+      this.defs.append(mask, filter);
+      root.append(mk('image', { ...bounds, href: src, mask: `url(#${id})`, filter: `url(#${id}-paper)` }));
+      return mask;
+    }
+
     create(item, isCur) {
       const kind = item.kind || 'main';
+      if (kind === 'trace') {
+        return mk('path', { d: item.d, fill: 'none', stroke: '#fff',
+          'stroke-width': item.width, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+      }
       const isNew = isCur && /^(main|guide|hidden|dot)$/.test(kind) ? ' is-new' : '';
       let n;
       if (item.type === 'dot') n = mk('circle', { cx: item.x, cy: item.y, r: item.r || 5, class: 'dot' + isNew });
@@ -106,7 +129,7 @@
         else if (item.dur) { e.dur = item.dur; e.lag = item.dur + 60; }
         else { e.dur = clamp(len / 0.42, 380, 2600); e.lag = e.dur + 140; }
         if (item.lag != null) e.lag = item.lag;
-        e.tip = /^(main|guide|hidden)$/.test(kind) && item.tip !== false;
+        e.tip = /^(main|guide|hidden|trace)$/.test(kind) && item.tip !== false;
       } else {
         node.style.opacity = 0;
         e.dur = type === 'fill' ? 750 : type === 'dot' ? 280 : 450;
@@ -123,6 +146,7 @@
       svg.append(this.defs);
       const root = mk('g', { class: 'drawing' });
       svg.append(root);
+      const inkMask = lesson.ink && this.inkLayer(lesson.ink, root);
       const tip = mk('g', { class: 'tip' });
       tip.append(mk('circle', { r: 11, class: 'tip-halo' }), mk('circle', { r: 4, class: 'tip-dot' }));
       tip.style.display = 'none';
@@ -135,7 +159,7 @@
           const at = this.erasedAt(steps, item, k, stepIdx);
           if (at && (at < stepIdx || !animate)) continue;
           const node = this.create(item, isCur && animate);
-          root.append(node);
+          (item.kind === 'trace' ? inkMask : root).append(node);
           if (isCur && animate) timeline.push(this.prep(node, item));
           if (at === stepIdx) erasing.push(node);
         }
