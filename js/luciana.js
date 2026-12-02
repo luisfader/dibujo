@@ -48,8 +48,8 @@
   add('Encaja el ojo del lado derecho del papel. Su abertura se estrecha al acercarse a la sien. Mantén liviana la línea inferior.',
       'Впишите глаз справа на листе. Его разрез сужается у виска. Нижнюю линию ведите с лёгким нажимом.',
       'farEye');
-  add('Traza los iris donde miran hacia quien dibuja. Deja que el párpado superior tape una parte de cada círculo.',
-      'Нарисуйте радужки так, чтобы взгляд был направлен на зрителя. Верхние веки частично перекрывают обе окружности.',
+  add('Orienta ambos iris en la misma dirección. Adapta su tamaño a la perspectiva de cada ojo y deja que el párpado superior cubra parte de cada iris.',
+      'Направьте обе радужки в одну сторону. Учитывайте перспективу каждого глаза и оставьте часть радужки под верхним веком.',
       'irises');
   steps.push({
     t: {
@@ -57,10 +57,10 @@
       ru: 'Поместите зрачки внутри радужек. Оставьте в верхней части каждого небольшой светлый блик.'
     },
     draw: [
-      dot(...coordinates(455.5, 575.5), { r: 5.2, color: ink }),
-      dot(...coordinates(649.5, 489), { r: 4.45, color: ink }),
-      dot(...coordinates(459.2, 570.9), { r: 1.12, color: paper }),
-      dot(...coordinates(652.2, 484.8), { r: 1.02, color: paper })
+      dot(...coordinates(465, 574), { r: 4.85, color: ink }),
+      dot(...coordinates(646, 490), { r: 3.95, color: ink }),
+      dot(...coordinates(468, 570), { r: 1.08, color: paper }),
+      dot(...coordinates(648.6, 486.6), { r: .88, color: paper })
     ]
   });
   add('Agrega las pestañas de a una. Haz más largas las del extremo del párpado superior y apenas insinúa las de abajo.',
@@ -72,8 +72,8 @@
   add('Dibuja la punta y el ala de la nariz. Marca el orificio con un arco breve y deja que las curvas de alrededor se pierdan poco a poco.',
       'Нарисуйте кончик и крыло носа. Ноздрю обозначьте короткой дугой, а соседние линии постепенно сведите на нет.',
       'nose');
-  add('Traza la línea de encuentro de los labios. Acompaña la inclinación de la cara y afina el trazo al llegar a las comisuras.',
-      'Проведите линию смыкания губ по наклону головы, ослабляя нажим у уголков рта.',
+  add('Traza la línea de encuentro de los labios y levanta apenas las comisuras. Sigue la inclinación de la cara para que la sonrisa se vea natural.',
+      'Проведите линию смыкания губ и чуть приподнимите уголки рта. Учитывайте наклон головы, чтобы улыбка выглядела естественно.',
       'lipSeam');
   add('Marca el arco del labio superior y sugiere el volumen del inferior con una línea fina. Borra las guías de la cara para revisar la expresión.',
       'Обозначьте изгиб верхней губы и передайте объём нижней тонкой линией. Сотрите направляющие лица и проверьте выражение.',
