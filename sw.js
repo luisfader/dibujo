@@ -1,5 +1,5 @@
 /* Luis Fader Arte — service worker (generado por tools/sw.py). Permite usar la app sin internet. */
-const CACHE = 'lfa-c20ca85821';
+const CACHE = 'lfa-9691944308';
 const FILES = [
   './',
   'index.html',
@@ -30,6 +30,8 @@ const FILES = [
   'js/rialto.js',
   'js/tatiana-data.js',
   'js/tatiana.js',
+  'img/bogatir-original.webp',
+  'img/bogatir-referencia.html',
   'img/bogatir.webp',
   'img/eugenia.webp',
   'img/icons/apple-touch-icon.png',

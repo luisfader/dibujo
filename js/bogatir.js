@@ -86,7 +86,7 @@
       es: 'Dibuja al bogatir mirando a lo lejos con la mano sobre los ojos. Usa un lápiz HB y una goma. Empieza por el gesto y sigue con el casco, el rostro, la barba y el escudo.',
       ru: 'Нарисуйте богатыря, который вглядывается вдаль, прикрыв глаза рукой. Возьмите карандаш HB и ластик. Начните с позы, затем нарисуйте шлем, лицо, бороду и щит.'
     },
-    reference: 'img/bogatir.webp',
+    reference: 'img/bogatir-referencia.html',
     steps
   });
 })();

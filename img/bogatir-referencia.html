@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es" data-lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El bogatir · Dibujos de referencia</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .reference-page { padding-top: 32px; }
+    .references { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 24px; }
+    .references figure { min-width: 0; margin: 0; }
+    .references figcaption { margin-top: 12px; font-weight: 600; }
+    .references .sheet { display: block; padding: 8px; background: white; }
+    .references img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: contain; }
+  </style>
+  <script>
+    let lang = /^ru/i.test(navigator.language || '') ? 'ru' : 'es';
+    try { lang = localStorage.getItem('lfa-lang') || lang; } catch {}
+    if (lang === 'ru') {
+      document.documentElement.lang = 'ru';
+      document.documentElement.dataset.lang = 'ru';
+      document.title = 'Богатырь · Рисунки для справки';
+    }
+  </script>
+</head>
+<body>
+  <main class="reference-page">
+    <nav class="crumbs">
+      <a href="../#/leccion/bogatir"><span class="es" lang="es">← Volver a la lección</span><span class="ru" lang="ru">← К уроку</span></a>
+    </nav>
+    <header class="lesson-head">
+      <h1><span class="es" lang="es">El bogatir</span><span class="ru" lang="ru">Богатырь</span></h1>
+    </header>
+    <div class="references">
+      <figure>
+        <a class="sheet" href="bogatir-original.webp" aria-labelledby="original">
+          <img src="bogatir-original.webp" alt="" width="788" height="645">
+        </a>
+        <figcaption id="original"><span class="es" lang="es">Dibujo original de Luis Fader</span><span class="ru" lang="ru">Оригинал Луиса Фадера</span></figcaption>
+      </figure>
+      <figure>
+        <a class="sheet" href="bogatir.webp" aria-labelledby="lineal">
+          <img src="bogatir.webp" alt="" width="1316" height="1042">
+        </a>
+        <figcaption id="lineal"><span class="es" lang="es">Versión lineal de la lección</span><span class="ru" lang="ru">Линейный рисунок из урока</span></figcaption>
+      </figure>
+    </div>
+  </main>
+</body>
+</html>
