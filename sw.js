@@ -1,5 +1,5 @@
 /* Luis Fader Arte — service worker (generado por tools/sw.py). Permite usar la app sin internet. */
-const CACHE = 'lfa-63ba9e1ef1';
+const CACHE = 'lfa-2b888b5c78';
 const FILES = [
   './',
   'index.html',
@@ -13,6 +13,7 @@ const FILES = [
   'js/eugenia.js',
   'js/geometry.js',
   'js/instalar.js',
+  'js/jana.js',
   'js/lessons.js',
   'js/luciana-data.js',
   'js/luciana.js',
@@ -38,6 +39,7 @@ const FILES = [
   'img/icons/icon-192.png',
   'img/icons/icon-512.png',
   'img/icons/maskable-512.png',
+  'img/jana.webp',
   'img/lecciones/bodegon.webp',
   'img/lecciones/bogatir.webp',
   'img/lecciones/cervantes.webp',
@@ -48,6 +50,7 @@ const FILES = [
   'img/lecciones/esfera.webp',
   'img/lecciones/eugenia.webp',
   'img/lecciones/figura-fondo.webp',
+  'img/lecciones/jana.webp',
   'img/lecciones/lago-montanas.webp',
   'img/lecciones/linea.webp',
   'img/lecciones/luciana.webp',
