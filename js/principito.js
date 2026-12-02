@@ -17,6 +17,8 @@
   const color = (k, fo = .85) => D[k].poly.map(p => fill(polyD(pts(p)), { color: D[k].fill, fo }));
   const hatch = (k, o) => D[k].hatch.map(h => path(h.length > 4 ? smoothD(pts(h)) : `M${h[0]} ${h[1]} L${h[2]} ${h[3]}`,
     Object.assign({ kind: 'hatch', width: 1, color: D[k].ink, dur: 180, lag: 14, tip: false }, o)));
+  const scarfFold = () => path('M320 276 C347 267 372 253 396 255 Q410 256 418 265',
+    { width: 1.3, color: D.bufanda.ink });
 
   window.MODULES.push({
     id: 'color', n: '07', title: { es: 'Color', ru: 'Цвет' },
@@ -61,9 +63,9 @@
       { t: { es: 'Los piecitos son dos triángulos: el de atrás apunta a la derecha; el de delante, más grande, apunta hacia abajo.',
              ru: 'Ступни — два треугольника: задний смотрит вправо, передний, побольше, — вниз.' },
         draw: [shape('pie1'), shape('pie2')] },
-      { t: { es: 'La bufanda que vuela con el viento son dos triángulos largos y finos que salen del cuello hacia la derecha.',
-             ru: 'Шарф, развевающийся на ветру, — два длинных узких треугольника, идущих от шеи вправо.' },
-        draw: [shape('buf1'), shape('buf2')] },
+      { t: { es: 'Marca una curva corta para la vuelta de la bufanda alrededor del cuello. Sus dos puntas forman triángulos largos y finos hacia la derecha.',
+             ru: 'Короткой дугой наметьте виток шарфа вокруг шеи. Его два конца образуют длинные узкие треугольники справа.' },
+        draw: [path('M312 275 Q376 241 412 256', g()), shape('buf1'), shape('buf2')] },
       { t: { es: 'La rosa: un círculo para la flor, una línea ondulada para el tallo y cuatro óvalos para las hojas.',
              ru: 'Роза: круг для цветка, волнистая линия для стебля и четыре овала для листьев.' },
         draw: [circ('rosa'), path(smoothD(pts(E.tallo)), g()), ...E.hojas.map(rot)] },
@@ -76,9 +78,9 @@
       { t: { es: 'El abrigo envuelve el rectángulo del cuerpo, el del brazo y el de las piernas: redondea las esquinas. Marca el cinturón en diagonal y la mano.',
              ru: 'Пальто облегает прямоугольники туловища, руки и ног — скруглите углы. Наметьте пояс по диагонали и кисть.' },
         draw: [...outline('abrigo', 2.4), ...outline('cinturon', 1.8), ...outline('manos', 1.6)] },
-      { t: { es: 'Sobre los triángulos: la bufanda con sus dos puntas, las piernas levantadas y las botas.',
-             ru: 'По треугольникам: шарф с двумя концами, поднятые ноги и сапожки.' },
-        draw: [...outline('bufanda', 2), ...outline('piernas', 1.6), ...outline('zapatos', 2.2)] },
+      { t: { es: 'Une la vuelta de la bufanda que rodea el cuello con sus dos puntas. Completa las piernas levantadas y las botas.',
+             ru: 'Соедините виток шарфа вокруг шеи с двумя концами. Затем дорисуйте поднятые ноги и сапожки.' },
+        draw: [...outline('bufanda', 2), scarfFold(), ...outline('piernas', 1.6), ...outline('zapatos', 2.2)] },
       { t: { es: 'La rosa: pétalos en espiral, el cáliz, el tallo y las hojas con el borde dentado. Después borra las formas geométricas.',
              ru: 'Роза: лепестки спиралью, чашечка, стебель и листья с зубчатым краем. Затем сотрите геометрические фигуры.' },
         draw: [...outline('rosa'), ...outline('caliz', 1.8), ...hatch('tallo', { kind: 'main', width: 2.2, dur: 260, lag: 40 }), ...outline('hojas', 1.6)] },
@@ -86,12 +88,13 @@
              ru: 'Базовый цвет — мягко и ровно: красный для розы, светло-зелёный для листьев и розовый для кожи. Закрашивайте без нажима.' },
         erase: ['guide'],
         draw: [...color('rosa'), ...color('caliz'), ...color('hojas'), ...color('cara', .7), ...color('oreja', .7), ...color('manos', .7), ...color('piernas', .6)] },
-      { t: { es: 'El personaje: naranja para el pelo, amarillo dorado para la bufanda, verde para el abrigo, ocre para el cinturón y granate para las botas.',
-             ru: 'Персонаж: оранжевый для волос, золотисто-жёлтый для шарфа, зелёный для пальто, охра для пояса и бордовый для сапожек.' },
+      { t: { es: 'Pinta el pelo de naranja y toda la bufanda de amarillo dorado, incluida la vuelta del cuello. Usa verde para el abrigo, ocre para el cinturón y granate para las botas.',
+             ru: 'Раскрасьте волосы оранжевым, а весь шарф, включая виток вокруг шеи, — золотисто-жёлтым. Для пальто возьмите зелёный, для пояса — охру, для сапожек — бордовый.' },
         draw: [...color('pelo'), ...color('bufanda'), ...color('abrigo'), ...color('cinturon'), ...color('zapatos', .9)] },
       { t: { es: 'El rayado da textura y sombra: con el mismo color un poco más fuerte, traza líneas siguiendo cada forma. En el pelo van hacia las puntas; en el abrigo caen de arriba abajo; en las botas se cruzan.',
              ru: 'Штриховка даёт фактуру и тень: тем же цветом, чуть сильнее, ведите линии по форме. На волосах — к кончикам прядей, на пальто — сверху вниз, на сапожках — перекрёстно.' },
-        draw: ['rosa', 'caliz', 'hojas', 'cara', 'manos', 'piernas', 'pelo', 'bufanda', 'abrigo', 'cinturon', 'zapatos'].flatMap(k => hatch(k)) },
+        draw: ['rosa', 'caliz', 'hojas', 'cara', 'manos', 'piernas', 'pelo', 'bufanda', 'abrigo', 'cinturon', 'zapatos'].flatMap(k =>
+          hatch(k, k === 'pelo' || k === 'bufanda' ? { clip: polyD(pts(D[k].poly[0])) } : undefined)) },
       { t: { es: 'El cielo: trazos horizontales largos y sueltos en azul claro, sin pintar encima del personaje. ¡Firma tu dibujo y listo!',
              ru: 'Небо: длинные свободные горизонтальные штрихи голубым, не заходя на персонажа. Подпишите рисунок — готово!' },
         draw: [...sky(), ...hatch('firma', { kind: 'main', width: 1.6, dur: 200, lag: 60 })] }
