@@ -32,7 +32,7 @@ self.addEventListener('fetch', e => {{
     return;
   }}
   if (req.mode === 'navigate') {{
-    e.respondWith(fetch(req).catch(() => caches.match('index.html')));
+    e.respondWith(fetch(req).catch(() => caches.match(req).then(saved => saved || caches.match('index.html'))));
     return;
   }}
   e.respondWith(caches.match(req).then(r => r || fetch(req).then(res => {{
