@@ -1,5 +1,5 @@
 /* Luis Fader Arte — service worker (generado por tools/sw.py). Permite usar la app sin internet. */
-const CACHE = 'lfa-096f671b15';
+const CACHE = 'lfa-93f02b7886';
 const FILES = [
   './',
   'index.html',

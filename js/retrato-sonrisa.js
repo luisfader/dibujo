@@ -3,7 +3,7 @@
    el pelo, el contorno, la ropa y las flores están vectorizados de la imagen,
    y los ojos, la nariz y la boca están calcados a mano. Datos en retrato-sonrisa-data.js. */
 (function () {
-  const { path, polyD, smoothD, circle, circleD, line, dot, paper } = window.G;
+  const { path, smoothD, segs, circle, circleD, line, dot, fill, paper } = window.G;
   const D = window.RETRATO_SONRISA;
   const pts = a => { const o = []; for (let i = 0; i < a.length; i += 2) o.push([a[i], a[i + 1]]); return o; };
   // coordenadas de la referencia (1086 × 1448) → lienzo
@@ -13,9 +13,20 @@
   const group = (k, o) => D.G[k].map(s => path(smoothD(pts(s.slice(1))), Object.assign({ width: s[0] }, o)));
   const feat = (k, w, o) => path(smoothD(pts(D.F[k])), Object.assign({ width: w }, o || {}));
   const many = (k, w, o) => D.F[k].map(a => path(smoothD(pts(a)), Object.assign({ width: w, dur: 140, tip: false }, o || {})));
-  const ring = (k, w, o) => circle(D.C[k][0], D.C[k][1], D.C[k][2], Object.assign({ width: w }, o || {}));
   const spot = k => dot(D.D[k][0], D.D[k][1], { r: D.D[k][2] });
-  const eye = s => polyD(pts(D.F[`eye${s}_up`]).concat(pts(D.F[`eye${s}_low`]).reverse()));
+  const iris = s => {
+    const upper = pts(D.F[`eye${s}_up`]);
+    const lower = pts(D.F[`eye${s}_low`]).reverse();
+    const clip = smoothD(upper) + segs(lower) + ' Z';
+    const ring = D.C[`iris${s}`];
+    const [x, y, r] = D.C[`pupil${s}`];
+    return [
+      fill(circleD(...ring), { clip, color: '#74695d', fo: .20, lag: 120 }),
+      circle(...ring, { clip, width: 1.1 }),
+      dot(x, y, { clip, r }),
+      paper(circleD(...D.C[`brillo${s}`]), { clip })
+    ];
+  };
 
   window.LESSONS.push({
     id: 'retrato-sonrisa',
@@ -34,12 +45,11 @@
       { t: { es: 'El contorno de la cara: baja por la mejilla derecha, redondea el mentón y sube hacia la oreja con una curva amplia.',
              ru: 'Контур лица: проведите линию вниз по правой щеке, скруглите подбородок и плавной дугой поднимитесь к уху.' },
         draw: group('cara', { dur: 2600 }) },
-      { t: { es: 'Los ojos y las cejas. El párpado superior es la línea más fuerte; el inferior, más liviana. Encaja el iris debajo del párpado, marca la pupila, deja el brillo blanco y añade pestañas cortas. Las cejas se hacen con trazos que siguen la dirección del pelo.',
-             ru: 'Глаза и брови. Верхнее веко — самая сильная линия, нижнее — легче. Впишите радужку под верхним веком, наметьте зрачок, оставьте белый блик и добавьте короткие ресницы. Брови рисуйте штрихами по направлению волосков.' },
-        draw: [feat('eyeL_up', 2.2), feat('eyeL_low', 1.2), feat('eyeR_up', 2.2), feat('eyeR_low', 1.2),
+      { t: { es: 'Los ojos y las cejas. Marca con más fuerza el párpado superior. Coloca los dos iris a la misma altura respecto de sus párpados y centra cada pupila dentro de su iris. Deja un brillo blanco del mismo lado en ambos ojos y añade pestañas finas.',
+             ru: 'Глаза и брови. Верхнее веко проведите чуть увереннее. Разместите радужки на одинаковой высоте относительно век, а зрачки — в центре радужек. Оставьте светлый блик с одной и той же стороны на обоих глазах и добавьте тонкие ресницы.' },
+        draw: [feat('eyeL_up', 1.9), feat('eyeL_low', 1.05), feat('eyeR_up', 1.9), feat('eyeR_low', 1.05),
                feat('eyeL_crease', 1), feat('eyeR_crease', 1), feat('eyeR_socket', .9), feat('eyeL_bag', .8, { kind: 'hatch' }), feat('eyeR_bag', .8, { kind: 'hatch' }),
-               ring('irisL', 1.3, { clip: eye('L') }), ring('irisR', 1.3, { clip: eye('R') }), dot(D.C.pupilL[0], D.C.pupilL[1], { r: D.C.pupilL[2] }), dot(D.C.pupilR[0], D.C.pupilR[1], { r: D.C.pupilR[2] }),
-               paper(circleD(...D.C.brilloL)), paper(circleD(...D.C.brilloR)), many('lashL', .9), many('lashR', .9),
+               iris('L'), iris('R'), many('lashL', .8), many('lashR', .8),
                ...['browL1', 'browL2', 'browR1', 'browR2'].map(k => feat(k, 2.1, { dur: 520 })),
                ...['browL3', 'browL4', 'browL5', 'browL6', 'browR3', 'browR4'].map(k => feat(k, 1.6, { dur: 300 })),
                spot('moleEye')] },
