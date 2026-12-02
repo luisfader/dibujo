@@ -12,13 +12,27 @@
   const tone = (d, opacity = .16) => ({ d, opacity });
   const light = d => ({ d, kind: 'paper' });
 
+  // Dos curvas que comparten la punta. El ancho se mide perpendicularmente al nacimiento.
+  function lash(x, y, bendX, bendY, tipX, tipY, width) {
+    const dx = bendX - x, dy = bendY - y;
+    const half = width / (2 * Math.hypot(dx, dy));
+    const nx = -dy * half, ny = dx * half;
+    const point = (px, py, offset) =>
+      `${(px + nx * offset).toFixed(2)} ${(py + ny * offset).toFixed(2)}`;
+    return {
+      d: `M${point(x, y, 1)} Q${point(bendX, bendY, .5)} ${tipX} ${tipY} Q${point(bendX, bendY, -.5)} ${point(x, y, -1)} Z`,
+      opacity: 1, color: '#211f1c', dur: 300, lag: 115
+    };
+  }
+
   function place(stroke, frame, id, preview = false) {
     const { x, y, scale } = frame;
-    const { d, width = 1.6, kind = 'main', opacity } = typeof stroke === 'string' ? { d: stroke } : stroke;
+    const { d, width = 1.6, kind = 'main', opacity, color = '#302922', dur, lag } =
+      typeof stroke === 'string' ? { d: stroke } : stroke;
     const line = d.replace(/(\d+(?:\.\d+)?) (\d+(?:\.\d+)?)/g,
       (_, px, py) => `${(x + px * scale).toFixed(1)} ${(y + py * scale).toFixed(1)}`);
-    const appearance = { id, lag: preview ? 65 : undefined, tip: !preview };
-    if (opacity != null) return fill(line, { ...appearance, color: '#302922', fo: opacity });
+    const appearance = { id, lag: preview ? 65 : lag, tip: !preview };
+    if (opacity != null) return fill(line, { ...appearance, color, dur, fo: opacity });
     if (kind === 'paper') return paper(line, appearance);
     const strokes = line.split(/(?=M)/);
     const short = strokes.length > 1;
@@ -80,11 +94,28 @@
            'Расположите зрачок в центре радужки. Оставьте маленький блик, чтобы оживить взгляд.',
            tone('M115 116 C115 124 121 130 129 130 C137 130 143 124 143 116 C143 108 137 102 129 102 C121 102 115 108 115 116 Z', 1),
            light('M130 109 C130 113 136 113 136 109 C136 105 130 105 130 109 Z')),
-      step('Indica el pliegue superior con una línea fina. Agrega pestañas que se abran hacia la esquina exterior.',
-           'Обозначьте складку верхнего века тонкой линией. Направьте ресницы к внешнему уголку.',
-           { d: 'M208 105 C172 73 113 66 64 89', width: 1.13 },
-           'M105 89 Q97 85 95 80 M90 92 Q80 89 76 83 M76 97 Q66 95 60 88 M63 102 Q52 101 46 93 M49 108 Q36 107 29 99 M38 112 Q28 112 21 106',
-           { d: 'M99 151 Q92 157 87 156 M83 146 Q75 152 72 149 M68 139 Q61 145 56 140', width: 1 }),
+      step('Marca el pliegue del párpado. Apoya el lápiz donde nace cada pestaña y levántalo al curvar hacia la punta. Las más largas se abren hacia la esquina exterior. Abajo, hazlas más cortas y espaciadas.',
+           'Наметьте складку века. Начинайте ресницу с нажимом у основания и постепенно ослабляйте его по дуге. Самые длинные ресницы веером идут к внешнему уголку. Снизу рисуйте их короче и реже.',
+           { d: 'M208 105 C180 79 142 70 115 73', width: .9 },
+           lash(35, 112.3, 21, 109, 14, 101, 2.5),
+           lash(43, 108.4, 27, 105, 21, 92, 3.2),
+           lash(52, 104.5, 37, 100, 30, 86, 3.7),
+           lash(62, 100.5, 47, 94, 43, 80, 3.8),
+           lash(73, 96.8, 61, 90, 57, 78, 3.5),
+           lash(84, 93.6, 74, 84, 73, 75, 3.1),
+           lash(97, 90.6, 90, 82, 91, 73, 2.9),
+           lash(111, 88.4, 107, 81, 109, 72, 2.5),
+           lash(125, 87.4, 124, 81, 127, 74, 2.25),
+           lash(140, 87.7, 141, 81, 144, 77, 1.9),
+           lash(154, 89.5, 156, 84, 159, 81, 1.65),
+           lash(168, 93.2, 170, 89, 173, 86, 1.4),
+           lash(49, 128.6, 43, 132, 36, 132, 1.75),
+           lash(60, 134.2, 54, 140, 47, 139, 1.9),
+           lash(72, 139.6, 67, 146, 60, 147, 2.05),
+           lash(86, 144.8, 81, 152, 74, 153, 1.9),
+           lash(101, 149.2, 97, 156, 92, 158, 1.7),
+           lash(120, 152.8, 116, 159, 112, 160, 1.5),
+           lash(139, 154.3, 137, 159, 133, 161, 1.3)),
       step('Dibuja la ceja con algunos trazos que afinen hacia afuera. Borra las guías y revisa la dirección de la mirada.',
            'Нарисуйте бровь штрихами, утончая её к внешнему краю. Уберите направляющие и проверьте взгляд.',
            { d: 'M215 74 C174 47 119 35 64 55 Q48 62 39 70 M212 78 C164 53 129 46 89 51', width: 1.8 },
@@ -107,11 +138,23 @@
            'M166 103 C153 108 150 127 158 136',
            tone('M169 110 C163 111 161 119 164 125 C168 133 174 124 174 119 C174 115 172 111 169 110 Z', 1),
            light('M171 114 C172 117 168 120 167 116 C167 114 169 112 171 114 Z')),
-      step('Marca un pliegue sobre el párpado y orienta las pestañas hacia adelante. Las de abajo son más cortas.',
-           'Наметьте складку верхнего века и направьте ресницы вперёд. Нижние ресницы короче.',
-           { d: 'M81 108 C109 85 139 80 165 90', width: 1.12 },
-           'M116 104 Q124 101 127 96 M132 100 Q141 97 146 91 M146 99 Q157 95 162 90 M159 100 Q171 100 177 94 M169 104 Q181 105 187 101',
-           { d: 'M145 140 Q152 145 157 142 M157 136 Q165 142 169 137', width: 1 }),
+      step('De perfil se ve la curva de la pestaña hacia adelante. Agrupa las raíces cerca del borde del párpado y deja que cada punta fina se separe. Las de abajo se arquean menos.',
+           'В профиль хорошо виден изгиб ресниц вперёд. У края века их основания сближаются, а тонкие кончики расходятся. Нижние ресницы изгибаются слабее.',
+           { d: 'M81 108 C99 92 116 85 134 85 Q144 84 152 88', width: .9 },
+           lash(98, 110.5, 104, 106, 107, 101, 1.6),
+           lash(110, 105.7, 118, 100, 122, 94, 2),
+           lash(121, 102.4, 132, 96, 136, 88, 2.6),
+           lash(132, 100.2, 145, 95, 150, 85, 3.1),
+           lash(142, 99.2, 155, 94, 162, 83, 3.5),
+           lash(151, 98.9, 165, 94, 173, 85, 3.65),
+           lash(158, 99.4, 174, 96, 182, 87, 3.5),
+           lash(165, 101.4, 180, 99, 188, 92, 3.1),
+           lash(171, 105.1, 183, 104, 191, 99, 2.45),
+           lash(126, 141.5, 130, 146, 135, 146, 1.4),
+           lash(139, 140.8, 144, 145, 149, 144, 1.7),
+           lash(150, 138.7, 156, 143, 162, 141, 1.8),
+           lash(159, 136.1, 166, 140, 172, 137, 1.6),
+           lash(167, 132.9, 173, 136, 179, 133, 1.45)),
       step('Sugiere el puente de la nariz y coloca la ceja por encima del ojo. Borra las guías y observa el espacio que queda entre cada línea.',
            'Наметьте переносицу и расположите бровь над глазом. Уберите направляющие и сравните расстояния между линиями.',
            { d: 'M191 69 C191 90 199 108 211 127', width: 1.3 },
@@ -138,10 +181,27 @@
            tone('M148 116 C148 124 143 130 136 130 C129 130 124 124 124 116 C124 108 129 102 136 102 C143 102 148 108 148 116 Z', 1),
            light('M136 109 C136 113 130 113 130 109 C130 105 136 105 136 109 Z'),
            { d: 'M61 94 C98 69 151 66 192 98', width: 1.12 }),
-      step('Completa las pestañas y la ceja, que se acorta cerca del puente de la nariz. Borra las guías.',
-           'Добавьте ресницы и бровь, укорачивая её у переносицы. Уберите направляющие.',
-           'M52 108 Q44 105 40 101 M62 103 Q54 98 52 94 M76 98 Q68 93 65 87 M91 93 Q86 87 85 83 M108 89 Q105 83 105 80 M125 89 Q123 84 124 80',
-           { d: 'M66 132 Q62 138 58 138 M81 140 Q77 145 73 145 M99 147 Q96 153 92 152', width: 1.05 },
+      step('Reparte las pestañas en abanico. Haz más largas las del extremo exterior y más delicadas las cercanas a la nariz. Completa la ceja y borra las guías.',
+           'Расположите ресницы веером. У внешнего уголка сделайте их длиннее, а у носа — тоньше. Дорисуйте бровь и уберите направляющие.',
+           lash(46, 110.9, 34, 109, 27, 102, 2.45),
+           lash(54, 106.5, 39, 101, 33, 89, 3.25),
+           lash(64, 101.7, 51, 96, 42, 82, 3.6),
+           lash(75, 97.3, 64, 91, 58, 78, 3.6),
+           lash(87, 93.4, 77, 84, 74, 73, 3.4),
+           lash(100, 90.5, 93, 82, 93, 72, 3),
+           lash(114, 88.7, 109, 80, 110, 72, 2.7),
+           lash(128, 88.4, 126, 81, 129, 74, 2.4),
+           lash(143, 89.4, 144, 82, 147, 76, 2.15),
+           lash(158, 92.1, 160, 86, 164, 82, 1.85),
+           lash(173, 97.1, 177, 92, 181, 90, 1.6),
+           lash(186, 103.4, 190, 99, 193, 98, 1.35),
+           lash(51, 123.6, 46, 127, 40, 128, 1.65),
+           lash(62, 130.9, 57, 137, 51, 137, 1.85),
+           lash(73, 137.4, 68, 144, 62, 145, 1.95),
+           lash(85, 143.4, 81, 150, 75, 152, 1.85),
+           lash(98, 148.4, 94, 155, 90, 157, 1.7),
+           lash(114, 152.1, 111, 158, 107, 160, 1.5),
+           lash(131, 153.1, 130, 158, 127, 160, 1.3),
            { d: 'M48 72 C91 47 151 43 198 70 M60 68 C106 51 151 49 189 65 M151 54 Q164 52 175 58 M163 57 Q177 57 188 64 M174 60 Q187 60 195 67', width: 1.55 },
            { d: 'M229 88 C226 103 230 114 242 131', width: 1.08 })
     ]

@@ -128,13 +128,13 @@
         else if (kind === 'leader') { e.dur = 380; e.lag = 300; }
         else if (item.dur) { e.dur = item.dur; e.lag = item.dur + 60; }
         else { e.dur = clamp(len / 0.42, 380, 2600); e.lag = e.dur + 140; }
-        if (item.lag != null) e.lag = item.lag;
         e.tip = /^(main|guide|hidden|trace)$/.test(kind) && item.tip !== false;
       } else {
         node.style.opacity = 0;
-        e.dur = type === 'fill' ? 750 : type === 'dot' ? 280 : 450;
+        e.dur = item.dur ?? (type === 'fill' ? 750 : type === 'dot' ? 280 : 450);
         e.lag = e.dur + (type === 'label' ? 40 : 120);
       }
+      if (item.lag != null) e.lag = item.lag;
       return e;
     }
 
