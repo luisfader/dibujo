@@ -1,5 +1,5 @@
 /* Luis Fader Arte — service worker (generado por tools/sw.py). Permite usar la app sin internet. */
-const CACHE = 'lfa-001ef2a3cd';
+const CACHE = 'lfa-c7c696f227';
 const FILES = [
   './',
   'index.html',
@@ -75,7 +75,9 @@ const FILES = [
   'img/tatiana.webp'
 ];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  // La versión nueva debe descargar archivos frescos aunque la caché HTTP siga vigente.
+  const requests = FILES.map(url => new Request(url, { cache: 'reload' }));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(requests)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
