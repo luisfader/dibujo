@@ -67,23 +67,29 @@
       const bounds = { x, y, width, height };
       const id = 'lfi' + (++uid);
       const mask = mk('mask', { ...bounds, id, maskUnits: 'userSpaceOnUse' });
-      const filter = mk('filter', { ...bounds, id: id + '-paper', filterUnits: 'userSpaceOnUse',
-        'color-interpolation-filters': 'sRGB' });
-      // Conserva la intensidad del trazo y deja transparente el papel blanco.
-      filter.append(mk('feColorMatrix', { type: 'matrix', values: [
-        '0 0 0 0 .11',
-        '0 0 0 0 .102',
-        '0 0 0 0 .094',
-        '-.223 -.750 -.077 0 1.035'
-      ].join(' ') }));
-      this.defs.append(mask, filter);
-      root.append(mk('image', { ...bounds, href: src, mask: `url(#${id})`, filter: `url(#${id}-paper)` }));
+      const image = mk('image', { ...bounds, href: src, mask: `url(#${id})` });
+      this.defs.append(mask);
+      if (!ink.color) {
+        const filter = mk('filter', { ...bounds, id: id + '-paper', filterUnits: 'userSpaceOnUse',
+          'color-interpolation-filters': 'sRGB' });
+        // Conserva la intensidad del trazo y deja transparente el papel blanco.
+        filter.append(mk('feColorMatrix', { type: 'matrix', values: [
+          '0 0 0 0 .11',
+          '0 0 0 0 .102',
+          '0 0 0 0 .094',
+          '-.223 -.750 -.077 0 1.035'
+        ].join(' ') }));
+        this.defs.append(filter);
+        image.setAttribute('filter', `url(#${id}-paper)`);
+      }
+      root.append(image);
       return mask;
     }
 
     create(item, isCur) {
       const kind = item.kind || 'main';
       if (kind === 'trace') {
+        if (item.type === 'fill') return mk('path', { d: item.d, fill: '#fff' });
         return mk('path', { d: item.d, fill: 'none', stroke: '#fff',
           'stroke-width': item.width, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
       }

@@ -1,5 +1,5 @@
 /* Luis Fader Arte — service worker (generado por tools/sw.py). Permite usar la app sin internet. */
-const CACHE = 'lfa-f08764e428';
+const CACHE = 'lfa-0af9775ecc';
 const FILES = [
   './',
   'index.html',
@@ -30,6 +30,7 @@ const FILES = [
   'js/retrato-sonrisa.js',
   'js/retrato-trenza.js',
   'js/retrato.js',
+  'js/retratos-mascara-capucha.js',
   'js/rialto.js',
   'js/tatiana-data.js',
   'js/tatiana.js',
@@ -37,6 +38,7 @@ const FILES = [
   'img/bogatir-referencia.html',
   'img/bogatir.webp',
   'img/eugenia.webp',
+  'img/hombre-mascara.webp',
   'img/icons/apple-touch-icon.png',
   'img/icons/icon-192.png',
   'img/icons/icon-512.png',
@@ -53,6 +55,7 @@ const FILES = [
   'img/lecciones/esfera.webp',
   'img/lecciones/eugenia.webp',
   'img/lecciones/figura-fondo.webp',
+  'img/lecciones/hombre-mascara.webp',
   'img/lecciones/jana.webp',
   'img/lecciones/lago-montanas.webp',
   'img/lecciones/linea.webp',
@@ -63,6 +66,7 @@ const FILES = [
   'img/lecciones/montana-y-lago.webp',
   'img/lecciones/nariz.webp',
   'img/lecciones/natalia.webp',
+  'img/lecciones/nina-capucha.webp',
   'img/lecciones/ojo.webp',
   'img/lecciones/perspectiva.webp',
   'img/lecciones/principito.webp',
@@ -74,6 +78,7 @@ const FILES = [
   'img/lecciones/tatiana.webp',
   'img/luciana.webp',
   'img/natalia.webp',
+  'img/nina-capucha.webp',
   'img/principito.webp',
   'img/retrato-cervantes.webp',
   'img/retrato-sonrisa.webp',
