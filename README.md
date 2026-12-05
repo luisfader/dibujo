@@ -20,7 +20,7 @@ Cada vez que se presiona **Siguiente** aparece una nueva línea, animada del pun
 ## Uso en clase
 
 - **→**, **espacio**, **PageDown** o el presentador (clicker): siguiente paso
-- **←**: paso anterior · **R**: repetir el paso · **F**: pantalla completa
+- **←**: paso anterior · **R**: repetir el paso · **F**: pantalla completa · **G**: cuadrícula (sin cuadrícula, 4×3 u 8×6)
 - Hacer clic en el dibujo también avanza.
 - Velocidad: 0.5×, 1× o 2×. Idioma: español o ruso (se recuerda la elección; por defecto, el idioma del navegador).
 - En español se tutea; en ruso se trata de «вы».

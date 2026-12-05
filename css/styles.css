@@ -340,3 +340,11 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; ma
   .install-btn span[aria-hidden] { font-size: 16px; }
   .header-tools { gap: 6px; }
 }
+
+/* ---- cuadrícula --------------------------------------------------------- */
+.grid-layer { pointer-events: none; }
+.gl { stroke: #5d8fbf; stroke-width: .8; opacity: .45; fill: none; }
+.gl-mid { stroke-width: 1.4; opacity: .6; }
+.grid-btn { display: inline-flex; align-items: center; gap: 4px; }
+.grid-btn.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.grid-n:empty { display: none; }

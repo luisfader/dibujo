@@ -1,85 +1,72 @@
-/* Luis Fader Arte — El zorro (lección a color).
-   Primero se construye con formas simples; después el dibujo a color (img/zorro.webp)
-   aparece por zonas, como si se pintara con lápices de colores. Lienzo 800 × 600. */
+/* Luis Fader Arte — El zorro de fuego, versión lineal.
+   Contornos calcados a mano del dibujo de referencia (img/zorro.webp). Primero las formas, después todas las líneas. */
 (function () {
-  const { path, line, poly, circle, circleD, ellipse, fill } = window.G;
-  const src = 'img/zorro.webp';
-  const ink = { src, x: 128, y: 20, width: 543, height: 560, color: true };
+  const { path, smoothD, polyD, line, poly, circle, ellipse, dot } = window.G;
+  const D = {"L":{"orejaL":[382.7,237.9,374.0,197.1,363.6,153.6,353.2,110.9,381.0,121.4,414.1,140.5,440.2,159.6,461.0,177.0],"orejaLin":[365.3,131.8,374.0,175.3,386.2,211.8,400.1,227.5],"orejaR":[555.0,180.5,576.8,147.5,596.8,121.4,611.5,107.4,620.2,140.5,624.6,184.0,621.1,227.5,608.9,260.6],"orejaRin":[605.5,127.5,603.7,170.9,598.5,214.4,594.1,237.9],"mechones":[461.0,177.0,478.4,182.3,488.9,159.6,499.3,177.0,509.8,142.2,520.2,173.6,532.4,147.5,542.8,177.0,555.0,180.5],"mejillaL":[382.7,237.9,377.5,260.6,391.4,271.0,374.0,284.9,400.1,293.6,382.7,309.3,412.3,314.5,400.1,328.4,426.2,333.6],"mejillaR":[608.9,260.6,615.9,275.4,628.1,290.1,607.2,297.1,622.9,311.0,600.2,319.7,612.4,331.9,588.1,338.9],"nariz":[502.8,275.4,513.2,272.7,525.4,275.4,520.2,284.9,514.1,288.4,508.0,284.9,502.8,275.4],"boca":[490.6,297.1,501.1,304.1,513.2,298.0,525.4,304.1,537.6,296.2],"filtrum":[514.1,288.4,513.2,298.0],"lengua":[503.7,303.2,505.4,316.2,513.2,321.5,521.1,316.2,523.7,302.3],"pecho":[426.2,333.6,412.3,351.0,426.2,366.7,410.6,385.8,429.7,399.8,421.0,424.1,441.9,438.0,450.6,471.1,464.5,455.4,478.4,490.2,492.4,458.9,508.0,485.0,520.2,450.2,539.3,471.1,549.8,438.0,568.9,417.2,563.7,392.8,581.1,373.7,572.4,354.5,588.1,338.9],"espalda":[400.1,328.4,377.5,356.3,344.5,389.3,313.1,427.6,294.0,475.4,299.2,523.3,323.6,556.4,347.9,571.1],"muslo":[302.7,462.4,321.8,424.1,365.3,406.7,412.3,418.9,441.9,462.4,443.6,519.0,426.2,556.4],"pataD1":[450.6,471.1,447.1,523.3,443.6,568.5],"pataD2":[478.4,490.2,480.2,532.0,485.4,568.5],"pataD3":[539.3,471.1,535.9,523.3,530.6,568.5],"pataD4":[568.9,417.2,581.1,462.4,574.1,514.6,574.1,568.5],"pieL":[443.6,568.5,433.2,577.2,440.2,585.9,478.4,585.9,492.4,579.0,485.4,568.5],"pieR":[530.6,568.5,523.7,577.2,530.6,585.9,570.7,585.9,582.8,577.2,574.1,568.5],"pieT":[347.9,571.1,335.8,577.2,347.9,585.9,398.4,585.9,415.8,577.2,426.2,556.4],"calcL":[448.0,523.3,480.2,525.0],"calcR":[536.7,521.6,575.9,523.3],"colaExt":[294.0,427.6,250.5,366.7,222.7,288.4,226.1,201.4,257.5,121.4,309.7,63.9,374.0,34.4,443.6,25.7,499.3,41.3,530.6,69.2],"colaInt":[530.6,69.2,485.4,57.0,424.5,60.5,372.3,90.0,335.8,138.8,321.8,208.4,334.0,275.4,367.9,316.2,396.7,324.9],"colaBaja":[294.0,427.6,259.2,462.4,217.4,492.9,173.9,497.2,139.1,481.5,160.0,465.9,146.1,432.8,180.9,425.9,168.7,382.4,203.5,398.0,198.3,345.8,224.4,371.9,220.9,305.8,247.0,333.6],"colaBaja2":[299.2,510.2,259.2,535.5,210.5,544.2,165.2,527.6,139.1,481.5]},"C":{"ojoL":[468.0,254.5,20.0],"ojoR":[547.2,252.7,20.0],"pupL":[469.7,256.2,12.2],"pupR":[548.9,254.5,12.2],"brL":[475.0,249.2,4.3],"brR":[554.1,247.5,4.3]},"cola":[[428.3,29.5,395.9,33.5,364.6,41.6,334.8,55.3,307.2,71.9,285.3,96.2,263.4,120.5,250.8,150.6,239.2,181.1,231.1,212.4,229.9,245.2,228.8,277.9,236.6,309.2,247.7,339.9,260.9,369.6],[431.0,33.0,399.6,36.6,369.6,44.9,341.1,58.4,314.5,74.6,293.5,98.2,272.5,121.8,260.6,150.9,249.7,180.4,242.1,210.7,240.9,242.3,240.5,273.8,247.9,304.1,258.9,333.6,272.3,361.8,291.3,386.8,311.1,410.5],[478.4,40.9,448.9,34.7,418.6,38.1,388.7,42.4,361.0,54.9,333.5,68.0,311.7,88.7,291.7,111.6,275.2,136.8,265.2,165.4,255.2,194.1,252.0,224.2,252.2,254.6,254.5,284.6,264.0,313.5,276.2,341.0,292.8,366.4],[451.0,38.4,421.9,41.4,393.1,45.8,366.6,58.0,340.3,71.0,319.5,91.0,300.4,113.3,284.4,137.5,275.3,165.2,266.1,193.0,262.7,221.9,263.6,251.1,266.2,280.0,274.9,307.8,287.6,333.9,303.8,358.1,323.7,378.1],[453.2,41.9,425.1,44.7,397.5,49.1,372.2,61.2,347.1,73.9,327.2,93.3,309.1,114.9,293.7,138.1,285.4,164.9,277.0,191.8,273.5,219.6,274.9,247.6,277.8,275.4,286.0,302.2,299.0,326.8],[441.9,46.8,414.9,49.2,389.9,58.3,365.9,70.6,343.5,85.3,326.4,106.1,309.1,127.0,299.2,151.7,291.7,177.6,285.7,203.9,285.3,230.7,287.3,257.6,293.0,283.9,303.7,308.1,317.8,330.9],[495.6,54.3,470.3,49.9,444.6,50.3,418.8,52.4,395.0,61.6,372.0,73.8,350.8,87.9,334.5,108.0,318.3,128.3,308.9,152.0,302.2,177.0,296.6,202.2,296.3,227.8,299.0,253.5,304.2,278.8,314.8,301.8],[447.3,53.8,422.6,55.5,400.1,65.0,378.2,76.8,358.0,90.6,342.7,110.0,327.5,129.5,318.5,152.2,312.7,176.3,307.6,200.4,307.5,225.0,310.7,249.4,315.4,273.7,326.0,295.4,340.5,315.4,357.9,332.0],[450.0,57.2,426.4,58.6,405.1,68.3,384.5,79.9,365.3,93.2,351.0,112.1,336.6,130.8,328.2,152.4,323.2,175.6,318.4,198.8,318.5,222.1,322.4,245.4,326.7,268.7]],"colaB":[[294.5,435.9,283.7,444.3,273.0,452.7,262.2,461.2,251.5,469.4,239.6,476.1,227.7,482.8,215.8,489.4,203.4,493.9,189.9,493.5,176.2,493.0],[279.5,464.5,268.7,472.5,258.0,480.6,246.5,487.1,234.5,492.8,222.5,498.4,210.5,504.0,197.5,504.2,184.4,502.9],[280.5,480.4,269.8,488.1,259.1,495.8,247.5,501.4,235.4,506.1,223.3,510.7,211.1,515.4,198.5,514.6,185.7,512.4,172.8,510.2,160.0,508.1],[287.0,492.8,276.3,500.1,265.6,507.3,254.6,513.8,242.3,517.6,230.1,521.2,217.9,524.9,205.6,526.5,193.2,523.5,180.7,520.4],[288.0,508.9,277.4,515.8,266.7,522.7,255.6,528.6,243.3,531.3,230.9,534.1,218.6,536.8,206.3,537.4,194.3,533.5]],"chispas":[[197.3,67.8,200.1,58.5,205.8,56.1,205.3,62.2,197.3,67.8],[211.6,95.4,223.3,93.2,229.3,98.0,222.2,100.9,211.6,95.4],[175.3,136.4,166.5,144.1,159.2,142.9,163.7,137.0,175.3,136.4],[137.7,248.8,134.7,235.6,140.0,228.6,143.6,236.5,137.7,248.8],[150.4,293.4,161.7,288.7,168.5,292.4,162.1,296.8,150.4,293.4],[137.2,359.4,145.8,354.9,151.4,357.2,146.7,361.0,137.2,359.4],[131.5,406.1,139.6,415.8,138.2,423.8,131.8,418.7,131.5,406.1],[593.5,99.6,586.4,91.3,587.5,84.3,593.1,88.6,593.5,99.6],[638.1,223.8,641.5,215.1,647.1,213.1,646.1,219.0,638.1,223.8],[654.8,299.3,648.0,287.4,651.0,279.1,656.9,285.7,654.8,299.3],[665.0,341.0,659.8,350.2,653.3,351.5,655.3,345.0,665.0,341.0],[639.7,397.8,643.0,405.8,640.6,410.6,637.5,406.1,639.7,397.8],[626.8,457.0,619.5,465.6,612.2,465.6,615.6,459.3,626.8,457.0],[600.7,488.8,599.6,498.7,594.4,502.2,593.8,495.9,600.7,488.8],[572.5,535.3,577.1,526.1,583.4,524.4,581.8,530.9,572.5,535.3],[321.3,558.1,311.9,563.3,305.5,560.9,310.7,556.4,321.3,558.1],[335.2,29.2,348.0,24.6,355.6,29.1,348.1,33.7,335.2,29.2],[535.3,20.0,529.1,28.5,522.3,29.1,525.1,22.9,535.3,20.0],[141.8,508.5,142.2,495.6,148.6,490.4,150.1,498.6,141.8,508.5]]};
+  const pts = a => { const o = []; for (let i = 0; i < a.length; i += 2) o.push([a[i], a[i + 1]]); return o; };
+  const s = .87, T = (x, y) => [120 + x * s, 10 + y * s];
   const g = o => Object.assign({ kind: 'guide' }, o);
-  // trazo que "pinta" (revela) el dibujo a color
-  const tr = (d, width, dur) => path(d, { kind: 'trace', width, dur: dur || 520, lag: (dur || 520) * 0.7 });
-  // barrido horizontal en zigzag para rellenar una zona: filas [y, x0, x1]
-  const sweep = (rows, width = 32, dur = 360) => rows.map(([y, x0, x1], i) =>
-    tr(i % 2 ? `M${x1} ${y} L${x0} ${y}` : `M${x0} ${y} L${x1} ${y}`, width, dur));
+  const ln = (k, w = 2, o) => path(smoothD(pts(D.L[k])), Object.assign({ width: w }, o || {}));
+  const zig = (k, w = 1.8, o) => path(polyD(pts(D.L[k]), false), Object.assign({ width: w }, o || {}));
+  const ring = (k, w, o) => circle(D.C[k][0], D.C[k][1], D.C[k][2], Object.assign({ width: w }, o || {}));
+  const many = (arr, o) => arr.map(a => path(smoothD(pts(a)), Object.assign({ width: 1.1, dur: 420, lag: 90, tip: false }, o)));
 
   window.LESSONS.push({
     id: 'zorro', module: 'color',
     title: { es: 'El zorro de fuego', ru: 'Огненный лисёнок' },
     intro: {
-      es: 'Un zorrito sentado, con una cola enorme que parece una llama. Primero lo construiremos con formas simples: círculo, triángulos, óvalos y una gran curva en S. Después lo colorearemos por zonas. Necesitas un lápiz HB, una goma y lápices de colores: amarillo, naranja, rojo anaranjado, marrón, crema, negro y rosa.',
-      ru: 'Лисёнок сидит, а его огромный хвост похож на язык пламени. Сначала построим его из простых фигур: круга, треугольников, овалов и большой S-образной кривой. Затем раскрасим по частям. Понадобятся карандаш HB, ластик и цветные карандаши: жёлтый, оранжевый, красно-оранжевый, коричневый, кремовый, чёрный и розовый.'
+      es: 'Un zorrito sentado, con una cola enorme que parece una llama. Lo dibujaremos solo con líneas: primero las formas simples (círculo, triángulos, óvalos y una gran curva en S) y después el contorno de cada parte. Necesitas un lápiz HB, una goma y un rotulador fino.',
+      ru: 'Лисёнок сидит, а его огромный хвост похож на язык пламени. Нарисуем его только линиями: сначала простые фигуры (круг, треугольники, овалы и большая S-образная кривая), затем контур каждой части. Понадобятся карандаш HB, ластик и тонкий маркер.'
     },
-    reference: src,
-    ink,
+    reference: 'img/zorro.webp',
     steps: [
-      { t: { es: 'La cabeza es un círculo, arriba y a la derecha del centro de la hoja. Traza una línea horizontal para los ojos y una vertical, apenas inclinada, para el centro de la cara.',
-             ru: 'Голова — круг вверху, правее центра листа. Проведите горизонтальную линию для глаз и вертикальную, чуть наклонную, — для середины морды.' },
-        draw: [circle(497, 268, 84, g()), line(408, 258, 588, 255, g()), line(497, 180, 505, 350, g())] },
-      { t: { es: 'Las orejas son dos triángulos grandes y puntiagudos. Nacen en la parte de arriba del círculo y se abren hacia afuera, como una V.',
-             ru: 'Уши — два больших острых треугольника. Они начинаются в верхней части круга и расходятся в стороны, как буква V.' },
-        draw: [poly([[352, 118], [452, 188], [398, 250]], true, g()), poly([[598, 115], [548, 192], [614, 238]], true, g())] },
-      { t: { es: 'El cuerpo: un óvalo debajo de la cabeza para el pecho y un círculo a la izquierda para el muslo del zorro sentado.',
-             ru: 'Туловище: овал под головой — это грудь, и круг слева — бедро сидящего лисёнка.' },
-        draw: [ellipse(478, 432, 92, 102, g()), circle(362, 488, 80, g())] },
-      { t: { es: 'Las patas delanteras son dos líneas rectas que bajan del pecho. Al final de cada una, y debajo del muslo, dibuja un óvalo achatado para cada pie.',
-             ru: 'Передние лапы — две прямые линии, идущие вниз от груди. На конце каждой и под бедром нарисуйте сплющенный овал для каждой ступни.' },
-        draw: [line(452, 478, 446, 558, g()), line(514, 470, 520, 552, g()),
-               ellipse(440, 562, 32, 13, g()), ellipse(526, 557, 30, 12, g()), ellipse(372, 553, 42, 14, g())] },
-      { t: { es: 'La cola es lo más importante: una gran curva en S que sale de detrás del muslo, sube por la izquierda y se dobla arriba, sobre la cabeza.',
-             ru: 'Хвост — самое главное: большая S-образная кривая выходит из-за бедра, поднимается слева и изгибается вверху над головой.' },
-        draw: [path('M335 505 C195 450 190 235 268 132 C318 68 420 44 502 72', g())] },
-      { t: { es: 'Alrededor de esa curva dibuja la forma de la cola, ancha abajo y fina en la punta, como una llama. Termina el borde de abajo en mechones sueltos.',
-             ru: 'Вокруг этой кривой нарисуйте форму хвоста — широкую внизу и тонкую на кончике, как язык пламени. Нижний край закончите свободными прядями.' },
-        draw: [path('M300 530 C185 525 150 410 190 300 C220 200 280 100 370 55 C430 30 495 50 522 82 C445 62 372 92 342 162 C312 242 332 335 385 420', g())] },
-
-      { t: { es: 'Empezamos con el color por las orejas: el borde naranja con una línea marrón por fuera y el interior crema.',
-             ru: 'Начинаем раскрашивать с ушей: оранжевый край с коричневой линией снаружи и кремовая середина.' },
-        draw: [tr('M352 120 L396 246', 34), tr('M354 121 L450 187', 34), tr('M372 150 L420 222', 52),
-               tr('M598 116 L612 236', 34), tr('M598 116 L550 192', 34), tr('M592 148 L580 222', 52)] },
-      { t: { es: 'Los ojos: dos círculos grandes sobre la línea de los ojos. Pinta el iris amarillo, la pupila negra y deja sin pintar un punto blanco de brillo.',
-             ru: 'Глаза: два больших круга на линии глаз. Раскрасьте радужку жёлтым, зрачок — чёрным и оставьте белую точку блика.' },
-        draw: [path(circleD(457, 258, 11), { kind: 'trace', width: 28, dur: 700 }), path(circleD(544, 256, 11), { kind: 'trace', width: 28, dur: 700 })] },
-      { t: { es: 'La nariz es un triangulito negro con la punta hacia abajo, sobre la línea del centro. Debajo, una sonrisa y la lengua rosa.',
-             ru: 'Нос — маленький чёрный треугольник остриём вниз на средней линии. Под ним — улыбка и розовый язычок.' },
-        draw: [tr('M494 283 L522 283', 20, 400), tr('M478 299 Q505 322 534 299', 18, 600), tr('M506 304 L507 326', 24, 400)] },
-      { t: { es: 'La cabeza: naranja arriba y en la frente, con tres mechones de punta. Las mejillas y el hocico, crema, con pelitos que salen hacia los lados.',
-             ru: 'Голова: сверху и на лбу оранжевая, с тремя острыми хохолками. Щёки и мордочка кремовые, с шерстинками, торчащими в стороны.' },
-        draw: [tr('M492 146 L500 205', 24), tr('M520 148 L518 205', 24), tr('M542 156 L534 205', 24),
-               ...sweep([[200, 425, 580], [225, 405, 600], [250, 392, 612], [275, 378, 628], [300, 382, 624], [325, 392, 608], [345, 418, 584]], 32, 380)] },
-      { t: { es: 'El pecho es un babero de pelo crema que baja en punta entre las patas. Haz el borde con trazos cortos en zigzag, como pelo esponjoso.',
-             ru: 'Грудь — кремовый «нагрудник» из шерсти, который острием спускается между лапами. Край сделайте короткими штрихами зигзагом, как пушистую шерсть.' },
-        draw: sweep([[355, 395, 600], [380, 402, 592], [405, 420, 584], [430, 440, 572], [455, 452, 558], [480, 462, 548], [505, 470, 532]], 30, 340) },
-      { t: { es: 'El cuerpo y el muslo, naranja. Usa el rojo anaranjado en el borde del muslo para que parezca redondo.',
-             ru: 'Туловище и бедро — оранжевые. Краем красно-оранжевого обведите бедро, чтобы оно казалось круглым.' },
-        draw: [tr('M398 372 L402 520', 44), tr('M560 395 L556 470', 30),
-               ...sweep([[412, 292, 452], [440, 276, 446], [468, 270, 470], [496, 268, 472], [524, 280, 462], [550, 302, 440]], 32, 360)] },
-      { t: { es: 'Las patas y los pies son marrones, más oscuros abajo. Marca los dedos con tres rayitas en cada pie.',
-             ru: 'Лапы и ступни коричневые, внизу темнее. Отметьте пальцы тремя чёрточками на каждой ступне.' },
-        draw: [tr('M452 480 L446 568', 46), tr('M514 470 L520 562', 46), tr('M408 562 L474 568', 30), tr('M498 560 L556 558', 30), tr('M326 548 L424 560', 36)] },
-      { t: { es: 'La cola: amarillo en la mayor parte y naranja cerca del cuerpo y en la base. Pinta con trazos largos que sigan la curva en S, de la base hacia la punta.',
-             ru: 'Хвост: в основном жёлтый, а у туловища и у основания — оранжевый. Ведите длинные штрихи по S-образной кривой, от основания к кончику.' },
-        draw: [tr('M335 520 C210 470 200 300 250 180 C280 100 380 40 505 76', 74, 1700),
-               tr('M262 525 C180 470 168 335 200 250', 62, 1100), tr('M370 470 C300 380 298 250 332 150', 64, 1100),
-               tr('M300 480 C252 390 244 270 282 165', 70, 1100), tr('M395 420 C352 330 345 220 365 140', 50, 900),
-               tr('M175 490 L165 385', 40, 600), tr('M150 445 L198 525', 40, 600), tr('M335 118 C385 70 452 56 492 76', 40, 800),
-               tr('M380 405 C362 320 362 240 392 175', 52, 900), tr('M410 330 L395 230', 40, 600)] },
-      { t: { es: 'Las chispas: pequeñas llamitas amarillas alrededor del zorro, como si la cola echara fuego. Al final borra las líneas guía.',
-             ru: 'Искорки: маленькие жёлтые язычки пламени вокруг лисёнка, будто хвост рассыпает огонь. В конце сотрите направляющие линии.' },
-        erase: ['guide'],
-        draw: [fill('M0 0 L800 0 L800 600 L0 600 Z', { kind: 'trace', dur: 900 })] },
-      { t: { es: '¡Listo! Compara tu dibujo con el modelo: la cola debe ser más grande que el cuerpo y los ojos, grandes y brillantes. Firma tu dibujo.',
-             ru: 'Готово! Сравните свой рисунок с образцом: хвост должен быть больше туловища, а глаза — большими и блестящими. Подпишите рисунок.' },
-        draw: [] }
+      { t: { es: 'La cabeza es un círculo, arriba y a la derecha. Traza una línea para los ojos y otra vertical para el centro de la cara.',
+             ru: 'Голова — круг вверху справа. Проведите линию глаз и вертикальную линию середины морды.' },
+        draw: [circle(...T(445, 285), 120 * s, g()), line(...T(330, 280), ...T(560, 278), g()), line(...T(450, 170), ...T(452, 400), g())] },
+      { t: { es: 'Las orejas son dos triángulos grandes y puntiagudos que se abren hacia afuera.',
+             ru: 'Уши — два больших острых треугольника, расходящихся в стороны.' },
+        draw: [poly([T(268, 116), T(392, 192), T(302, 262)], true, g()), poly([T(565, 112), T(500, 196), T(578, 255)], true, g())] },
+      { t: { es: 'El cuerpo sentado: un óvalo para el pecho y un círculo grande para el muslo de atrás.',
+             ru: 'Сидящее туловище: овал для груди и большой круг для задней лапы.' },
+        draw: [ellipse(...T(440, 470), 105 * s, 140 * s, g()), circle(...T(285, 550), 90 * s, g())] },
+      { t: { es: 'La cola es una gran curva en S que sube desde el cuerpo y se dobla arriba, como una llama.',
+             ru: 'Хвост — большая S-образная кривая: поднимается от туловища и изгибается наверху, как пламя.' },
+        draw: [path(smoothD([T(210, 560), T(120, 420), T(135, 200), T(260, 50), T(420, 30), T(470, 68)]), g())] },
+      { t: { es: 'Ahora las líneas definitivas. Las orejas: el borde exterior y una línea interior.',
+             ru: 'Теперь чистовые линии. Уши: внешний край и внутренняя линия.' },
+        draw: [zig('orejaL', 2.2), ln('orejaLin', 1.3), zig('orejaR', 2.2), ln('orejaRin', 1.3)] },
+      { t: { es: 'Entre las orejas, los mechones puntiagudos de la cabeza.', ru: 'Между ушами — острые пряди на макушке.' },
+        draw: [zig('mechones', 1.8)] },
+      { t: { es: 'Las mejillas con pelo esponjoso: una línea en zigzag a cada lado.', ru: 'Пушистые щёки: линия-зигзаг с каждой стороны.' },
+        draw: [zig('mejillaL', 1.8), zig('mejillaR', 1.8)] },
+      { t: { es: 'Los ojos, grandes y redondos: un círculo, la pupila oscura y un brillo blanco.',
+             ru: 'Глаза — большие и круглые: круг, тёмный зрачок и белый блик.' },
+        draw: [ring('ojoL', 2), ring('ojoR', 2), dot(D.C.pupL[0], D.C.pupL[1], { r: D.C.pupL[2] }), dot(D.C.pupR[0], D.C.pupR[1], { r: D.C.pupR[2] }),
+               dot(D.C.brL[0], D.C.brL[1], { r: D.C.brL[2], color: '#fbf8f1' }), dot(D.C.brR[0], D.C.brR[1], { r: D.C.brR[2], color: '#fbf8f1' })] },
+      { t: { es: 'La nariz, un triangulito redondeado; la boca sonriente en forma de W y la lengua.',
+             ru: 'Нос — маленький скруглённый треугольник; улыбающийся рот в форме W и язык.' },
+        draw: [ln('nariz', 1.8), ln('filtrum', 1.4), ln('boca', 1.8), ln('lengua', 1.6)] },
+      { t: { es: 'El pecho blanco y esponjoso: un borde en zigzag que baja hasta las patas.',
+             ru: 'Белая пушистая грудка: зигзагообразный край, спускающийся к лапам.' },
+        draw: [zig('pecho', 1.8, { dur: 1800 })] },
+      { t: { es: 'La espalda baja en una curva hasta la pata de atrás. Después, el muslo redondo.',
+             ru: 'Спина спускается дугой к задней лапе. Затем круглое бедро.' },
+        draw: [ln('espalda', 2.2, { dur: 1400 }), ln('muslo', 2, { dur: 1200 })] },
+      { t: { es: 'Las patas delanteras: líneas casi rectas. Marca dónde empiezan los calcetines oscuros.',
+             ru: 'Передние лапы — почти прямые линии. Отметьте, где начинаются тёмные «носочки».' },
+        draw: [ln('pataD1', 1.8), ln('pataD2', 1.8), ln('pataD3', 1.8), ln('pataD4', 2), ln('calcL', 1.3), ln('calcR', 1.3)] },
+      { t: { es: 'Los pies: tres óvalos aplastados en el suelo.', ru: 'Ступни — три приплюснутых овала на земле.' },
+        draw: [ln('pieL', 1.8), ln('pieR', 1.8), ln('pieT', 1.8)] },
+      { t: { es: 'La cola: el borde exterior y el interior siguen la curva en S hasta la punta.',
+             ru: 'Хвост: внешний и внутренний края повторяют S-образную кривую до самого кончика.' },
+        draw: [ln('colaExt', 2.2, { dur: 2000 }), ln('colaInt', 2, { dur: 1800 })] },
+      { t: { es: 'Abajo, la cola se abre en puntas como llamas.', ru: 'Внизу хвост раскрывается языками пламени.' },
+        draw: [zig('colaBaja', 1.8, { dur: 1600 }), ln('colaBaja2', 1.8)] },
+      { t: { es: 'Dentro de la cola, líneas largas que siguen su dirección.', ru: 'Внутри хвоста — длинные линии по его направлению.' },
+        draw: [...many(D.cola), ...many(D.colaB)] },
+      { t: { es: 'Borra las formas de ayuda y añade unas chispas alrededor. ¡El zorro de fuego está listo!',
+             ru: 'Сотрите вспомогательные фигуры и добавьте вокруг несколько искр. Огненный лисёнок готов!' },
+        erase: ['guide'], draw: D.chispas.map(a => path(polyD(pts(a)), { width: 1.2, dur: 160, lag: 60, tip: false })) }
     ]
   });
 })();

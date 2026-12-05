@@ -171,6 +171,7 @@
         }
       }
       root.append(tip);
+      if (this.grid) this.grid(svg);
       if (!animate) { onDone && onDone(); return; }
 
       // muchos trazos de sombreado: se dibujan más juntos para que el paso no se haga eterno
@@ -338,6 +339,7 @@
             <div class="speed" role="group" aria-label="Velocidad · Скорость">
               ${[0.5, 1, 2].map(s => `<button type="button" data-speed="${s}">${s}×</button>`).join('')}
             </div>
+            <button type="button" class="tool-btn grid-btn" data-grid title="Cuadrícula · Сетка" aria-label="Cuadrícula · Сетка"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 1.5h13v13h-13zM6 1.5v13M10.5 1.5v13M1.5 6h13M1.5 10.5h13" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span class="grid-n"></span></button>
             <button type="button" class="tool-btn" data-fs title="Pantalla completa · Во весь экран">⛶</button>
           </div>
         </div>
@@ -362,6 +364,17 @@
     const player = $('.player', app);
     const board = new Board($('.board-wrap svg', app));
     board.speed = parseFloat(store.get('lfa-speed', '1')) || 1;
+    // cuadrícula: 0 = sin cuadrícula, 1 = 4 × 3, 2 = 8 × 6
+    let gridMode = parseInt(store.get('lfa-grid', '0'), 10) || 0;
+    board.grid = svg => {
+      if (!gridMode) return;
+      const n = gridMode === 1 ? 4 : 8, m = gridMode === 1 ? 3 : 6, gs = mk('g', { class: 'grid-layer' });
+      for (let i = 1; i < n; i++) gs.append(mk('line', { x1: i * 800 / n, y1: 0, x2: i * 800 / n, y2: 600, class: i * 2 === n ? 'gl gl-mid' : 'gl' }));
+      for (let j = 1; j < m; j++) gs.append(mk('line', { x1: 0, y1: j * 600 / m, x2: 800, y2: j * 600 / m, class: j * 2 === m ? 'gl gl-mid' : 'gl' }));
+      gs.append(mk('rect', { x: .5, y: .5, width: 799, height: 599, class: 'gl' }));
+      svg.append(gs);
+    };
+    const gridLabel = () => { $('.grid-n', app).textContent = gridMode === 1 ? '4×3' : gridMode === 2 ? '8×6' : ''; $('[data-grid]', app).classList.toggle('on', !!gridMode); };
     let step = 0;
 
     const dots = $('.step-dots', app);
@@ -415,6 +428,13 @@
       board.speed = parseFloat(b.dataset.speed); store.set('lfa-speed', board.speed); panel();
     }));
     $('[data-fs]', app).addEventListener('click', () => toggleFullscreen(player));
+    $('[data-grid]', app).addEventListener('click', () => {
+      gridMode = (gridMode + 1) % 3; store.set('lfa-grid', gridMode); gridLabel();
+      const svg = $('.board-wrap svg', app), old = svg.querySelector('.grid-layer');
+      if (old) old.remove();
+      board.grid(svg);
+    });
+    gridLabel();
 
     const onKey = e => {
       if (e.target.closest('input, textarea')) return;
@@ -422,6 +442,7 @@
       else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(step - 1, false); }
       else if (e.key === 'r' || e.key === 'R') go(step);
       else if (e.key === 'f' || e.key === 'F') toggleFullscreen(player);
+      else if (e.key === 'g' || e.key === 'G') $('[data-grid]', app).click();
     };
     document.addEventListener('keydown', onKey);
     onLang = () => { board.render(L, step); document.title = `${L.title[getLang()]} · ${brand()}`; };
