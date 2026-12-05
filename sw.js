@@ -1,5 +1,5 @@
 /* Luis Fader Arte — service worker (generado por tools/sw.py). Permite usar la app sin internet. */
-const CACHE = 'lfa-3fd7e8d246';
+const CACHE = 'lfa-0cf95ecce3';
 const FILES = [
   './',
   'index.html',
@@ -36,6 +36,7 @@ const FILES = [
   'js/rialto.js',
   'js/tatiana-data.js',
   'js/tatiana.js',
+  'js/zorro.js',
   'img/bogatir-original.webp',
   'img/bogatir-referencia.html',
   'img/bogatir.webp',
@@ -81,6 +82,7 @@ const FILES = [
   'img/lecciones/rubin.webp',
   'img/lecciones/siberia.webp',
   'img/lecciones/tatiana.webp',
+  'img/lecciones/zorro.webp',
   'img/luciana.webp',
   'img/natalia.webp',
   'img/natasha.webp',
@@ -90,7 +92,8 @@ const FILES = [
   'img/retrato-sonrisa.webp',
   'img/retrato-trenza.webp',
   'img/rialto.webp',
-  'img/tatiana.webp'
+  'img/tatiana.webp',
+  'img/zorro.webp'
 ];
 self.addEventListener('install', e => {
   // La versión nueva debe descargar archivos frescos aunque la caché HTTP siga vigente.
