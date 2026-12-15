@@ -39,9 +39,11 @@
   const pliegueI = [[288, 352], [340, 345], [390, 356], [418, 378]], pliegueD = [[540, 372], [580, 352], [630, 352], [664, 372]];
   const pestI = [[312, 398, 290, 385], [325, 390, 305, 370], [340, 385, 328, 362], [358, 382, 352, 358], [312, 433, 292, 440], [318, 438, 300, 452]];
   const pestD = pestI.map(([a, b, c, d]) => [974 - a, b, 974 - c, d]);
-  const labioSup = [[410, 560], [440, 547], [468, 545], [486, 554], [504, 545], [532, 547], [562, 558]];
-  const labioInf = [[410, 560], [440, 574], [486, 586], [530, 574], [562, 558]];
-  const boca = [[425, 562], [486, 566], [548, 561]];
+  const labioSup = [[406, 543], [438, 551], [468, 549], [486, 556], [504, 549], [534, 551], [566, 542]];
+  const labioInf = [[406, 543], [440, 572], [486, 584], [532, 572], [566, 542]];
+  const boca = [[416, 553], [450, 567], [486, 571], [522, 567], [556, 552]];
+  // hoyuelos: la sonrisa sube en las comisuras
+  const hoyuelos = [[[396, 532], [399, 542], [408, 549]], [[576, 531], [573, 541], [564, 548]]];
   const nudo = [507, 643, 38];
   const solapaI = [[472, 656], [400, 668], [338, 690], [342, 740], [355, 782], [410, 735]];
   const solapaD = [[542, 656], [612, 668], [676, 690], [674, 740], [664, 786], [606, 735]];
@@ -163,9 +165,9 @@
       { t: { es: 'Las pestañas: trazos cortos y curvos que salen hacia afuera, más largos en el borde exterior del ojo.',
              ru: 'Ресницы — короткие изогнутые штрихи наружу, длиннее у внешнего уголка глаза.' },
         draw: [...pestI, ...pestD].map(([a, b, c, d]) => ln([[a, b], [(a + c) / 2 - 3, (b + d) / 2], [c, d]], 1.3, { dur: 160, lag: 40, tip: false })) },
-      { t: { es: 'La nariz son solo dos puntitos. La boca, pequeña, con forma de corazón. Marca dos círculos para las mejillas.',
-             ru: 'Нос — всего две точки. Ротик маленький, в форме сердечка. Наметьте два круга для щёк.' },
-        draw: [dot(...T(466, 508), { r: 2.4 }), dot(...T(497, 510), { r: 2.4 }), ln(labioSup, 1.7), ln(labioInf, 1.7), ln(boca, 1.3),
+      { t: { es: 'La nariz son solo dos puntitos. La boca, pequeña y sonriente: las comisuras suben y terminan en dos hoyuelos. Marca dos círculos para las mejillas.',
+             ru: 'Нос — всего две точки. Ротик маленький и улыбающийся: уголки поднимаются и заканчиваются ямочками. Наметьте два круга для щёк.' },
+        draw: [dot(...T(466, 508), { r: 2.4 }), dot(...T(497, 510), { r: 2.4 }), ln(labioSup, 1.7), ln(labioInf, 1.7), ln(boca, 1.3), ...hoyuelos.map(h => ln(h, 1.3, { tip: false })),
                ring(350, 510, 45, g()), ring(618, 505, 45, g())] },
       { t: { es: 'Bajo la barbilla, el nudo del pañuelo: un círculo pequeño con dos solapas en punta a los lados. Dos líneas marcan la capa sobre los hombros.',
              ru: 'Под подбородком — узел платка: маленький круг и два острых уголка по сторонам. Две линии обозначают накидку на плечах.' },
