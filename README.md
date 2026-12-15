@@ -14,8 +14,8 @@ Cada vez que se presiona **Siguiente** aparece una nueva línea, animada del pun
 | 03 · Figura y fondo | ¿Qué es figura y fondo? · El jarrón de Rubin |
 | 04 · Naturaleza muerta | La manzana · Bodegón: jarra y manzana |
 | 05 · Paisaje | El mar y la isla · Lago, bosque y montañas · El desierto · Siberia en invierno · El puente de Rialto |
-| 06 · Retrato (avanzado) | Una sonrisa · Miguel de Cervantes · Natalia en Venecia · Tatiana · El bogatir · Luciana · Eugenia · Jana junto a la puerta |
-| 07 · Color | El Principito y la rosa · El zorro de fuego · La matrioshka |
+| 06 · Retrato (avanzado) | Una sonrisa · Miguel de Cervantes · Natalia en Venecia · Tatiana · El bogatir · Luciana · Eugenia · Jana junto a la puerta · Sofía de frente |
+| 07 · Color | Sofía en acuarela · El Principito y la rosa · El zorro de fuego · La matrioshka |
 
 ## Uso en clase
 

@@ -1,5 +1,5 @@
 /* Luis Fader Arte — service worker (generado por tools/sw.py). Permite usar la app sin internet. */
-const CACHE = 'lfa-349abab68d';
+const CACHE = 'lfa-91989a868a';
 const FILES = [
   './',
   'index.html',
@@ -35,6 +35,7 @@ const FILES = [
   'js/retrato.js',
   'js/retratos-mascara-capucha.js',
   'js/rialto.js',
+  'js/sofia.js',
   'js/tatiana-data.js',
   'js/tatiana.js',
   'js/zorro.js',
@@ -83,6 +84,8 @@ const FILES = [
   'img/lecciones/rialto.webp',
   'img/lecciones/rubin.webp',
   'img/lecciones/siberia.webp',
+  'img/lecciones/sofia-acuarela.webp',
+  'img/lecciones/sofia.webp',
   'img/lecciones/tatiana.webp',
   'img/lecciones/zorro.webp',
   'img/luciana.webp',
@@ -95,6 +98,8 @@ const FILES = [
   'img/retrato-sonrisa.webp',
   'img/retrato-trenza.webp',
   'img/rialto.webp',
+  'img/sofia-acuarela.webp',
+  'img/sofia.webp',
   'img/tatiana.webp',
   'img/zorro.webp'
 ];

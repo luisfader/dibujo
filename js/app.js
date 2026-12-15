@@ -83,19 +83,30 @@
         image.setAttribute('filter', `url(#${id}-paper)`);
       }
       root.append(image);
+      // Difuminar solo el borde húmedo de la máscara. El grano del papel sigue nítido.
+      if (ink.softness) {
+        const filter = mk('filter', { ...bounds, id: id + '-edge', filterUnits: 'userSpaceOnUse' });
+        filter.append(mk('feGaussianBlur', { stdDeviation: ink.softness }));
+        this.defs.append(filter);
+        const strokes = mk('g', { filter: `url(#${id}-edge)` });
+        mask.append(strokes);
+        return strokes;
+      }
       return mask;
     }
 
     create(item, isCur) {
       const kind = item.kind || 'main';
-      if (kind === 'trace') {
-        if (item.type === 'fill') return mk('path', { d: item.d, fill: '#fff' });
-        return mk('path', { d: item.d, fill: 'none', stroke: '#fff',
-          'stroke-width': item.width, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
-      }
       const isNew = isCur && /^(main|guide|hidden|dot)$/.test(kind) ? ' is-new' : '';
       let n;
-      if (item.type === 'dot') n = mk('circle', { cx: item.x, cy: item.y, r: item.r || 5, class: 'dot' + isNew });
+      if (kind === 'trace') {
+        const paint = item.type === 'fill'
+          ? { fill: '#fff', 'fill-opacity': item.strength ?? 1 }
+          : { fill: 'none', stroke: '#fff', 'stroke-opacity': item.strength ?? 1,
+              'stroke-width': item.width, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
+        n = mk('path', { d: item.d, ...paint });
+      }
+      else if (item.type === 'dot') n = mk('circle', { cx: item.x, cy: item.y, r: item.r || 5, class: 'dot' + isNew });
       else if (item.type === 'label') n = this.label(item);
       else if (item.type === 'fill') n = mk('path', { d: item.d, class: 'f f-' + kind, 'fill-rule': 'evenodd' });
       else {
@@ -103,7 +114,11 @@
         if (item.width) n.style.strokeWidth = item.width;
       }
       if (item.color) {
-        if (item.type === 'fill') { n.style.fill = item.color; n.style.mixBlendMode = 'multiply'; if (item.fo != null) n.style.fillOpacity = item.fo; }
+        if (item.type === 'fill') {
+          n.style.fill = item.color;
+          if (kind !== 'paper') n.style.mixBlendMode = 'multiply';
+          if (item.fo != null) n.style.fillOpacity = item.fo;
+        }
         else if (item.type === 'dot') n.style.fill = item.color;
         else n.style.stroke = item.color;
       }
@@ -153,6 +168,10 @@
       const root = mk('g', { class: 'drawing' });
       svg.append(root);
       if (lesson.paper) root.append(mk('rect', { width: 800, height: 600, fill: lesson.paper }));
+      if (lesson.ink?.underlay) {
+        const { x, y, width, height, underlay } = lesson.ink;
+        root.append(mk('image', { x, y, width, height, href: underlay }));
+      }
       // Si el lápiz va encima, cada zona acabada cubre su boceto y su color base.
       const inkRoot = lesson.ink?.foreground ? mk('g') : root;
       const inkMask = lesson.ink && this.inkLayer(lesson.ink, inkRoot);
@@ -400,9 +419,9 @@
         : TI(`Paso ${step} de ${n}${phase ? ' · ' + phase.title.es : ''}`,
              `Шаг ${step} из ${n}${phase ? ' · ' + phase.title.ru : ''}`);
       const text = step === 0 ? L.intro : L.steps[step - 1].t;
-      const done = step === n ? `<p class="done">${T({ es: '¡Muy bien! Ahora dibújalo tú en tu hoja.', ru: 'Отлично! Теперь нарисуйте это сами на своём листе.' })}</p>` : '';
+      const done = step === n ? `<p class="done">${T(L.finish || { es: '¡Muy bien! Ahora dibújalo tú en tu hoja.', ru: 'Отлично! Теперь нарисуйте это сами на своём листе.' })}</p>` : '';
       const reference = L.reference && (step === 0 || step === n)
-        ? `<p><a href="${L.reference}" target="_blank" rel="noopener">${TI('Ver retrato de referencia', 'Открыть портрет-образец')} ↗</a></p>`
+        ? `<p><a href="${L.reference}" target="_blank" rel="noopener">${L.referenceText ? TI(L.referenceText.es, L.referenceText.ru) : TI('Ver retrato de referencia', 'Открыть портрет-образец')} ↗</a></p>`
         : '';
       const box = $('.step-text', app);
       box.innerHTML = `<p>${T(text)}</p>${done}${reference}`;
@@ -416,9 +435,9 @@
       const nb = $('[data-next]', app);
       if (step === 0) nb.innerHTML = `${TI('Empezar', 'Начать')} →`;
       else if (step < n) nb.innerHTML = `${TI('Siguiente', 'Далее')} →`;
-      else if (next) nb.innerHTML = `${TI('Siguiente lección', 'Следующий урок')} →`;
+      else if (next) nb.innerHTML = `${L.nextLabel ? TI(L.nextLabel.es, L.nextLabel.ru) : TI('Siguiente lección', 'Следующий урок')} →`;
       else nb.innerHTML = `${TI('Volver al inicio', 'На главную')}`;
-      $('.start-overlay', app).hidden = step !== 0;
+      $('.start-overlay', app).hidden = step !== 0 || !!L.ink?.underlay;
       $$('[data-speed]', app).forEach(b => b.classList.toggle('on', parseFloat(b.dataset.speed) === board.speed));
     }
 
@@ -442,7 +461,7 @@
     $('[data-prev]', app).addEventListener('click', () => go(step - 1, false));
     $('[data-repeat]', app).addEventListener('click', () => go(step));
     $('.start-overlay', app).addEventListener('click', () => go(1));
-    $('.board-wrap svg', app).addEventListener('click', () => { if (step > 0 && step < n) go(step + 1); });
+    $('.board-wrap svg', app).addEventListener('click', () => { if ((step > 0 || L.ink?.underlay) && step < n) go(step + 1); });
     $$('[data-speed]', app).forEach(b => b.addEventListener('click', () => {
       board.speed = parseFloat(b.dataset.speed); store.set('lfa-speed', board.speed); panel();
     }));

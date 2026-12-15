@@ -22,7 +22,7 @@
 
   window.MODULES.push({
     id: 'color', n: '07', title: { es: 'Color', ru: 'Цвет' },
-    desc: { es: 'Dibujos con lápices de colores o rotuladores: línea, mancha y rayado.', ru: 'Рисунки цветными карандашами или фломастерами: линия, пятно и штриховка.' }
+    desc: { es: 'Practica la línea, el rayado y las aguadas con lápices de colores, rotuladores y acuarela.', ru: 'Освойте линию, штриховку и заливку с помощью цветных карандашей, фломастеров и акварели.' }
   });
   const sky = () => D.cielo.hatch.map(h => line(h[0], h[1], h[2], h[3], { kind: 'hatch', light: true, width: 1.1, color: D.cielo.ink, dur: 160, lag: 8, tip: false,
     minus: ['pelo', 'cara', 'oreja', 'bufanda', 'abrigo', 'zapatos', 'piernas', 'rosa', 'caliz', 'hojas'].flatMap(k => D[k].poly.map(p => polyD(pts(p)))) }));
