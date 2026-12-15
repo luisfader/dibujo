@@ -28,9 +28,11 @@
   const baseTop = [[205, 1428], [500, 1468], [795, 1428]];
   const cara = [490, 390, 240];
   const caraD = cD(...cara);
-  const panuelo = silueta.slice(8, 23).concat([[622, 590], [490, 600], [358, 590]]);
-  const panIzq = [[193, 572], [275, 584], [358, 590]], panDer = [[800, 572], [710, 584], [622, 590]];
-  const capaIzq = [[368, 618], [255, 642], [150, 700], [100, 760]], capaDer = [[612, 618], [725, 642], [835, 700], [895, 760]];
+  // el pañuelo amarillo rodea la cara y baja como una capa que cubre los hombros, hasta las mangas
+  const capaIzq = [[472, 660], [400, 668], [300, 690], [200, 722], [140, 745], [94, 768]];
+  const capaDer = [[542, 660], [614, 668], [714, 690], [814, 722], [874, 745], [906, 768]];
+  const panuelo = silueta.slice(6, 25).concat(capaDer.slice().reverse(), capaIzq);
+  const panuelo2 = sD(silueta.slice(6, 25), false) + segs(tp([[900, 745]].concat(capaDer.slice().reverse(), capaIzq, [[100, 745]])), false) + ' Z';
   const pelo = [[245, 455], [236, 360], [255, 268], [300, 200], [370, 160], [450, 142], [530, 140], [610, 160], [680, 205], [718, 270],
     [730, 335], [726, 380], [702, 345], [668, 300], [625, 268], [580, 264], [540, 286], [495, 298], [450, 286], [410, 262], [372, 262],
     [338, 300], [306, 338], [278, 384], [266, 455]];
@@ -163,9 +165,9 @@
       { t: { es: 'Redondea la base y marca con una curva suave dónde empieza.',
              ru: 'Скруглите подставку и плавной дугой отметьте, где она начинается.' },
         draw: [ln(base, 2.4, { dur: 1400 }), ln(baseTop, 1.4)] },
-      { t: { es: 'La cara es un círculo dentro de la cabeza. Alrededor queda el pañuelo: sus puntas bajan a los lados hasta la barbilla.',
-             ru: 'Лицо — круг внутри головы. Вокруг него — платок: его края спускаются по бокам до подбородка.' },
-        draw: [ring(...cara, { width: 2 }), ln(panIzq, 1.8), ln(panDer, 1.8)] },
+      { t: { es: 'La cara es un círculo dentro de la cabeza. Todo lo que la rodea es el pañuelo.',
+             ru: 'Лицо — круг внутри головы. Всё, что вокруг него, — платок.' },
+        draw: [ring(...cara, { width: 2 })] },
       { t: { es: 'El pelo negro: un casquete sobre la frente, con un rizo grande a la izquierda y mechones que bajan junto a las mejillas.',
              ru: 'Чёрные волосы: «шапочка» надо лбом, большой завиток слева и пряди, спускающиеся к щекам.' },
         draw: [cl(pelo, 2, { dur: 1800 }), ln(espiral(332, 262, 42, 1.6, 2.6), 1.6)] },
@@ -182,9 +184,9 @@
              ru: 'Нос — всего две точки. Ротик маленький и улыбающийся: уголки поднимаются и заканчиваются ямочками. Наметьте два круга для щёк.' },
         draw: [dot(...T(466, 508), { r: 2.4 }), dot(...T(497, 510), { r: 2.4 }), ln(labioSup, 1.7), ln(labioInf, 1.7), ln(boca, 1.3), ...hoyuelos.map(h => ln(h, 1.3, { tip: false })),
                ring(350, 510, 45, g()), ring(618, 505, 45, g())] },
-      { t: { es: 'Bajo la barbilla, el nudo del pañuelo: un círculo pequeño con dos solapas en punta a los lados. Dos líneas marcan la capa sobre los hombros.',
-             ru: 'Под подбородком — узел платка: маленький круг и два острых уголка по сторонам. Две линии обозначают накидку на плечах.' },
-        draw: [ring(...nudo, { width: 1.8 }), cl(solapaI, 1.7), cl(solapaD, 1.7), ln(capaIzq, 1.6), ln(capaDer, 1.6)] },
+      { t: { es: 'Bajo la barbilla, el nudo del pañuelo: un círculo pequeño con dos solapas en punta a los lados. Desde el nudo, el borde del pañuelo baja hacia los lados y cubre los hombros, como una capa, hasta las mangas.',
+             ru: 'Под подбородком — узел платка: маленький круг и два острых уголка по сторонам. От узла край платка спускается в стороны и, как накидка, укрывает плечи до самых рукавов.' },
+        draw: [ring(...nudo, { width: 1.8 }), cl(solapaI, 1.7), cl(solapaD, 1.7), ln(capaIzq, 1.8, { dur: 1100 }), ln(capaDer, 1.8, { dur: 1100 })] },
       { t: { es: 'Las mangas bajan por los lados del cuerpo y terminan en un puño. Debajo asoman las manos: cuatro dedos que apoyan sobre la barriga.',
              ru: 'Рукава спускаются по бокам туловища и заканчиваются манжетой. Под ними — кисти рук: четыре пальца лежат на животике.' },
         draw: [ln(mangaI, 1.8), ln(mangaD, 1.8), ln(punoI, 1.6), ln(punoD, 1.6), ln(manoI, 1.6, { dur: 1200 }), ln(manoD, 1.6, { dur: 1200 })] },
@@ -217,10 +219,10 @@
       { t: { es: 'El pelo, negro. Deja un brillo claro sobre el rizo: con un lápiz blanco o sin pintar esa línea.',
              ru: 'Волосы — чёрные. На завитке оставьте светлый блик: белым карандашом или не закрашивая эту линию.' },
         draw: [color(sD(pelo, true), C.pelo, { fo: .92 }), ln(espiral(332, 262, 42, 1.6, 2.6), 5, { color: '#f3ede2', tip: false })] },
-      { t: { es: 'El pañuelo, amarillo intenso. El resto del cuerpo, un amarillo más pálido, casi crema.',
-             ru: 'Платок — насыщенный жёлтый. Остальное туловище — бледно-жёлтое, почти кремовое.' },
-        draw: [color(sD(panuelo, true), C.panuelo, { minus: [caraD] }),
-               color(sD(silueta.slice(0, 9).concat([[358, 590], [622, 590]], silueta.slice(22)), true), C.cuerpo, { fo: .6, minus: [caraD, sD(manoCerr(manoI), true), sD(manoCerr(manoD), true)] })] },
+      { t: { es: 'El pañuelo, amarillo intenso: en la cabeza y en la capa que cubre los hombros, hasta el borde. El resto del cuerpo, amarillo pálido, casi crema.',
+             ru: 'Платок — насыщенно-жёлтый: на голове и на накидке, которая укрывает плечи, до самого края. Остальное туловище — бледно-жёлтое, почти кремовое.' },
+        draw: [color(panuelo2, C.panuelo, { minus: [caraD, cD(...nudo), sD(solapaI, true), sD(solapaD, true)] }),
+               color(sD(silueta.slice(0, 9).concat([[358, 590], [622, 590]], silueta.slice(22)), true), C.cuerpo, { fo: .6, minus: [caraD, panuelo2, sD(manoCerr(manoI), true), sD(manoCerr(manoD), true)] })] },
       { t: { es: 'La falda, roja, desde el delantal hasta abajo. La base, de un rojo más oscuro, casi granate.',
              ru: 'Юбка — красная, от фартука до низа. Подставка — более тёмного красного, почти бордового цвета.' },
         draw: [color(sD(rojo, true), C.rojo, { minus: [sD(manoCerr(manoI), true), sD(manoCerr(manoD), true)] }),
