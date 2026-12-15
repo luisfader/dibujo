@@ -32,6 +32,8 @@
   const JL = [[260, 140], [272, 185], [250, 235], [218, 300], [212, 370], [232, 425], [260, 460]];
   const JR = JL.map(([x, y]) => [660 - x, y]);
   const jarD = 'M260 140' + segs(JL) + ' A70 18 0 0 0 400 460' + segs(JR.slice().reverse()) + ' A70 20 0 0 0 260 140 Z';
+  // asa: banda entre sus dos líneas, para que el fondo no se vea a través de ella
+  const asaD = 'M392.2 200 C455 180, 507 228, 491 282 C483 310, 466 326, 447.7 330 L444.5 310 C456 306, 465 298, 471 281 C484 240, 450 204, 402.3 220 Z';
 
   const RL = [[270, 80], [282, 130], [298, 185], [292, 212], [300, 228], [336, 262], [306, 282], [318, 300],
     [306, 314], [316, 330], [302, 348], [314, 384], [292, 410], [282, 450], [276, 490], [262, 520]];
@@ -400,10 +402,10 @@
         { t: { es: 'Une las elipses con el contorno de la jarra. Comprueba que los dos lados sean simétricos.',
                ru: 'Соедините эллипсы контуром кувшина. Проверьте, чтобы обе стороны были симметричны.' },
           draw: [ellipse(330, 140, 70, 20), smooth(JL), smooth(JR), ellipseFront(330, 460, 70, 18)] },
-        { t: { es: 'Añade el asa con dos líneas paralelas: así tiene grosor.',
-               ru: 'Добавьте ручку двумя параллельными линиями — так у неё появится толщина.' },
-          draw: [path('M405 195 C470 185, 500 240, 480 290 C470 315, 455 325, 446 330'),
-                 path('M410 215 C460 210, 478 245, 465 285 C458 302, 452 310, 447 312')] },
+        { t: { es: 'Añade el asa con dos líneas paralelas: así tiene grosor. Las dos nacen y terminan justo sobre el contorno de la jarra, para que el asa quede unida a ella.',
+               ru: 'Добавьте ручку двумя параллельными линиями — так у неё появится толщина. Обе линии начинаются и заканчиваются точно на контуре кувшина, чтобы ручка была с ним соединена.' },
+          draw: [path('M392.2 200 C455 180, 507 228, 491 282 C483 310, 466 326, 447.7 330'),
+                 path('M402.3 220 C450 204, 484 240, 471 281 C465 298, 456 306, 444.5 310')] },
         { t: { es: 'Dibuja la manzana dentro de su círculo, como en la lección anterior.',
                ru: 'Нарисуйте яблоко внутри его круга, как в прошлом уроке.' },
           draw: [path(apple2D), path('M524 353 Q540 364 556 353'), path('M540 354 C539 340, 542 327, 549 318'),
@@ -424,7 +426,7 @@
                  hatch([530, 462, 700, 500], 4, 30, { clip: ellipseD(615, 482, 80, 13), minus: [apple2D] })] },
         { t: { es: 'Por último, un tono suave en el fondo. Así los objetos claros se separan de la pared: ¡otra vez figura y fondo!',
                ru: 'И наконец, лёгкий тон на фоне. Так светлые предметы отделяются от стены — снова фигура и фон!' },
-          draw: [hatch([40, 40, 760, 430], 11, 60, { clip: rectD(40, 40, 720, 390), minus: [jarD, apple2D], light: true })] }
+          draw: [hatch([40, 40, 760, 430], 11, 60, { clip: rectD(40, 40, 720, 390), minus: [jarD, asaD, apple2D], light: true })] }
       ]
     }
   ];
