@@ -29,10 +29,12 @@
   const cara = [490, 390, 240];
   const caraD = cD(...cara);
   // el pañuelo amarillo rodea la cara y baja como una capa que cubre los hombros, hasta las mangas
-  const capaIzq = [[472, 660], [400, 668], [300, 690], [200, 722], [140, 745], [94, 768]];
-  const capaDer = [[542, 660], [614, 668], [714, 690], [814, 722], [874, 745], [906, 768]];
-  const panuelo = silueta.slice(6, 25).concat(capaDer.slice().reverse(), capaIzq);
-  const panuelo2 = sD(silueta.slice(6, 25), false) + segs(tp([[900, 745]].concat(capaDer.slice().reverse(), capaIzq, [[100, 745]])), false) + ' Z';
+  // el borde de la capa sale de la punta de cada solapa del nudo
+  const capaIzq = [[338, 690], [260, 705], [200, 722], [140, 745], [94, 768]];
+  const capaDer = [[676, 690], [754, 705], [814, 722], [874, 745], [906, 768]];
+  // pañuelo completo: cabeza, capa y las dos puntas del nudo
+  const panuelo2 = sD(silueta.slice(6, 25), false) + segs(tp([[900, 745]].concat(capaDer.slice().reverse(),
+    [[674, 740], [664, 786], [606, 735], [542, 656], [507, 648], [472, 656], [410, 735], [355, 782], [342, 740]], capaIzq, [[100, 745]])), false) + ' Z';
   const pelo = [[245, 455], [236, 360], [255, 268], [300, 200], [370, 160], [450, 142], [530, 140], [610, 160], [680, 205], [718, 270],
     [730, 335], [726, 380], [702, 345], [668, 300], [625, 268], [580, 264], [540, 286], [495, 298], [450, 286], [410, 262], [372, 262],
     [338, 300], [306, 338], [278, 384], [266, 455]];
@@ -128,11 +130,9 @@
   }
   const hojas = [[300, 905, 250, 820, 32], [505, 885, 485, 800, 30], [530, 880, 560, 805, 26], [745, 880, 748, 795, 30],
     [240, 1080, 170, 980, 38], [235, 1320, 185, 1170, 50], [420, 1300, 385, 1365, 30], [475, 1300, 535, 1350, 32],
-    [600, 1255, 645, 1355, 40], [815, 1115, 820, 1050, 22], [395, 668, 370, 720, 20], [420, 668, 455, 705, 16],
-    [600, 668, 625, 715, 20], [580, 668, 545, 705, 16]].map(h => hoja(...h));
+    [600, 1255, 645, 1355, 40], [815, 1115, 820, 1050, 22]].map(h => hoja(...h));
   const gotas = [[262, 800, 13], [258, 855, 10], [395, 885, 24], [447, 885, 9], [622, 848, 22], [672, 852, 15],
     [540, 1275, 18], [312, 1300, 22], [722, 1255, 18]];
-  const florSolapa = [[[340, 735], [372, 712], [395, 735], [372, 760]], [[668, 735], [636, 712], [613, 735], [636, 760]]];
 
   // ---- trazos ----
   const ln = (a, w, o) => sm(a, false, w, o);
@@ -184,8 +184,8 @@
              ru: 'Нос — всего две точки. Ротик маленький и улыбающийся: уголки поднимаются и заканчиваются ямочками. Наметьте два круга для щёк.' },
         draw: [dot(...T(466, 508), { r: 2.4 }), dot(...T(497, 510), { r: 2.4 }), ln(labioSup, 1.7), ln(labioInf, 1.7), ln(boca, 1.3), ...hoyuelos.map(h => ln(h, 1.3, { tip: false })),
                ring(350, 510, 45, g()), ring(618, 505, 45, g())] },
-      { t: { es: 'Bajo la barbilla, el nudo del pañuelo: un círculo pequeño con dos solapas en punta a los lados. Desde el nudo, el borde del pañuelo baja hacia los lados y cubre los hombros, como una capa, hasta las mangas.',
-             ru: 'Под подбородком — узел платка: маленький круг и два острых уголка по сторонам. От узла край платка спускается в стороны и, как накидка, укрывает плечи до самых рукавов.' },
+      { t: { es: 'Bajo la barbilla, el nudo del pañuelo: un círculo pequeño y sus dos puntas, como triángulos que caen a los lados. Desde la punta de cada triángulo, el borde del pañuelo baja hacia los lados y cubre los hombros, como una capa, hasta las mangas.',
+             ru: 'Под подбородком — узел платка: маленький круг и два его конца, как треугольники, спадающие в стороны. От конца каждого треугольника край платка спускается в стороны и, как накидка, укрывает плечи до самых рукавов.' },
         draw: [ring(...nudo, { width: 1.8 }), cl(solapaI, 1.7), cl(solapaD, 1.7), ln(capaIzq, 1.8, { dur: 1100 }), ln(capaDer, 1.8, { dur: 1100 })] },
       { t: { es: 'Las mangas bajan por los lados del cuerpo y terminan en un puño. Debajo asoman las manos: cuatro dedos que apoyan sobre la barriga.',
              ru: 'Рукава спускаются по бокам туловища и заканчиваются манжетой. Под ними — кисти рук: четыре пальца лежат на животике.' },
@@ -197,11 +197,10 @@
              ru: 'Две розы на фартуке. Начните каждую с круга, затем нарисуйте спираль в центре и лепестки в форме буквы С вокруг.' },
         draw: [ring(rosaA[0], rosaA[1], rosaA[2], g()), ring(rosaB[0], rosaB[1], rosaB[2], g()),
                ...many(rosa(...rosaA), 1.5, { dur: 260, lag: 70 }), ...many(rosa(...rosaB), 1.5, { dur: 260, lag: 70 })] },
-      { t: { es: 'Hojas alrededor de las rosas y en las solapas, con su nervio central. Añade unas gotas redondas aquí y allá.',
-             ru: 'Листья вокруг роз и на уголках платка, с центральной жилкой. Добавьте тут и там круглые капельки.' },
+      { t: { es: 'Hojas alrededor de las rosas, con su nervio central. Añade unas gotas redondas aquí y allá.',
+             ru: 'Листья вокруг роз, с центральной жилкой. Добавьте тут и там круглые капельки.' },
         draw: [...hojas.flatMap(h => [cl(h.forma, 1.5, { dur: 380, lag: 60 }), ln(h.nervio, 1, { dur: 200, lag: 20, tip: false })]),
-               ...gotas.map(([x, y, r]) => ring(x, y, r, { width: 1.3, dur: 220, lag: 30 })),
-               ...florSolapa.map(f => cl(f, 1.4))] },
+               ...gotas.map(([x, y, r]) => ring(x, y, r, { width: 1.3, dur: 220, lag: 30 }))] },
       { t: { es: 'Borra las formas de ayuda. Termina con rizos en espiral en el pañuelo y en las mangas. ¡El dibujo lineal está listo!',
              ru: 'Сотрите вспомогательные линии. В конце нарисуйте завитки-спирали на платке и рукавах. Линейный рисунок готов!' },
         erase: ['guide'],
@@ -219,10 +218,11 @@
       { t: { es: 'El pelo, negro. Deja un brillo claro sobre el rizo: con un lápiz blanco o sin pintar esa línea.',
              ru: 'Волосы — чёрные. На завитке оставьте светлый блик: белым карандашом или не закрашивая эту линию.' },
         draw: [color(sD(pelo, true), C.pelo, { fo: .92 }), ln(espiral(332, 262, 42, 1.6, 2.6), 5, { color: '#f3ede2', tip: false })] },
-      { t: { es: 'El pañuelo, amarillo intenso: en la cabeza y en la capa que cubre los hombros, hasta el borde. El resto del cuerpo, amarillo pálido, casi crema.',
-             ru: 'Платок — насыщенно-жёлтый: на голове и на накидке, которая укрывает плечи, до самого края. Остальное туловище — бледно-жёлтое, почти кремовое.' },
-        draw: [color(panuelo2, C.panuelo, { minus: [caraD, cD(...nudo), sD(solapaI, true), sD(solapaD, true)] }),
-               color(sD(silueta.slice(0, 9).concat([[358, 590], [622, 590]], silueta.slice(22)), true), C.cuerpo, { fo: .6, minus: [caraD, panuelo2, cD(...nudo), sD(manoCerr(manoI), true), sD(manoCerr(manoD), true)] })] },
+      { t: { es: 'El pañuelo, amarillo intenso: en la cabeza, en el nudo con sus dos puntas y en la capa que cubre los hombros, hasta el borde. El resto del cuerpo, amarillo pálido, casi crema.',
+             ru: 'Платок — насыщенно-жёлтый: на голове, на узле с двумя концами и на накидке, которая укрывает плечи, до самого края. Остальное туловище — бледно-жёлтое, почти кремовое.' },
+        draw: [color(panuelo2, C.panuelo, { minus: [caraD, cD(...nudo), sD(solapaI, true), sD(solapaD, true)] }), color(cD(...nudo), C.panuelo),
+               color(sD(solapaI, true), C.panuelo, { minus: [cD(...nudo)] }), color(sD(solapaD, true), C.panuelo, { minus: [cD(...nudo)] }),
+               color(sD(silueta.slice(0, 9).concat([[358, 590], [622, 590]], silueta.slice(22)), true), C.cuerpo, { fo: .6, minus: [caraD, panuelo2, cD(...nudo), sD(solapaI, true), sD(solapaD, true), sD(manoCerr(manoI), true), sD(manoCerr(manoD), true)] })] },
       { t: { es: 'La falda, roja, desde el delantal hasta abajo. La base, de un rojo más oscuro, casi granate.',
              ru: 'Юбка — красная, от фартука до низа. Подставка — более тёмного красного, почти бордового цвета.' },
         draw: [color(sD(rojo, true), C.rojo, { minus: [sD(manoCerr(manoI), true), sD(manoCerr(manoD), true)] }),
@@ -232,11 +232,10 @@
         draw: [color(sD(borde(rosaA[0], rosaA[1], rosaA[2], rosaA[3]), true), C.rosa),
                color(sD(borde(rosaB[0], rosaB[1], rosaB[2], rosaB[3]), true), C.naranja),
                ...rosa(...rosaA).concat(rosa(...rosaB)).map(a => ln(a, 2.2, { color: '#f6c9a8', dur: 200, lag: 30, tip: false }))] },
-      { t: { es: 'Hojas verdes, gotas azules, el nudo del mismo amarillo intenso que el pañuelo y unas flores naranjas en las solapas.',
-             ru: 'Листья — зелёные, капельки — синие, узел — такого же насыщенно-жёлтого цвета, как платок, а на уголках платка — оранжевые цветочки.' },
+      { t: { es: 'Hojas verdes y gotas azules.',
+             ru: 'Листья — зелёные, капельки — синие.' },
         draw: [...hojas.map(h => color(sD(h.forma, true), C.hoja, { dur: 300 })),
-               ...gotas.map(([x, y, r]) => color(cD(x, y, r), C.azul, { dur: 300 })),
-               color(cD(...nudo), C.panuelo), ...florSolapa.map(f => color(sD(f, true), C.naranja))] },
+               ...gotas.map(([x, y, r]) => color(cD(x, y, r), C.azul, { dur: 300 }))] },
       { t: { es: 'Para terminar, repasa con el rotulador negro los ojos, las pestañas y el pelo. ¡Firma tu matrioshka!',
              ru: 'В завершение обведите чёрным маркером глаза, ресницы и волосы. Подпишите свою матрёшку!' },
         draw: [...ojoTrazos(2.2), ...irisTrazos(), ...brillos(), ...pestanas(1.7), ln(cejaI, 1.6), ln(cejaD, 1.6),
