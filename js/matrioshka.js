@@ -16,7 +16,7 @@
   // ---- colores (los del dibujo original) ----
   const C = {
     ink: '#3b2f2a', piel: '#f5cdb6', mejilla: '#f27a9a', labio: '#d93a2c', pelo: '#262222',
-    ojo: '#6fae7f', panuelo: '#f2b12e', cuerpo: '#f7e29c', rojo: '#e5372a', base: '#c41f3a',
+    ojo: '#4fa37a', panuelo: '#f2b12e', cuerpo: '#f7e29c', rojo: '#e5372a', base: '#c41f3a',
     rosa: '#f2766c', naranja: '#f0501f', hoja: '#1f9a5c', azul: '#4f96bf', nudo: '#f4d84a'
   };
 
@@ -33,12 +33,23 @@
   const capaIzq = [[368, 618], [255, 642], [150, 700], [100, 760]], capaDer = [[612, 618], [725, 642], [835, 700], [895, 760]];
   const pelo = [[245, 455], [236, 360], [255, 268], [300, 200], [370, 160], [450, 142], [530, 140], [610, 160], [680, 205], [718, 270],
     [730, 335], [726, 380], [702, 345], [668, 300], [625, 268], [580, 264], [540, 286], [495, 298], [450, 286], [410, 262], [372, 262],
-    [338, 300], [314, 350], [302, 410], [292, 455]];
-  const ojoI = [[300, 412], [345, 383], [395, 385], [424, 405], [396, 440], [350, 451], [312, 433]];
-  const ojoD = [[556, 407], [584, 384], [632, 382], [670, 402], [650, 436], [606, 450], [568, 432]];
-  const pliegueI = [[288, 352], [340, 345], [390, 356], [418, 378]], pliegueD = [[540, 372], [580, 352], [630, 352], [664, 372]];
-  const pestI = [[312, 398, 290, 385], [325, 390, 305, 370], [340, 385, 328, 362], [358, 382, 352, 358], [312, 433, 292, 440], [318, 438, 300, 452]];
-  const pestD = pestI.map(([a, b, c, d]) => [974 - a, b, 974 - c, d]);
+    [338, 300], [306, 338], [278, 384], [266, 455]];
+  // ojos de muñeca: grandes y redondeados, con iris grande, dos brillos y pestañas rizadas
+  const espejo = a => a.map(([x, y]) => [974 - x, y]);
+  const ojoI = [[300, 418], [318, 389], [358, 373], [401, 381], [428, 408], [406, 438], [364, 450], [322, 442]];
+  const ojoD = espejo(ojoI);
+  const parpadoI = [[430, 409], [402, 380], [358, 371], [316, 388], [298, 416], [283, 401]], parpadoD = espejo(parpadoI);
+  const cejaI = [[298, 340], [330, 323], [370, 320], [406, 333]], cejaD = espejo(cejaI);
+  const pestanaI = [[[302, 408], [289, 399], [283, 386]], [[311, 396], [298, 382], [296, 366]], [[324, 386], [314, 368], [314, 352]],
+    [[341, 378], [336, 360], [342, 346]], [[316, 441], [306, 450], [300, 460]], [[332, 447], [326, 457], [324, 467]]];
+  const pestanaD = pestanaI.map(espejo);
+  const iris = [[364, 413, 36], [610, 413, 36]];
+  const ojoDs = [ojoI, ojoD].map(o => sD(o, true));
+  const ojoTrazos = (w) => [cl(ojoI, w * .8), cl(ojoD, w * .8), ln(parpadoI, w * 1.4), ln(parpadoD, w * 1.4)];
+  const irisTrazos = () => iris.map(([x, y, r], i) => ring(x, y, r, { width: 1.5, clip: ojoDs[i] }));
+  const brillos = () => iris.flatMap(([x, y]) => [dot(...T(x, y + 1), { r: 5.6 }),
+    dot(...T(x + 13, y - 12), { r: 2.6, color: '#fff' }), dot(...T(x - 11, y + 13), { r: 1.4, color: '#fff' })]);
+  const pestanas = (w) => [...pestanaI, ...pestanaD].map(a => ln(a, w, { dur: 160, lag: 40, tip: false }));
   const labioSup = [[406, 543], [438, 551], [468, 549], [486, 556], [504, 549], [534, 551], [566, 542]];
   const labioInf = [[406, 543], [440, 572], [486, 584], [532, 572], [566, 542]];
   const boca = [[416, 553], [450, 567], [486, 571], [522, 567], [556, 552]];
@@ -158,13 +169,15 @@
       { t: { es: 'El pelo negro: un casquete sobre la frente, con un rizo grande a la izquierda y mechones que bajan junto a las mejillas.',
              ru: 'Чёрные волосы: «шапочка» надо лбом, большой завиток слева и пряди, спускающиеся к щекам.' },
         draw: [cl(pelo, 2, { dur: 1800 }), ln(espiral(332, 262, 42, 1.6, 2.6), 1.6)] },
-      { t: { es: 'Los ojos son grandes, en forma de almendra, a la altura de la mitad de la cara. Dibuja el iris redondo, la pupila y el pliegue del párpado.',
-             ru: 'Глаза большие, миндалевидные, на середине лица. Нарисуйте круглую радужку, зрачок и складку века.' },
-        draw: [cl(ojoI, 1.8), cl(ojoD, 1.8), ring(363, 415, 30, { width: 1.5 }), ring(612, 415, 30, { width: 1.5 }),
-               dot(...T(365, 417), { r: 3.6 }), dot(...T(614, 417), { r: 3.6 }), ln(pliegueI, 1.6), ln(pliegueD, 1.6)] },
-      { t: { es: 'Las pestañas: trazos cortos y curvos que salen hacia afuera, más largos en el borde exterior del ojo.',
-             ru: 'Ресницы — короткие изогнутые штрихи наружу, длиннее у внешнего уголка глаза.' },
-        draw: [...pestI, ...pestD].map(([a, b, c, d]) => ln([[a, b], [(a + c) / 2 - 3, (b + d) / 2], [c, d]], 1.3, { dur: 160, lag: 40, tip: false })) },
+      { t: { es: 'Los ojos de muñeca son grandes y redondeados, a la altura de la mitad de la cara. Remarca el párpado de arriba con una línea más gruesa que termina en una colita hacia afuera.',
+             ru: 'Кукольные глаза большие и округлые, на середине лица. Верхнее веко обведите линией потолще, с маленьким хвостиком наружу.' },
+        draw: ojoTrazos(1.8) },
+      { t: { es: 'El iris es un círculo grande que toca el párpado de arriba. Pinta la pupila negra y deja dos brillos blancos: uno grande arriba y uno pequeño abajo. Así la mirada cobra vida.',
+             ru: 'Радужка — большой круг, касающийся верхнего века. Закрасьте чёрный зрачок и оставьте два белых блика: большой сверху и маленький снизу. Так взгляд оживает.' },
+        draw: [...irisTrazos(), ...brillos()] },
+      { t: { es: 'Las pestañas: cuatro arriba, rizadas hacia afuera, más largas en el rabillo del ojo; dos cortitas abajo. Encima, unas cejas finas y altas, en arco.',
+             ru: 'Ресницы: четыре сверху, загнутые наружу, длиннее у внешнего уголка, и две коротенькие снизу. Над глазами — тонкие высокие брови дугой.' },
+        draw: [...pestanas(1.4), ln(cejaI, 1.5), ln(cejaD, 1.5)] },
       { t: { es: 'La nariz son solo dos puntitos. La boca, pequeña y sonriente: las comisuras suben y terminan en dos hoyuelos. Marca dos círculos para las mejillas.',
              ru: 'Нос — всего две точки. Ротик маленький и улыбающийся: уголки поднимаются и заканчиваются ямочками. Наметьте два круга для щёк.' },
         draw: [dot(...T(466, 508), { r: 2.4 }), dot(...T(497, 510), { r: 2.4 }), ln(labioSup, 1.7), ln(labioInf, 1.7), ln(boca, 1.3), ...hoyuelos.map(h => ln(h, 1.3, { tip: false })),
@@ -196,11 +209,11 @@
       { t: { es: 'Ahora el color. Empieza por la piel: un rosa muy claro en la cara y las manos. Deja blancos los ojos.',
              ru: 'Теперь цвет. Начните с кожи: очень светлый розовый на лице и руках. Белки глаз оставьте белыми.' },
         draw: [color(caraD, C.piel, { minus: [sD(ojoI, true), sD(ojoD, true)] }), color(sD(manoCerr(manoI), true), C.piel), color(sD(manoCerr(manoD), true), C.piel)] },
-      { t: { es: 'Mejillas rosadas y bien redondas, labios rojos e iris verdes.',
-             ru: 'Щёки — розовые и круглые, губы — красные, радужки — зелёные.' },
+      { t: { es: 'Mejillas rosadas y bien redondas, labios rojos e iris verdes. Respeta los brillos blancos de los ojos.',
+             ru: 'Щёки — розовые и круглые, губы — красные, радужки — зелёные. Блики в глазах оставьте белыми.' },
         draw: [color(cD(350, 510, 45), C.mejilla, { fo: .75 }), color(cD(618, 505, 45), C.mejilla, { fo: .75 }),
                color(sD(labioSup.concat(labioInf.slice(1, -1).reverse()), true), C.labio),
-               color(cD(363, 415, 30), C.ojo), color(cD(612, 415, 30), C.ojo)] },
+               ...iris.map(([x, y, r], i) => color(cD(x, y, r), C.ojo, { clip: ojoDs[i] })), ...brillos()] },
       { t: { es: 'El pelo, negro. Deja un brillo claro sobre el rizo: con un lápiz blanco o sin pintar esa línea.',
              ru: 'Волосы — чёрные. На завитке оставьте светлый блик: белым карандашом или не закрашивая эту линию.' },
         draw: [color(sD(pelo, true), C.pelo, { fo: .92 }), ln(espiral(332, 262, 42, 1.6, 2.6), 5, { color: '#f3ede2', tip: false })] },
@@ -224,8 +237,7 @@
                color(cD(...nudo), C.nudo), ...florSolapa.map(f => color(sD(f, true), C.naranja))] },
       { t: { es: 'Para terminar, repasa con el rotulador negro los ojos, las pestañas y el pelo. ¡Firma tu matrioshka!',
              ru: 'В завершение обведите чёрным маркером глаза, ресницы и волосы. Подпишите свою матрёшку!' },
-        draw: [cl(ojoI, 2.2), cl(ojoD, 2.2), ln(pliegueI, 2), ln(pliegueD, 2),
-               ...[...pestI, ...pestD].map(([a, b, c, d]) => ln([[a, b], [(a + c) / 2 - 3, (b + d) / 2], [c, d]], 1.6, { dur: 140, lag: 30, tip: false })),
+        draw: [...ojoTrazos(2.2), ...irisTrazos(), ...brillos(), ...pestanas(1.7), ln(cejaI, 1.6), ln(cejaD, 1.6),
                ln([[700, 1530], [730, 1500], [750, 1528], [775, 1498], [800, 1520]], 1.4, { dur: 400 })] }
     ]
   });
