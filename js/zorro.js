@@ -1,72 +1,312 @@
-/* Luis Fader Arte — El zorro de fuego, versión lineal.
-   Contornos calcados a mano del dibujo de referencia (img/zorro.webp). Primero las formas, después todas las líneas. */
+/* Luis Fader Arte · El zorro de fuego
+   Curvas en las coordenadas del modelo (512 × 539). Las líneas y los lápices
+   de color comparten contornos para que el dibujo conserve su posición. */
 (function () {
-  const { path, smoothD, polyD, line, poly, circle, ellipse, dot } = window.G;
-  const D = {"L":{"orejaL":[382.7,237.9,374.0,197.1,363.6,153.6,353.2,110.9,381.0,121.4,414.1,140.5,440.2,159.6,461.0,177.0],"orejaLin":[365.3,131.8,374.0,175.3,386.2,211.8,400.1,227.5],"orejaR":[555.0,180.5,576.8,147.5,596.8,121.4,611.5,107.4,620.2,140.5,624.6,184.0,621.1,227.5,608.9,260.6],"orejaRin":[605.5,127.5,603.7,170.9,598.5,214.4,594.1,237.9],"mechones":[461.0,177.0,478.4,182.3,488.9,159.6,499.3,177.0,509.8,142.2,520.2,173.6,532.4,147.5,542.8,177.0,555.0,180.5],"mejillaL":[382.7,237.9,377.5,260.6,391.4,271.0,374.0,284.9,400.1,293.6,382.7,309.3,412.3,314.5,400.1,328.4,426.2,333.6],"mejillaR":[608.9,260.6,615.9,275.4,628.1,290.1,607.2,297.1,622.9,311.0,600.2,319.7,612.4,331.9,588.1,338.9],"nariz":[502.8,275.4,513.2,272.7,525.4,275.4,520.2,284.9,514.1,288.4,508.0,284.9,502.8,275.4],"boca":[490.6,297.1,501.1,304.1,513.2,298.0,525.4,304.1,537.6,296.2],"filtrum":[514.1,288.4,513.2,298.0],"lengua":[503.7,303.2,505.4,316.2,513.2,321.5,521.1,316.2,523.7,302.3],"pecho":[426.2,333.6,412.3,351.0,426.2,366.7,410.6,385.8,429.7,399.8,421.0,424.1,441.9,438.0,450.6,471.1,464.5,455.4,478.4,490.2,492.4,458.9,508.0,485.0,520.2,450.2,539.3,471.1,549.8,438.0,568.9,417.2,563.7,392.8,581.1,373.7,572.4,354.5,588.1,338.9],"espalda":[400.1,328.4,377.5,356.3,344.5,389.3,313.1,427.6,294.0,475.4,299.2,523.3,323.6,556.4,347.9,571.1],"muslo":[302.7,462.4,321.8,424.1,365.3,406.7,412.3,418.9,441.9,462.4,443.6,519.0,426.2,556.4],"pataD1":[450.6,471.1,447.1,523.3,443.6,568.5],"pataD2":[478.4,490.2,480.2,532.0,485.4,568.5],"pataD3":[539.3,471.1,535.9,523.3,530.6,568.5],"pataD4":[568.9,417.2,581.1,462.4,574.1,514.6,574.1,568.5],"pieL":[443.6,568.5,433.2,577.2,440.2,585.9,478.4,585.9,492.4,579.0,485.4,568.5],"pieR":[530.6,568.5,523.7,577.2,530.6,585.9,570.7,585.9,582.8,577.2,574.1,568.5],"pieT":[347.9,571.1,335.8,577.2,347.9,585.9,398.4,585.9,415.8,577.2,426.2,556.4],"calcL":[448.0,523.3,480.2,525.0],"calcR":[536.7,521.6,575.9,523.3],"colaExt":[294.0,427.6,250.5,366.7,222.7,288.4,226.1,201.4,257.5,121.4,309.7,63.9,374.0,34.4,443.6,25.7,499.3,41.3,530.6,69.2],"colaInt":[530.6,69.2,485.4,57.0,424.5,60.5,372.3,90.0,335.8,138.8,321.8,208.4,334.0,275.4,367.9,316.2,396.7,324.9],"colaBaja":[294.0,427.6,259.2,462.4,217.4,492.9,173.9,497.2,139.1,481.5,160.0,465.9,146.1,432.8,180.9,425.9,168.7,382.4,203.5,398.0,198.3,345.8,224.4,371.9,220.9,305.8,247.0,333.6],"colaBaja2":[299.2,510.2,259.2,535.5,210.5,544.2,165.2,527.6,139.1,481.5]},"C":{"ojoL":[468.0,254.5,20.0],"ojoR":[547.2,252.7,20.0],"pupL":[469.7,256.2,12.2],"pupR":[548.9,254.5,12.2],"brL":[475.0,249.2,4.3],"brR":[554.1,247.5,4.3]},"cola":[[428.3,29.5,395.9,33.5,364.6,41.6,334.8,55.3,307.2,71.9,285.3,96.2,263.4,120.5,250.8,150.6,239.2,181.1,231.1,212.4,229.9,245.2,228.8,277.9,236.6,309.2,247.7,339.9,260.9,369.6],[431.0,33.0,399.6,36.6,369.6,44.9,341.1,58.4,314.5,74.6,293.5,98.2,272.5,121.8,260.6,150.9,249.7,180.4,242.1,210.7,240.9,242.3,240.5,273.8,247.9,304.1,258.9,333.6,272.3,361.8,291.3,386.8,311.1,410.5],[478.4,40.9,448.9,34.7,418.6,38.1,388.7,42.4,361.0,54.9,333.5,68.0,311.7,88.7,291.7,111.6,275.2,136.8,265.2,165.4,255.2,194.1,252.0,224.2,252.2,254.6,254.5,284.6,264.0,313.5,276.2,341.0,292.8,366.4],[451.0,38.4,421.9,41.4,393.1,45.8,366.6,58.0,340.3,71.0,319.5,91.0,300.4,113.3,284.4,137.5,275.3,165.2,266.1,193.0,262.7,221.9,263.6,251.1,266.2,280.0,274.9,307.8,287.6,333.9,303.8,358.1,323.7,378.1],[453.2,41.9,425.1,44.7,397.5,49.1,372.2,61.2,347.1,73.9,327.2,93.3,309.1,114.9,293.7,138.1,285.4,164.9,277.0,191.8,273.5,219.6,274.9,247.6,277.8,275.4,286.0,302.2,299.0,326.8],[441.9,46.8,414.9,49.2,389.9,58.3,365.9,70.6,343.5,85.3,326.4,106.1,309.1,127.0,299.2,151.7,291.7,177.6,285.7,203.9,285.3,230.7,287.3,257.6,293.0,283.9,303.7,308.1,317.8,330.9],[495.6,54.3,470.3,49.9,444.6,50.3,418.8,52.4,395.0,61.6,372.0,73.8,350.8,87.9,334.5,108.0,318.3,128.3,308.9,152.0,302.2,177.0,296.6,202.2,296.3,227.8,299.0,253.5,304.2,278.8,314.8,301.8],[447.3,53.8,422.6,55.5,400.1,65.0,378.2,76.8,358.0,90.6,342.7,110.0,327.5,129.5,318.5,152.2,312.7,176.3,307.6,200.4,307.5,225.0,310.7,249.4,315.4,273.7,326.0,295.4,340.5,315.4,357.9,332.0],[450.0,57.2,426.4,58.6,405.1,68.3,384.5,79.9,365.3,93.2,351.0,112.1,336.6,130.8,328.2,152.4,323.2,175.6,318.4,198.8,318.5,222.1,322.4,245.4,326.7,268.7]],"colaB":[[294.5,435.9,283.7,444.3,273.0,452.7,262.2,461.2,251.5,469.4,239.6,476.1,227.7,482.8,215.8,489.4,203.4,493.9,189.9,493.5,176.2,493.0],[279.5,464.5,268.7,472.5,258.0,480.6,246.5,487.1,234.5,492.8,222.5,498.4,210.5,504.0,197.5,504.2,184.4,502.9],[280.5,480.4,269.8,488.1,259.1,495.8,247.5,501.4,235.4,506.1,223.3,510.7,211.1,515.4,198.5,514.6,185.7,512.4,172.8,510.2,160.0,508.1],[287.0,492.8,276.3,500.1,265.6,507.3,254.6,513.8,242.3,517.6,230.1,521.2,217.9,524.9,205.6,526.5,193.2,523.5,180.7,520.4],[288.0,508.9,277.4,515.8,266.7,522.7,255.6,528.6,243.3,531.3,230.9,534.1,218.6,536.8,206.3,537.4,194.3,533.5]],"chispas":[[197.3,67.8,200.1,58.5,205.8,56.1,205.3,62.2,197.3,67.8],[211.6,95.4,223.3,93.2,229.3,98.0,222.2,100.9,211.6,95.4],[175.3,136.4,166.5,144.1,159.2,142.9,163.7,137.0,175.3,136.4],[137.7,248.8,134.7,235.6,140.0,228.6,143.6,236.5,137.7,248.8],[150.4,293.4,161.7,288.7,168.5,292.4,162.1,296.8,150.4,293.4],[137.2,359.4,145.8,354.9,151.4,357.2,146.7,361.0,137.2,359.4],[131.5,406.1,139.6,415.8,138.2,423.8,131.8,418.7,131.5,406.1],[593.5,99.6,586.4,91.3,587.5,84.3,593.1,88.6,593.5,99.6],[638.1,223.8,641.5,215.1,647.1,213.1,646.1,219.0,638.1,223.8],[654.8,299.3,648.0,287.4,651.0,279.1,656.9,285.7,654.8,299.3],[665.0,341.0,659.8,350.2,653.3,351.5,655.3,345.0,665.0,341.0],[639.7,397.8,643.0,405.8,640.6,410.6,637.5,406.1,639.7,397.8],[626.8,457.0,619.5,465.6,612.2,465.6,615.6,459.3,626.8,457.0],[600.7,488.8,599.6,498.7,594.4,502.2,593.8,495.9,600.7,488.8],[572.5,535.3,577.1,526.1,583.4,524.4,581.8,530.9,572.5,535.3],[321.3,558.1,311.9,563.3,305.5,560.9,310.7,556.4,321.3,558.1],[335.2,29.2,348.0,24.6,355.6,29.1,348.1,33.7,335.2,29.2],[535.3,20.0,529.1,28.5,522.3,29.1,525.1,22.9,535.3,20.0],[141.8,508.5,142.2,495.6,148.6,490.4,150.1,498.6,141.8,508.5]]};
-  const pts = a => { const o = []; for (let i = 0; i < a.length; i += 2) o.push([a[i], a[i + 1]]); return o; };
-  const s = .87, T = (x, y) => [120 + x * s, 10 + y * s];
-  const g = o => Object.assign({ kind: 'guide' }, o);
-  const ln = (k, w = 2, o) => path(smoothD(pts(D.L[k])), Object.assign({ width: w }, o || {}));
-  const zig = (k, w = 1.8, o) => path(polyD(pts(D.L[k]), false), Object.assign({ width: w }, o || {}));
-  const ring = (k, w, o) => circle(D.C[k][0], D.C[k][1], D.C[k][2], Object.assign({ width: w }, o || {}));
-  const many = (arr, o) => arr.map(a => path(smoothD(pts(a)), Object.assign({ width: 1.1, dur: 420, lag: 90, tip: false }, o)));
+  const { path, fill, ellipse, circle } = window.G;
+  const scale = 1.15, x = 108, y = -12;
+  const X = v => +(x + scale * v).toFixed(2);
+  const Y = v => +(y + scale * v).toFixed(2);
+  // Solo comandos absolutos M, L, Q y C, con pares x y.
+  const D = d => d.replace(/(-?\d+) (-?\d+)/g, (_, a, b) => X(a) + ' ' + Y(b));
+  const close = (...parts) => parts.join(' ').replace(/ M/g, ' L') + ' Z';
+  const step = (es, ru, draw, erase) => ({ t: { es, ru }, draw, erase });
+  const guide = { kind: 'guide', color: '#aaa', width: 1.15 };
+  const sketch = (d, id) => path(D(d), { ...guide, id });
+  const pen = (d, w = 1.65, opts) => path(D(d), { width: w * scale, color: '#232323', ...opts });
+  const details = (ds, w = .82) => ds.map(d => pen(d, w, { dur: 410, lag: 170, tip: false }));
+  const base = (d, color, lag = 480) => fill(D(d), { color, dur: 800, lag });
+  // Las reservas blancas de la máscara dejan ver el lápiz del original por zonas.
+  const pencil = (d, dur = 1050, lag = 530) => fill(D(d), { kind: 'trace', dur, lag });
+  const brush = (d, width, dur = 1150, lag = 680) =>
+    path(D(d), { kind: 'trace', width: width * scale, dur, lag, tip: false });
+
+  // Cabeza. Las dos orejas, los ojos y los mechones son asimétricos.
+  const earL = 'M261 217 C217 202 216 153 215 109 C244 129 277 139 303 170';
+  const earR = 'M375 168 C387 148 406 130 420 107 C426 124 435 149 434 168 C434 193 416 206 411 226';
+  const innerL = 'M261 217 C230 203 225 160 224 122 C254 138 263 169 282 182';
+  const innerR = 'M390 185 C394 162 410 142 419 125 C432 167 426 180 407 220';
+  const templeL = 'M261 217 C268 198 281 178 303 170';
+  const templeR = 'M379 178 C401 183 391 208 411 226';
+  const crest = 'M303 170 C321 164 341 157 331 134 Q345 144 346 160 Q359 143 349 133 C360 138 364 148 362 162 Q371 152 368 140 Q376 150 375 168';
+  const cheekL = 'M228 252 Q240 251 252 236 L247 235 Q255 231 259 224 L253 225 Q258 222 261 217';
+  const cheekR = 'M411 226 L421 230 L412 230 Q423 250 439 258 Q421 258 406 267 L415 273 Q402 272 395 279 L398 279 L383 284';
+  const chin = 'M383 284 C366 290 354 300 337 294 L339 296 Q331 295 323 292 C308 289 285 287 263 272 Q246 260 228 252';
+  const maskL = 'M232 252 Q243 248 251 243 L249 246 Q258 240 267 239 L264 241 Q274 236 282 235';
+  const maskR = 'M390 233 Q399 235 405 240 L404 238 Q417 244 429 253';
+  const earHair = [
+    'M236 131 Q238 145 247 155 L242 152 Q245 162 253 167 L246 164 Q248 178 264 185 L254 182 Q260 189 269 192',
+    'M238 176 Q244 185 255 190 L250 190 Q255 197 263 199 L258 199 Q261 202 265 204',
+    'M264 172 Q275 178 282 179 M270 181 L278 184 L272 184 L275 188',
+    'M417 139 Q415 155 405 163 L412 159 Q407 170 395 174 L404 173 Q400 180 391 183',
+    'M419 156 Q419 168 409 180 L415 177 Q410 190 400 196 L406 195 Q404 200 400 201',
+    'M399 206 Q404 202 407 201 M393 190 L399 189 L395 194'
+  ];
+  const fringe = [
+    'M337 142 Q338 158 330 171 Q342 166 346 160',
+    'M357 141 Q357 157 348 170 M362 162 L356 170',
+    'M374 156 Q371 165 364 172 M375 168 L370 174',
+    'M294 167 Q302 169 307 176 M379 161 L374 173'
+  ];
+  const lidL = 'M282 235 C278 227 286 210 301 209 C315 208 321 218 320 237 Q313 244 302 243 Q290 242 282 235 Z';
+  const lidR = 'M355 235 C354 222 362 207 374 207 C385 207 391 218 390 233 Q374 243 355 235 Z';
+  const irisL = 'M300 209 C285 212 285 241 302 243 C314 244 321 236 320 224 C319 215 310 208 300 209 Z';
+  const irisR = 'M373 207 C359 208 352 237 371 238 C384 239 388 219 382 211 Q379 207 373 207 Z';
+  const pupilL = 'M305 210 C319 210 321 234 306 235 C292 236 289 210 305 210 Z';
+  const pupilR = 'M374 208 C386 207 386 232 373 232 C360 232 360 209 374 208 Z';
+  const nose = 'M332 246 C332 240 354 238 357 244 C359 247 349 254 345 255 C342 254 335 249 332 246 Z';
+  const smile = 'M316 258 L319 254 Q331 267 345 257 Q355 264 366 253 L368 258';
+  const mouth = 'M321 256 C328 267 331 280 344 279 Q356 279 357 259';
+  const tongue = 'M330 270 Q332 260 344 259 Q352 259 353 274';
+  const whiskers = [
+    'M239 254 Q251 254 266 250 M258 255 L269 254',
+    'M256 264 Q271 266 281 262 M274 269 Q283 269 291 265',
+    'M283 277 Q295 277 303 273 M302 281 L313 278',
+    'M348 288 Q361 289 369 285 M369 279 Q374 282 383 281',
+    'M397 244 Q410 246 419 253 M386 251 Q399 254 407 259',
+    'M393 259 Q400 261 405 264 M380 269 Q389 274 397 273'
+  ];
+
+  // Pechera. Las puntas se solapan sobre el lomo y las dos patas.
+  const ruffL = 'M263 272 C255 278 252 295 243 301 Q251 303 257 300 Q252 309 246 312 Q252 314 258 314 Q273 321 290 317 Q282 330 274 331 Q287 341 302 336';
+  const bib = 'M302 336 C292 363 314 365 308 392 Q306 400 308 409 L306 407 L308 438 Q328 425 344 406 Q364 382 377 368';
+  const ruffR = 'M377 368 Q389 359 391 347 Q392 352 391 357 Q399 350 399 344 Q401 352 408 355 C399 348 406 339 396 324 Q409 331 410 341 Q413 321 402 310 Q415 310 421 294 Q399 307 383 284';
+  const locks = [
+    'M257 300 Q262 294 265 285 M249 312 Q264 307 270 289',
+    'M255 314 Q280 312 289 294 Q286 308 266 316',
+    'M290 317 Q298 310 302 300 M281 332 Q304 325 321 295',
+    'M302 336 Q307 327 312 321 C302 344 306 369 334 375 Q310 379 301 361',
+    'M312 340 Q316 333 323 329 L321 334 Q339 325 339 304 C350 338 316 342 324 372',
+    'M334 343 C330 361 351 365 351 384 Q371 365 360 340',
+    'M337 294 Q338 304 345 315 M355 308 C348 343 379 340 377 368',
+    'M353 297 Q368 310 380 318 Q390 327 385 355',
+    'M365 292 C377 308 389 305 399 331 M382 292 L402 310',
+    'M391 314 Q399 319 405 326 M365 372 Q360 385 350 398',
+    'M322 373 Q333 388 316 413 M340 371 Q343 393 329 404 L333 403 Q322 418 309 425'
+  ];
+  const back = 'M256 314 C255 328 215 332 190 347 C167 360 159 381 158 416 Q155 444 162 452 L171 453';
+  const hip = 'M204 365 C170 365 151 405 171 453 C185 474 220 458 238 455 C267 437 249 365 204 365 Z';
+  const rear = 'M197 464 C208 476 229 479 243 479 C263 478 274 461 238 455';
+  const belly = 'M261 464 Q272 468 282 465 M308 453 Q321 449 326 424';
+  const foreL = 'M257 315 C243 337 252 368 261 390 Q264 398 259 411 L263 407 C267 426 281 450 283 469 C284 480 285 486 307 487 C320 489 333 481 329 470 Q328 464 324 461 Q324 455 312 453 L308 438';
+  const foreR = 'M329 421 C328 434 327 455 331 468 Q335 479 362 477 Q382 476 379 466 C378 451 359 456 358 447 C355 418 389 388 397 349';
+  const socks = [
+    'M271 428 Q274 431 277 430 L277 425 L282 433 L283 427 Q287 433 291 433 L291 429 L295 431 L295 425 L298 427 L300 422 L302 425 L306 419 L308 422',
+    'M329 430 L334 426 L334 429 L341 423 L341 428 Q347 426 349 421 L350 425 L354 422 L355 425 L361 421'
+  ];
+  const toes = [
+    'M306 473 Q313 476 310 487 M312 453 Q309 462 315 464 Q326 469 321 484 M314 464 Q319 459 326 463',
+    'M347 464 Q350 458 358 460 Q368 464 365 476 M358 453 Q377 458 374 475',
+    'M224 464 Q234 466 232 477 M241 465 Q254 468 249 478'
+  ];
+  // Cola, desde el suelo hasta la punta dorada y de vuelta a la mejilla.
+  const lower = 'M162 452 C105 453 66 431 50 365 Q61 390 88 404 C62 374 69 290 101 271 C81 297 82 331 93 354 Q91 314 111 275';
+  const outer = 'M111 275 C108 257 93 246 76 242 Q103 242 116 262 C123 209 121 179 87 132 Q109 148 119 177 C116 88 207 -8 338 84';
+  const inner = 'M338 84 C264 46 206 71 187 121 C172 167 199 199 227 221 Q215 207 204 186 Q223 202 254 229';
+  const flame = 'M60 385 Q96 442 158 444 M88 404 Q98 418 114 426 M95 284 C66 355 111 420 157 434 M93 354 Q100 387 124 411 M111 275 C102 333 105 395 158 428';
+  const longHair = [
+    'M157 422 C81 351 178 207 98 144',
+    'M145 397 C101 320 155 226 119 177',
+    'M159 406 C118 315 148 300 130 223',
+    'M166 379 C142 303 107 233 125 142 C142 67 220 19 307 66',
+    'M175 360 C170 322 145 277 135 229',
+    'M190 348 C139 249 96 114 211 59',
+    'M201 340 C194 309 158 288 131 194',
+    'M233 329 C199 309 158 269 142 201',
+    'M247 322 C207 292 160 254 144 178 C126 97 217 16 322 76',
+    'M256 305 C218 277 166 232 155 193',
+    'M263 272 C177 231 115 131 217 70',
+    'M233 251 C181 228 133 119 205 87',
+    'M244 244 Q211 229 189 200 M250 235 Q235 230 227 221',
+    'M196 195 C145 117 217 42 310 72'
+  ];
+  const sparks = [
+    'M89 70 Q101 69 106 60 Q103 76 105 86 Q99 74 89 70 Z',
+    'M122 114 Q124 92 131 79 L135 84 Q126 97 122 114 Z',
+    'M66 134 Q77 137 86 154 Z', 'M87 181 L103 193 L101 205 Z',
+    'M50 223 Q59 223 52 208 L73 224 Z', 'M38 255 L45 258 L43 265 Z',
+    'M30 287 Q36 287 41 297 L36 298 Z', 'M52 285 Q61 302 66 307 Q58 300 57 314 Q51 311 52 285 Z',
+    'M41 331 Q51 336 56 346 Q46 345 41 331 Z',
+    'M149 471 L168 467 Q176 474 187 476 Q171 482 161 478 Z',
+    'M203 38 Q205 32 211 32 Z', 'M258 89 Q261 84 268 86 L273 82 Q270 92 274 97 Z',
+    'M311 50 L322 45 L320 41 Q336 49 346 56 Q326 48 311 50 Z', 'M351 48 Q358 49 363 56 Z',
+    'M395 112 Q400 92 405 89 Q410 91 395 112 Z', 'M458 197 L464 212 L458 211 Z',
+    'M449 248 L456 237 L464 242 Z', 'M446 294 Q458 283 463 266 Q464 282 446 294 Z',
+    'M443 320 Q463 310 477 298 Q465 315 443 320 Z',
+    'M421 356 Q429 352 432 341 L442 342 Q433 352 421 356 Z',
+    'M400 400 Q411 391 417 389 L408 400 Z', 'M384 421 Q389 409 398 411 L386 421 Z',
+    'M383 429 Q396 432 407 446 Z'
+  ];
+
+  const lineal = [
+    step('Deja libre la mitad izquierda para la cola. A la derecha, dibuja un óvalo ancho. La línea de los ojos sube un poco hacia la derecha.',
+      'Оставьте левую половину листа для хвоста. Справа наметьте широкий овал. Линия глаз слегка поднимается вправо.',
+      [ellipse(X(336), Y(230), 79 * scale, 64 * scale, { ...guide, id: 'head' }),
+        sketch('M254 228 L417 220', 'eyes'), sketch('M334 157 L348 298', 'head')]),
+    step('Apoya dos triángulos sobre el óvalo. Pon las puntas a la misma altura. El triángulo de la izquierda se abre un poco más.',
+      'По бокам овала наметьте два треугольника. Вершины расположите на одной высоте. Левое ухо чуть шире правого.',
+      [sketch('M261 217 L215 109 L303 170 Z', 'ears'), sketch('M375 168 L420 107 L411 226 Z', 'ears')]),
+    step('Debajo de la cabeza, traza un óvalo para el torso. Añade a la izquierda un círculo más pequeño para el muslo y marca el suelo.',
+      'Под головой нарисуйте овал туловища. Слева добавьте круг поменьше для бедра и наметьте линию земли.',
+      [ellipse(X(321), Y(365), 73 * scale, 89 * scale, guide),
+        circle(X(205), Y(414), 48 * scale, guide), sketch('M141 477 L397 477')]),
+    step('Desde el muslo sube con una curva amplia por la izquierda. Gira sobre la oreja y termina por encima de la frente.',
+      'От бедра проведите большую дугу слева вверх. Обогните ухо и закончите линию над лбом.',
+      [sketch('M174 439 C89 325 73 13 265 56 Q308 61 338 84')]),
+    step('Dibuja los bordes de las orejas. Redondea la base y afina las puntas. Traza otra curva por dentro para marcar el pliegue.',
+      'Обведите уши. Скруглите их у основания и заострите кончики. Внутри каждого уха проведите ещё одну дугу для складки.',
+      [pen(earL, 2), pen(innerL, 1.4), pen(earR, 2), pen(innerR, 1.4)]),
+    step('Une las orejas con tres mechones curvos. Empieza cada uno con una curva larga y vuelve con otra más corta. Baja por las sienes.',
+      'Соедините уши тремя изогнутыми прядями. Одну сторону каждой пряди рисуйте длинной дугой, другую короткой. Обведите виски.',
+      [pen(templeL, 1.9), pen(crest, 1.9), pen(templeR, 1.9), details(fringe, 1.05)], ['ears']),
+    step('Saca una punta a cada lado de la cara, a la altura de la nariz. Une las mejillas con una curva suave por debajo del mentón.',
+      'Вытяните щёчки в стороны на уровне носа. Соедините их снизу плавной дугой подбородка.',
+      [pen(cheekL), pen(cheekR), pen(chin, 1.35)]),
+    step('Coloca los ojos sobre la guía, separados por el ancho de un ojo. Engrosa el párpado superior. El ojo de la derecha queda un poco más alto.',
+      'Наметьте глаза на направляющей. Оставьте между ними расстояние в один глаз. Утолстите верхнее веко. Правый глаз чуть выше левого.',
+      [pen(lidL, 1.5), pen(lidR, 1.5), pen('M281 232 C279 208 316 197 320 230', 2.25),
+        pen('M355 230 C358 206 383 196 389 222', 2.25)]),
+    step('Traza los iris y las pupilas mirando un poco hacia arriba. Reserva un pequeño círculo de luz arriba a la derecha en cada pupila.',
+      'Нарисуйте радужки и зрачки. Лисёнок смотрит чуть вверх. Справа вверху каждого зрачка оставьте круглый блик.',
+      [pen(irisL, 1.75), pen(irisR, 1.75), pen(pupilL, 1.4), pen(pupilR, 1.4),
+        circle(X(309.5), Y(220), 4.5 * scale, { color: '#232323', width: 1.2 }),
+        circle(X(376.6), Y(216.3), 4.2 * scale, { color: '#232323', width: 1.2 })], ['eyes']),
+    step('Justo debajo de los ojos, redondea las tres esquinas de la nariz. Una rayita en el centro la une con la sonrisa.',
+      'Чуть ниже глаз нарисуйте нос в форме треугольника со скруглёнными углами. Соедините его коротким штрихом с улыбкой.',
+      [pen(nose, 1.55), pen('M336 246 Q343 242 352 245', .85),
+        pen('M345 255 L345 257', 2), pen(smile, 1.9), pen(mouth, 1.7), pen(tongue, 1.15)]),
+    step('Borra las guías de la cara. Marca el límite del hocico claro bajo los ojos. Abre trazos cortos hacia las puntas de las mejillas.',
+      'Сотрите направляющие на голове. Наметьте верхний край светлой мордочки под глазами. Проведите короткие штрихи от центра к кончикам щёк.',
+      [pen(maskL, 1.05), pen('M319 237 Q327 236 332 239 M352 236 Q355 234 358 235', 1.2),
+        pen(maskR, 1.05), details(whiskers, .66)], ['head']),
+    step('Dibuja el pelo de las orejas con trazos cortos y finos. Cambia la dirección del trazo en cada pliegue y deja libre el centro.',
+      'Короткими тонкими линиями наметьте шерсть внутри ушей. Меняйте направление штриха на складках. Середину оставьте свободной.',
+      [details(earHair, .79)]),
+    step('Debajo de la cara, abre el pelo del cuello hacia los lados. A la izquierda se curva hacia el lomo. A la derecha se levanta bajo la mejilla.',
+      'Под мордочкой разведите пряди воротника в стороны. Слева они загибаются к спине, а справа приподнимаются под щекой.',
+      [pen(ruffL, 1.8), pen(ruffR, 1.8)]),
+    step('Dibuja la punta larga del pecho entre las patas. Encima, superpone mechones más cortos que caen desde el mentón.',
+      'Вытяните нижний край манишки между лапами. Выше нарисуйте короткие пряди, которые спускаются от подбородка и перекрывают друг друга.',
+      [pen(bib, 1.45), details(locks.slice(0, 7), 1.2)]),
+    step('Completa la parte derecha del pecho. Sigue la curva de cada mechón con una línea más fina y deja espacio entre las puntas.',
+      'Закончите правую сторону манишки. Повторите изгиб каждой пряди более тонкой линией. Оставьте просветы между кончиками.',
+      [details(locks.slice(7), 1), details([
+        'M269 282 Q280 289 305 292 M301 309 L312 297 M288 328 Q302 323 311 310',
+        'M316 347 Q315 356 319 360 M324 304 Q318 311 317 323 M329 321 L335 311',
+        'M338 351 Q341 360 347 364 M349 353 L351 374 M362 322 Q367 333 377 339',
+        'M371 306 Q386 314 391 327 M308 369 Q316 385 312 395 M347 383 Q343 395 334 406'
+      ], .63)]),
+    step('Del cuello al muslo, baja por el lomo en una curva continua. Redondea el muslo dejando la base algo plana, como si descansara en el suelo.',
+      'Проведите плавную линию спины от воротника к бедру. Обведите округлое бедро и слегка уплощите его снизу, где оно касается земли.',
+      [pen(back, 1.95), pen(hip, 1.55, { dur: 1360 }),
+        pen('M165 388 C178 351 223 347 251 318', .91),
+        details(['M171 398 Q177 379 198 373 M209 371 Q228 375 235 390',
+          'M172 436 Q178 448 190 451 M205 456 Q226 455 238 444'], .68)]),
+    step('Bajo el muslo asoma un pie trasero. Dibuja también los dos tramos del vientre que se verán entre las patas.',
+      'Из-под бедра видна задняя лапка. Наметьте также две короткие линии живота между лапами.',
+      [pen(rear, 1.9), pen(belly, 1.7)]),
+    step('La pata delantera más cercana baja desde el cuello y se adelanta un poco. La otra nace detrás del pecho. Redondea los dos pies.',
+      'Ближняя передняя лапа идёт от воротника и выступает чуть вперёд. Вторая выходит из-за манишки. Скруглите обе лапки внизу.',
+      [pen(foreL, 1.95, { dur: 1530 }), pen(foreR, 1.95, { dur: 1450 })]),
+    step('Separa los dedos con pequeñas curvas. Indica el cambio de pelaje sobre los pies con puntas irregulares. Elimina las guías.',
+      'Разделите пальцы короткими дугами. Наметьте неровный край тёмной шерсти над лапками. Сотрите вспомогательные линии.',
+      [details(toes, 1.28), details(socks, .87), details([
+        'M251 375 Q255 390 251 402 M266 410 L267 399 M284 443 L280 429',
+        'M354 432 L357 424 M344 453 Q340 449 342 440 M269 339 Q264 353 271 369',
+        'M291 365 Q299 373 299 383 M292 399 Q294 410 291 417 M344 417 Q356 403 364 389'
+      ], .75)], ['guide']),
+    step('Desde el muslo, lleva la cola hacia la izquierda rozando el suelo. Dibuja dos puntas que se abren y vuelven hacia el cuerpo.',
+      'Ведите хвост от бедра влево вдоль земли. Нарисуйте два язычка пламени, которые расходятся в стороны и загибаются к туловищу.',
+      [pen(lower, 1.5, { dur: 1950 })]),
+    step('Sube por el borde exterior. Al llegar a la altura de los ojos, deja dos puntas finas. Gira por encima de la oreja en un arco amplio.',
+      'Поднимайтесь по внешнему краю хвоста. На уровне глаз вытяните два тонких язычка. Над ухом проведите широкую дугу.',
+      [pen(outer, 1.45, { dur: 2300 })]),
+    step('Vuelve desde la punta hasta la mejilla. Deja una franja de papel entre la cola y la oreja. Añade curvas en la base de la cola.',
+      'Вернитесь от кончика хвоста к щеке. Оставьте просвет между хвостом и ухом. Проведите несколько дуг у основания хвоста.',
+      [pen(inner, 1.4, { dur: 1520 }), details(flame.split(/ (?=M)/), .91)]),
+    step('Dentro de la cola, alterna líneas largas y cortas. Júntalas en las curvas y sepáralas donde la cola se ensancha.',
+      'Внутри хвоста чередуйте длинные и короткие линии. На изгибах сближайте их, а в широкой части хвоста оставляйте между ними больше места.',
+      longHair.map((d, i) => pen(d, [.8, .6, .95][i % 3], { dur: 990, lag: 214, tip: false }))),
+    step('Termina el dibujo lineal con chispas de distintos tamaños. Comprueba los espacios blancos de los ojos y del pecho antes de tomar los lápices de color.',
+      'Завершите линейный рисунок искрами разного размера. Прежде чем брать цветные карандаши, проверьте белые участки в глазах и на грудке.',
+      [details(sparks, .77)])
+  ];
+
+  // Las mismas siluetas delimitan las capas de base y las pasadas de lápiz.
+  const face = close(cheekL, templeL, crest, 'M375 178', templeR,
+    'M411 226 L421 230 L412 230 Q419 243 429 253 Q409 239 390 233 Q376 244 355 235 Q349 241 332 239 L320 237 Q306 250 282 235 Q260 239 232 252');
+  const insideL = close(innerL, 'M282 182 Q269 194 261 217');
+  const insideR = close(innerR, 'M407 220 C399 214 398 192 390 185');
+  const ears = close(earL, 'M303 170 Q292 173 282 182 C263 169 254 138 224 122 C225 160 230 203 261 217') + ' ' +
+    close(earR, 'M411 226 L407 220 C426 180 432 167 419 125 C410 142 394 162 390 185 Q384 178 375 178');
+  const muzzle = close('M228 252 Q256 243 282 235 Q306 250 320 237 Q341 242 355 235 Q375 244 390 233 Q416 244 439 258 Q421 258 406 267 L415 273 Q402 272 395 279 L398 279 L383 284', chin);
+  const coat = close(back, 'M171 453 C185 474 220 458 238 455 Q254 456 261 464 Q272 468 282 465 L271 428 Q293 439 308 422 L308 392 C314 365 292 363 302 336 Q287 341 274 331 Q282 330 290 317 Q278 321 256 314');
+  const leg = 'M329 421 Q371 381 397 349 C389 388 370 400 361 421 L329 430 Z';
+  const footL = close(socks[0], 'M308 422 L312 453 Q324 455 324 461 Q328 464 329 470 C333 481 320 489 307 487 C285 486 284 480 283 469 Q282 450 271 428');
+  const footR = close(socks[1], 'M361 421 Q356 437 358 447 C359 456 378 451 379 466 Q382 476 362 477 Q335 479 331 468 Q328 459 329 430');
+  const footBack = close(rear, 'M238 455 Q216 463 197 464');
+  const chest = close(ruffL, bib, ruffR, 'M383 284 Q349 296 337 294 Q293 290 263 272');
+  const tail = close(lower, outer, inner, 'M254 229 Q243 249 228 252 Q246 260 263 272 Q252 295 243 301 L257 300 L246 312 L256 314', back);
+
+  const color = [
+    step('Empieza el color por las pupilas y la nariz. Con un lápiz muy oscuro, rodea los reflejos sin taparlos. Deja una franja clara bajo cada pupila.',
+      'Начните со зрачков и носа. Очень тёмным карандашом аккуратно обойдите блики. Под каждым зрачком оставьте светлую полоску.',
+      [pencil(pupilL, 750), pencil(pupilR, 750), pencil(nose, 750)]),
+    step('Pinta de amarillo dorado la media luna de cada iris y añade ocre junto al párpado. Usa rojo coral para la lengua y marrón oscuro en las comisuras.',
+      'Закрасьте полумесяцы радужек золотисто-жёлтым, а у верхних век добавьте охру. Язычок сделайте коралловым, уголки рта тёмно-коричневыми.',
+      [pencil(lidL), pencil(lidR), pencil('M312 258 L320 252 Q342 258 345 254 Q357 261 366 250 L371 259 L359 263 Q355 282 343 282 Q329 281 320 260 Z')]),
+    step('Pasa una capa ligera de naranja por la frente y los bordes de las orejas. Respeta las zonas claras del hocico y el interior de las orejas.',
+      'Легко закрасьте оранжевым лоб и края ушей. Оставьте светлыми мордочку и внутреннюю часть ушей.',
+      [base(face, '#ffa236'), base(ears, '#f78132')]),
+    step('Oscurece con rojo anaranjado los bordes de las orejas y las raíces del flequillo. Dirige los trazos hacia el puente de la nariz.',
+      'Красно-оранжевым затемните края ушей и основания прядей на макушке. Направляйте штрихи на лбу к переносице.',
+      [brush(earL, 8), brush(earR, 8), brush(crest, 7), pencil(face), pencil(ears)]),
+    step('En las orejas, sombrea los pliegues con ocre. En las mejillas, combina crema y gris cálido. Deja casi blanco el centro del hocico.',
+      'Складки внутри ушей оттените охрой. На щёчках соедините кремовый и тёплый серый. Середину мордочки оставьте почти белой.',
+      [pencil(insideL), pencil(insideR), pencil(muzzle), brush(chin, 5), brush(cheekR, 5)]),
+    step('Cubre de naranja el lomo, el muslo y la parte alta de las patas. Detente al llegar a los bordes dentados de los calcetines.',
+      'Покройте оранжевым спину, бедро и верхнюю часть лап. Остановитесь у зубчатых краёв тёмных носочков.',
+      [base(coat, '#ff962a'), base(leg, '#ff8b23'), base('M308 438 L326 424 Q321 449 308 453 Z', '#c95b1c')]),
+    step('Redondea el muslo con trazos curvos. Refuerza el borde de abajo con siena tostada. En el hombro, mueve el lápiz de arriba abajo.',
+      'Штрихуйте бедро по дуге. Нижний край затемните жжёной сиеной. На плече ведите карандаш сверху вниз.',
+      [brush('M171 443 Q219 460 244 432', 14), pencil(hip), brush(back, 6), pencil(coat), pencil(leg),
+        pencil('M307 437 L328 420 Q321 450 307 453 Z')]),
+    step('Usa marrón castaño en las patas. Oscurece la separación entre los dedos. Sube con trazos cortos para mezclar el marrón con el naranja.',
+      'Раскрасьте лапки каштановым. Углубите тени между пальцами. Короткими штрихами вверх соедините коричневый цвет с оранжевым.',
+      [pencil(footBack), pencil(footL), pencil(footR), brush(socks[0], 7, 620), brush(socks[1], 7, 620),
+        brush('M269 421 Q278 445 283 469 M362 421 L383 383 M194 463 Q205 465 238 455', 7, 720)]),
+    step('En el pecho, conserva el blanco del papel. Añade sombra bajo la barbilla y en los huecos entre mechones con gris cálido y ocre claro.',
+      'Сохраните белизну бумаги на грудке. Тёплым серым и светлой охрой добавьте тени под подбородком и между прядями.',
+      [brush(ruffL, 6), brush(ruffR, 6), pencil(chest, 1350), brush(bib, 6)]),
+    step('Da una base amarilla a la cola. Sigue el arco con la mano suelta y presiona muy poco cerca de la punta.',
+      'Нанесите на хвост первый слой жёлтого. Свободно ведите руку по дуге. У кончика едва нажимайте на карандаш.',
+      [base(tail, '#ffdc56')]),
+    step('Añade naranja en la base y junto al lomo. Lleva trazos largos hacia arriba y deja una franja dorada en el centro de la curva.',
+      'Добавьте оранжевый у основания хвоста и вдоль спины. Тяните длинные штрихи вверх. В середине изгиба сохраните золотистую полосу.',
+      [brush('M157 440 Q70 417 79 318', 22), brush('M157 418 C103 303 131 250 125 158', 24, 1450),
+        brush('M240 309 Q161 242 162 150', 30), brush('M162 150 Q164 49 267 56', 18), pencil(tail, 1500)]),
+    step('Colorea las chispas con amarillo y oro. Con el lápiz casi tumbado, extiende una sombra gris muy suave bajo las patas y la cola.',
+      'Раскрасьте искры жёлтым и золотистым. Почти плашмя проведите карандашом под лапками и хвостом, чтобы получилась лёгкая серая тень.',
+      [sparks.map(d => pencil(d, 270, 56)),
+        brush('M155 452 Q200 491 252 480 Q331 491 378 475', 21, 1120),
+        // Incluye los trazos sueltos del lápiz en el borde y omite el texto del margen izquierdo.
+        pencil('M19 18 L493 18 L493 512 L19 512 Z', 850)])
+  ];
 
   window.LESSONS.push({
     id: 'zorro', module: 'color',
     title: { es: 'El zorro de fuego', ru: 'Огненный лисёнок' },
     intro: {
-      es: 'Un zorrito sentado, con una cola enorme que parece una llama. Lo dibujaremos solo con líneas: primero las formas simples (círculo, triángulos, óvalos y una gran curva en S) y después el contorno de cada parte. Necesitas un lápiz HB, una goma y un rotulador fino.',
-      ru: 'Лисёнок сидит, а его огромный хвост похож на язык пламени. Нарисуем его только линиями: сначала простые фигуры (круг, треугольники, овалы и большая S-образная кривая), затем контур каждой части. Понадобятся карандаш HB, ластик и тонкий маркер.'
+      es: 'Primero dibuja el zorro completo con lápiz HB. En el paso 24 tendrás el dibujo lineal listo para colorear. Prepara amarillo, naranja, rojo, marrón, gris y negro.',
+      ru: 'Сначала нарисуйте лисёнка карандашом HB. На шаге 24 линейный рисунок будет готов. Для раскрашивания приготовьте жёлтый, оранжевый, красный, коричневый, серый и чёрный карандаши.'
     },
-    reference: 'img/zorro.webp',
-    steps: [
-      { t: { es: 'La cabeza es un círculo, arriba y a la derecha. Traza una línea para los ojos y otra vertical para el centro de la cara.',
-             ru: 'Голова — круг вверху справа. Проведите линию глаз и вертикальную линию середины морды.' },
-        draw: [circle(...T(445, 285), 120 * s, g()), line(...T(330, 280), ...T(560, 278), g()), line(...T(450, 170), ...T(452, 400), g())] },
-      { t: { es: 'Las orejas son dos triángulos grandes y puntiagudos que se abren hacia afuera.',
-             ru: 'Уши — два больших острых треугольника, расходящихся в стороны.' },
-        draw: [poly([T(268, 116), T(392, 192), T(302, 262)], true, g()), poly([T(565, 112), T(500, 196), T(578, 255)], true, g())] },
-      { t: { es: 'El cuerpo sentado: un óvalo para el pecho y un círculo grande para el muslo de atrás.',
-             ru: 'Сидящее туловище: овал для груди и большой круг для задней лапы.' },
-        draw: [ellipse(...T(440, 470), 105 * s, 140 * s, g()), circle(...T(285, 550), 90 * s, g())] },
-      { t: { es: 'La cola es una gran curva en S que sube desde el cuerpo y se dobla arriba, como una llama.',
-             ru: 'Хвост — большая S-образная кривая: поднимается от туловища и изгибается наверху, как пламя.' },
-        draw: [path(smoothD([T(210, 560), T(120, 420), T(135, 200), T(260, 50), T(420, 30), T(470, 68)]), g())] },
-      { t: { es: 'Ahora las líneas definitivas. Las orejas: el borde exterior y una línea interior.',
-             ru: 'Теперь чистовые линии. Уши: внешний край и внутренняя линия.' },
-        draw: [zig('orejaL', 2.2), ln('orejaLin', 1.3), zig('orejaR', 2.2), ln('orejaRin', 1.3)] },
-      { t: { es: 'Entre las orejas, los mechones puntiagudos de la cabeza.', ru: 'Между ушами — острые пряди на макушке.' },
-        draw: [zig('mechones', 1.8)] },
-      { t: { es: 'Las mejillas con pelo esponjoso: una línea en zigzag a cada lado.', ru: 'Пушистые щёки: линия-зигзаг с каждой стороны.' },
-        draw: [zig('mejillaL', 1.8), zig('mejillaR', 1.8)] },
-      { t: { es: 'Los ojos, grandes y redondos: un círculo, la pupila oscura y un brillo blanco.',
-             ru: 'Глаза — большие и круглые: круг, тёмный зрачок и белый блик.' },
-        draw: [ring('ojoL', 2), ring('ojoR', 2), dot(D.C.pupL[0], D.C.pupL[1], { r: D.C.pupL[2] }), dot(D.C.pupR[0], D.C.pupR[1], { r: D.C.pupR[2] }),
-               dot(D.C.brL[0], D.C.brL[1], { r: D.C.brL[2], color: '#fbf8f1' }), dot(D.C.brR[0], D.C.brR[1], { r: D.C.brR[2], color: '#fbf8f1' })] },
-      { t: { es: 'La nariz, un triangulito redondeado; la boca sonriente en forma de W y la lengua.',
-             ru: 'Нос — маленький скруглённый треугольник; улыбающийся рот в форме W и язык.' },
-        draw: [ln('nariz', 1.8), ln('filtrum', 1.4), ln('boca', 1.8), ln('lengua', 1.6)] },
-      { t: { es: 'El pecho blanco y esponjoso: un borde en zigzag que baja hasta las patas.',
-             ru: 'Белая пушистая грудка: зигзагообразный край, спускающийся к лапам.' },
-        draw: [zig('pecho', 1.8, { dur: 1800 })] },
-      { t: { es: 'La espalda baja en una curva hasta la pata de atrás. Después, el muslo redondo.',
-             ru: 'Спина спускается дугой к задней лапе. Затем круглое бедро.' },
-        draw: [ln('espalda', 2.2, { dur: 1400 }), ln('muslo', 2, { dur: 1200 })] },
-      { t: { es: 'Las patas delanteras: líneas casi rectas. Marca dónde empiezan los calcetines oscuros.',
-             ru: 'Передние лапы — почти прямые линии. Отметьте, где начинаются тёмные «носочки».' },
-        draw: [ln('pataD1', 1.8), ln('pataD2', 1.8), ln('pataD3', 1.8), ln('pataD4', 2), ln('calcL', 1.3), ln('calcR', 1.3)] },
-      { t: { es: 'Los pies: tres óvalos aplastados en el suelo.', ru: 'Ступни — три приплюснутых овала на земле.' },
-        draw: [ln('pieL', 1.8), ln('pieR', 1.8), ln('pieT', 1.8)] },
-      { t: { es: 'La cola: el borde exterior y el interior siguen la curva en S hasta la punta.',
-             ru: 'Хвост: внешний и внутренний края повторяют S-образную кривую до самого кончика.' },
-        draw: [ln('colaExt', 2.2, { dur: 2000 }), ln('colaInt', 2, { dur: 1800 })] },
-      { t: { es: 'Abajo, la cola se abre en puntas como llamas.', ru: 'Внизу хвост раскрывается языками пламени.' },
-        draw: [zig('colaBaja', 1.8, { dur: 1600 }), ln('colaBaja2', 1.8)] },
-      { t: { es: 'Dentro de la cola, líneas largas que siguen su dirección.', ru: 'Внутри хвоста — длинные линии по его направлению.' },
-        draw: [...many(D.cola), ...many(D.colaB)] },
-      { t: { es: 'Borra las formas de ayuda y añade unas chispas alrededor. ¡El zorro de fuego está listo!',
-             ru: 'Сотрите вспомогательные фигуры и добавьте вокруг несколько искр. Огненный лисёнок готов!' },
-        erase: ['guide'], draw: D.chispas.map(a => path(polyD(pts(a)), { width: 1.2, dur: 160, lag: 60, tip: false })) }
-    ]
+    ink: { src: 'img/zorro.webp', x, y, width: 512 * scale, height: 539 * scale, color: true, foreground: true },
+    paper: '#fff',
+    stages: [
+      { id: 'lineal', end: lineal.length, title: { es: 'Dibujo lineal', ru: 'Линейный рисунок' },
+        link: { es: 'Ver el lineal', ru: 'Показать контур' } },
+      { id: 'color', end: lineal.length + color.length, title: { es: 'Color', ru: 'Цвет' },
+        link: { es: 'Ver a color', ru: 'В цвете' } }
+    ],
+    steps: lineal.concat(color)
   });
 })();

@@ -152,7 +152,10 @@
       svg.append(this.defs);
       const root = mk('g', { class: 'drawing' });
       svg.append(root);
-      const inkMask = lesson.ink && this.inkLayer(lesson.ink, root);
+      if (lesson.paper) root.append(mk('rect', { width: 800, height: 600, fill: lesson.paper }));
+      // Si el lápiz va encima, cada zona acabada cubre su boceto y su color base.
+      const inkRoot = lesson.ink?.foreground ? mk('g') : root;
+      const inkMask = lesson.ink && this.inkLayer(lesson.ink, inkRoot);
       const tip = mk('g', { class: 'tip' });
       tip.append(mk('circle', { r: 11, class: 'tip-halo' }), mk('circle', { r: 4, class: 'tip-dot' }));
       tip.style.display = 'none';
@@ -170,6 +173,7 @@
           if (at === stepIdx) erasing.push(node);
         }
       }
+      if (inkRoot !== root) root.append(inkRoot);
       root.append(tip);
       if (this.grid) this.grid(svg);
       if (!animate) { onDone && onDone(); return; }
@@ -310,7 +314,7 @@
       </section>`;
   }
 
-  function renderLesson(id) {
+  function renderLesson(id, stageId) {
     const L = LESSONS.find(l => l.id === id);
     if (!L) { location.hash = '#/'; return; }
     const mod = MODULES.find(m => m.id === L.module);
@@ -347,6 +351,8 @@
           <div class="progress"><span></span></div>
           <p class="step-count"></p>
           <div class="step-text" aria-live="polite"></div>
+          ${L.stages ? `<div class="stage-links">${L.stages.map(s =>
+            `<a href="#/leccion/${L.id}/${s.id}">${TI(s.link.es, s.link.ru)}</a>`).join('')}</div>` : ''}
           <div class="step-dots"></div>
           <div class="controls">
             <button type="button" class="btn btn-ghost" data-prev>← ${TI('Atrás', 'Назад')}</button>
@@ -380,12 +386,19 @@
     const dots = $('.step-dots', app);
     dots.innerHTML = L.steps.map((_, i) => `<button type="button" aria-label="${i + 1}">${i + 1}</button>`).join('');
     $$('button', dots).forEach((b, i) => b.addEventListener('click', () => go(i + 1)));
+    $$('.stage-links a', app).forEach((a, i) => a.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      go(L.stages[i].end, false);
+    }));
 
     function panel() {
       $('.progress span', app).style.width = (step / n * 100) + '%';
+      const phase = L.stages?.find(s => step <= s.end);
       $('.step-count', app).innerHTML = step === 0
         ? TI('Introducción', 'Введение')
-        : TI(`Paso ${step} de ${n}`, `Шаг ${step} из ${n}`);
+        : TI(`Paso ${step} de ${n}${phase ? ' · ' + phase.title.es : ''}`,
+             `Шаг ${step} из ${n}${phase ? ' · ' + phase.title.ru : ''}`);
       const text = step === 0 ? L.intro : L.steps[step - 1].t;
       const done = step === n ? `<p class="done">${T({ es: '¡Muy bien! Ahora dibújalo tú en tu hoja.', ru: 'Отлично! Теперь нарисуйте это сами на своём листе.' })}</p>` : '';
       const reference = L.reference && (step === 0 || step === n)
@@ -411,6 +424,12 @@
 
     function go(s, animate = true) {
       step = clamp(s, 0, n);
+      // Enlazar cada dibujo terminado sin salir del modo de pantalla completa.
+      if (L.stages) {
+        const view = L.stages.find(st => st.end === step);
+        const hash = '#/leccion/' + L.id + (view ? '/' + view.id : '');
+        if (hash !== location.hash) history.replaceState(null, '', hash);
+      }
       board.render(L, step, { animate: animate && step > 0 });
       panel();
     }
@@ -448,7 +467,7 @@
     onLang = () => { board.render(L, step); document.title = `${L.title[getLang()]} · ${brand()}`; };
     cleanup.push(() => { document.removeEventListener('keydown', onKey); board.stop(); onLang = null; });
 
-    go(0, false);
+    go(L.stages?.find(st => st.id === stageId)?.end || 0, false);
   }
 
   function toggleFullscreen(el) {
@@ -476,8 +495,8 @@
   function route() {
     cleanup.forEach(f => f()); cleanup = [];
     const h = location.hash.slice(1) || '/';
-    const m = h.match(/^\/leccion\/([\w-]+)/);
-    if (m) renderLesson(m[1]); else renderHome();
+    const m = h.match(/^\/leccion\/([\w-]+)(?:\/([\w-]+))?/);
+    if (m) renderLesson(m[1], m[2]); else renderHome();
     window.scrollTo(0, 0);
   }
   window.LFA = { Board };   // para las herramientas (miniaturas)
