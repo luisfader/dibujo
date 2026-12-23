@@ -1,5 +1,5 @@
 /* Luis Fader Arte — service worker (generado por tools/sw.py). Permite usar la app sin internet. */
-const CACHE = 'lfa-91989a868a';
+const CACHE = 'lfa-bc633ec564';
 const FILES = [
   './',
   'index.html',
@@ -11,6 +11,7 @@ const FILES = [
   'js/bogatir.js',
   'js/eugenia-data.js',
   'js/eugenia.js',
+  'js/fernando.js',
   'js/geometry.js',
   'js/hombre-solitario-mar.js',
   'js/instalar.js',
@@ -43,6 +44,7 @@ const FILES = [
   'img/bogatir-referencia.html',
   'img/bogatir.webp',
   'img/eugenia.webp',
+  'img/fernando.webp',
   'img/hombre-mascara.webp',
   'img/hombre-solitario-mar.webp',
   'img/icons/apple-touch-icon.png',
@@ -60,6 +62,7 @@ const FILES = [
   'img/lecciones/desierto.webp',
   'img/lecciones/esfera.webp',
   'img/lecciones/eugenia.webp',
+  'img/lecciones/fernando.webp',
   'img/lecciones/figura-fondo.webp',
   'img/lecciones/hombre-mascara.webp',
   'img/lecciones/hombre-solitario-mar.webp',
