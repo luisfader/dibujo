@@ -1,5 +1,5 @@
 /* Luis Fader Arte — contenido de las lecciones.
-   Cada lección tiene pasos; cada paso tiene un texto (es / ru),
+   Cada lección tiene pasos; cada paso tiene un texto (es / ru; el inglés está en js/en.js),
    lo que se dibuja ("draw") y, si hace falta, lo que se borra ("erase"). */
 (function () {
   const {

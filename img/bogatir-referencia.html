@@ -15,35 +15,36 @@
     .references img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: contain; }
   </style>
   <script>
-    let lang = /^ru/i.test(navigator.language || '') ? 'ru' : 'es';
+    const titles = { en: 'The bogatyr · Reference drawings', ru: 'Богатырь · Рисунки для справки' };
+    let lang = (navigator.language || '').slice(0, 2).toLowerCase();
     try { lang = localStorage.getItem('lfa-lang') || lang; } catch {}
-    if (lang === 'ru') {
-      document.documentElement.lang = 'ru';
-      document.documentElement.dataset.lang = 'ru';
-      document.title = 'Богатырь · Рисунки для справки';
+    if (titles[lang]) {
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+      document.title = titles[lang];
     }
   </script>
 </head>
 <body>
   <main class="reference-page">
     <nav class="crumbs">
-      <a href="../#/leccion/bogatir"><span class="es" lang="es">← Volver a la lección</span><span class="ru" lang="ru">← К уроку</span></a>
+      <a href="../#/leccion/bogatir"><span class="es" lang="es">← Volver a la lección</span><span class="en" lang="en">← Back to the lesson</span><span class="ru" lang="ru">← К уроку</span></a>
     </nav>
     <header class="lesson-head">
-      <h1><span class="es" lang="es">El bogatir</span><span class="ru" lang="ru">Богатырь</span></h1>
+      <h1><span class="es" lang="es">El bogatir</span><span class="en" lang="en">The bogatyr</span><span class="ru" lang="ru">Богатырь</span></h1>
     </header>
     <div class="references">
       <figure>
         <a class="sheet" href="bogatir-original.webp" aria-labelledby="original">
           <img src="bogatir-original.webp" alt="" width="788" height="645">
         </a>
-        <figcaption id="original"><span class="es" lang="es">Dibujo original de Luis Fader</span><span class="ru" lang="ru">Оригинал Луиса Фадера</span></figcaption>
+        <figcaption id="original"><span class="es" lang="es">Dibujo original de Luis Fader</span><span class="en" lang="en">Original drawing by Luis Fader</span><span class="ru" lang="ru">Оригинал Луиса Фадера</span></figcaption>
       </figure>
       <figure>
         <a class="sheet" href="bogatir.webp" aria-labelledby="lineal">
           <img src="bogatir.webp" alt="" width="1316" height="1042">
         </a>
-        <figcaption id="lineal"><span class="es" lang="es">Versión lineal de la lección</span><span class="ru" lang="ru">Линейный рисунок из урока</span></figcaption>
+        <figcaption id="lineal"><span class="es" lang="es">Versión lineal de la lección</span><span class="en" lang="en">Line version from the lesson</span><span class="ru" lang="ru">Линейный рисунок из урока</span></figcaption>
       </figure>
     </div>
   </main>

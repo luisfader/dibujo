@@ -1,9 +1,11 @@
 # Luis Fader Arte
 
-Sitio para aprender a dibujar paso a paso, para principiantes, en español y ruso.
+Sitio para aprender a dibujar paso a paso, para principiantes, en español, inglés y ruso.
 Cada vez que se presiona **Siguiente** aparece una nueva línea, animada del punto A al punto B.
 
-Сайт для обучения рисунку шаг за шагом для начинающих, на испанском и русском языках.
+A site for learning to draw step by step, for beginners, in Spanish, English and Russian.
+
+Сайт для обучения рисунку шаг за шагом для начинающих, на испанском, английском и русском языках.
 
 ## Temas
 
@@ -22,7 +24,7 @@ Cada vez que se presiona **Siguiente** aparece una nueva línea, animada del pun
 - **→**, **espacio**, **PageDown** o el presentador (clicker): siguiente paso
 - **←**: paso anterior · **R**: repetir el paso · **F**: pantalla completa · **G**: cuadrícula (sin cuadrícula, 4×3 u 8×6)
 - Hacer clic en el dibujo también avanza.
-- Velocidad: 0.5×, 1× o 2×. Idioma: español o ruso (se recuerda la elección; por defecto, el idioma del navegador).
+- Velocidad: 0.5×, 1× o 2×. Idioma: español, inglés o ruso (se recuerda la elección; por defecto, el idioma del navegador).
 - En español se tutea; en ruso se trata de «вы».
 
 ## Ver el sitio
@@ -50,6 +52,14 @@ Las lecciones están en `js/lessons.js`. El lienzo mide 800 × 600. Cada lecció
 
 Las líneas nuevas aparecen en color terracota y pasan a grafito en el paso siguiente.
 
+### Inglés
+
+La traducción de las lecciones está en `js/en.js`: cada texto en español va con su versión en inglés. En una lección nueva puedes añadirla ahí o escribirla en la propia lección: `{ es: '…', en: '…', ru: '…' }`. Si falta, se muestra el español. Para ver qué textos quedan sin traducir:
+
+```
+python3 tools/ingles.py
+```
+
 ## Instalar como aplicación
 
 El sitio es una app instalable (PWA): botón «Instalar app» arriba, funciona sin internet. Si añades o cambias archivos, regenera la lista de la app:
@@ -74,4 +84,5 @@ python3 tools/miniaturas.py
 - `js/geometry.js`: formas (líneas, elipses, rayados, sombras)
 - `js/lessons.js`: contenido de las lecciones (módulos 01–04)
 - `js/paisajes.js`: módulo 05, paisajes (trazo orgánico generado)
+- `js/en.js`: traducción al inglés de las lecciones
 - `js/app.js`: animación, navegación e idiomas
