@@ -50,7 +50,11 @@ Las lecciones están en `js/lessons.js`. El lienzo mide 800 × 600. Cada lecció
 }
 ```
 
-Las líneas nuevas aparecen en color terracota y pasan a grafito en el paso siguiente.
+El rojo es el color del esquema: las guías que luego se borran salen en rojo y las líneas definitivas, en grafito.
+
+### Esquema en rojo
+
+Cada dibujo empieza por un esquema lineal en rojo, y encima va todo lo demás. Ese esquema está en `js/esquema.js`: para cada lección se indica después de qué paso aparece y qué líneas de la lección repite en rojo. También puede llevar curvas propias. Cada línea roja se borra sola cuando ya está su línea definitiva. Al añadir una lección, añade también su esquema ahí; si insertas o quitas pasos, revisa sus números.
 
 ### Inglés
 
@@ -84,5 +88,6 @@ python3 tools/miniaturas.py
 - `js/geometry.js`: formas (líneas, elipses, rayados, sombras)
 - `js/lessons.js`: contenido de las lecciones (módulos 01–04)
 - `js/paisajes.js`: módulo 05, paisajes (trazo orgánico generado)
+- `js/esquema.js`: esquema en rojo con el que empieza cada dibujo
 - `js/en.js`: traducción al inglés de las lecciones
 - `js/app.js`: animación, navegación e idiomas
