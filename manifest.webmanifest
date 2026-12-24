@@ -1,7 +1,7 @@
 {
   "name": "Luis Fader Arte · Dibujo para principiantes",
   "short_name": "Luis Fader Arte",
-  "description": "Lecciones de dibujo paso a paso, en español y ruso. Уроки рисунка шаг за шагом.",
+  "description": "Lecciones de dibujo paso a paso, en español, inglés y ruso. Step-by-step drawing lessons. Уроки рисунка шаг за шагом.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -93,7 +93,7 @@
 
   // ---- puntos, etiquetas y rellenos --------------------------------------
   function dot(x, y, o) { return Object.assign({ type: 'dot', kind: 'dot', x, y }, o || {}); }
-  // text: 'A' o { es, ru }. o.to = [x, y] dibuja una línea hasta el detalle.
+  // text: 'A' o { es, en, ru }. o.to = [x, y] dibuja una línea hasta el detalle.
   function label(x, y, text, o) {
     o = o || {};
     const lbl = Object.assign({ type: 'label', kind: 'label', x, y, text }, o);

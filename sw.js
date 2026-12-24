@@ -1,5 +1,5 @@
 /* Luis Fader Arte — service worker (generado por tools/sw.py). Permite usar la app sin internet. */
-const CACHE = 'lfa-bc633ec564';
+const CACHE = 'lfa-0614b3d926';
 const FILES = [
   './',
   'index.html',
@@ -9,6 +9,7 @@ const FILES = [
   'js/app.js',
   'js/bogatir-data.js',
   'js/bogatir.js',
+  'js/en.js',
   'js/eugenia-data.js',
   'js/eugenia.js',
   'js/fernando.js',
