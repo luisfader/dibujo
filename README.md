@@ -16,7 +16,7 @@ A site for learning to draw step by step, for beginners, in Spanish, English and
 | 03 · Figura y fondo | ¿Qué es figura y fondo? · El jarrón de Rubin |
 | 04 · Naturaleza muerta | La manzana · Bodegón: jarra y manzana |
 | 05 · Paisaje | El mar y la isla · Lago, bosque y montañas · El desierto · Siberia en invierno · El puente de Rialto |
-| 06 · Retrato (avanzado) | Una sonrisa · Miguel de Cervantes · Natalia en Venecia · Tatiana · El bogatir · Luciana · Eugenia · Jana junto a la puerta · Retrato de Fernando · Sofía de frente |
+| 06 · Retrato (avanzado) | Una sonrisa · Miguel de Cervantes · Natalia en Venecia · Tatiana · El bogatir · Luciana · Eugenia · Jana junto a la puerta · Retrato de Fernando · Hombre con sintetizador · Sofía de frente |
 | 07 · Color | Sofía en acuarela · El Principito y la rosa · El zorro de fuego · La matrioshka |
 
 ## Uso en clase
@@ -54,7 +54,7 @@ El rojo es el color del esquema: las guías que luego se borran salen en rojo y 
 
 ### Esquema en rojo
 
-Cada dibujo empieza por un esquema lineal en rojo, y encima va todo lo demás. Ese esquema está en `js/esquema.js`: para cada lección se indica después de qué paso aparece y qué líneas de la lección repite en rojo. También puede llevar curvas propias. Cada línea roja se borra sola cuando ya está su línea definitiva. Al añadir una lección, añade también su esquema ahí; si insertas o quitas pasos, revisa sus números.
+Cada dibujo empieza por un esquema lineal en rojo, y encima va todo lo demás. Ese esquema está en `js/esquema.js`: para cada lección se indica después de qué paso aparece y qué líneas de la lección repite en rojo. También puede llevar curvas propias. Cada línea roja se borra sola cuando ya está su línea definitiva. Al añadir una lección, añade también su esquema ahí (o en sus propios pasos, como `js/hombre-sintetizador.js`); si insertas o quitas pasos, revisa sus números.
 
 ### Inglés
 
