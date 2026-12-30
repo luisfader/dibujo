@@ -402,7 +402,7 @@
     { tras: 4, texto: 'retratoF', de: '8 9 10 15 16 17 18' }
   ],
   'mujer-dragon': [
-    { tras: 9, texto: 'dragonS', de: '10 11 12:0 14 15 18 19:0 20:0,5 21 22' }
+    { tras: 9, texto: 'dragonS', de: '10 11 12:0 14 15 18 19:0 20:0,44 21 22' }
   ],
   zorro: [
     { tras: 4, texto: 'zorro', de: '5 7 8 10 13 14 16 17 18 20 21 22' }

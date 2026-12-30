@@ -94,14 +94,14 @@
       'The woman’s face: the forehead hides behind the dragon, the nose stands out slightly and the jaw rises in a clean curve to the ear.',
       'Лицо женщины: лоб скрывается за драконом, нос немного выступает, а челюсть чистой дугой поднимается к уху.',
       lineas('cara'));
-  add('Los ojos están cerrados: solo un arco grueso y unas pestañas cortas. Encima, la ceja, más ancha al principio. Del otro ojo se ve apenas el borde.',
-      'The eyes are closed: just a thick arc and a few short lashes. Above, the eyebrow, wider at the start. Only the edge of the other eye is visible.',
-      'Глаза закрыты: только плотная дуга и несколько коротких ресниц. Выше — бровь, шире в начале. От другого глаза виден лишь край.',
-      [...negro('ojoF cejaF'), ...lineas('ojos', 3000)]);
-  add('La nariz se resuelve con el orificio y la aleta. En la boca, dibuja primero la línea entre los labios y sube la comisura: es una sonrisa tranquila.',
-      'The nose needs only the nostril and its wing. For the mouth, draw the line between the lips first and raise the corner: it is a calm smile.',
-      'Для носа достаточно ноздри и крыла. Во рту сначала проведите линию между губами и поднимите уголок: это спокойная улыбка.',
-      [...negro('narizF bocaF'), ...lineas('nariz boca', 3000)]);
+  add('El ojo está cerrado: un arco que engrosa hacia fuera, con pestañas finas y curvas. La ceja se hace con pelitos cortos, sin contorno. Del otro ojo se ve solo una línea pequeña junto al dragón.',
+      'The eye is closed: an arc that thickens outward, with fine, curved lashes. Build the eyebrow with short hairs, without an outline. Of the other eye you see only a small line beside the dragon.',
+      'Глаз закрыт: дуга, которая утолщается к внешнему краю, с тонкими изогнутыми ресницами. Бровь рисуйте короткими волосками, без контура. От другого глаза видна лишь небольшая линия рядом с драконом.',
+      lineas('ojos', 6000));
+  add('La nariz se resuelve con el orificio y una aleta muy suave. En la boca, dibuja primero la línea entre los labios y sube la comisura: es una sonrisa tranquila. El labio de abajo queda abierto y el de arriba lleva rayitas finas.',
+      'The nose needs only the nostril and a very soft wing. For the mouth, draw the line between the lips first and raise the corner: it is a calm smile. Leave the lower lip open and add fine lines to the upper one.',
+      'Для носа достаточно ноздри и очень мягкого крыла. Для рта сначала проведите линию между губами и поднимите уголок: это спокойная улыбка. Нижнюю губу оставьте незамкнутой, а на верхней сделайте тонкие штрихи.',
+      [...negro('narizF'), ...lineas('nariz boca labio', 5000)]);
   add('El contorno del pelo cubre la cabeza y cae detrás del hombro. Un mechón cruza la frente y deja ver la oreja.',
       'The outline of the hair covers the head and falls behind the shoulder. A lock crosses the forehead and leaves the ear visible.',
       'Контур волос покрывает голову и падает за плечо. Прядь пересекает лоб и оставляет ухо открытым.',
@@ -156,9 +156,9 @@
       'The grain of the horns: long lines that follow the curve from base to tip.',
       'Бороздки на рогах: длинные линии, которые следуют изгибу от основания к кончику.',
       lineas('vetas'));
-  add('Los mechones del pelo. Todas las líneas nacen arriba, en la raya, rodean la oreja y caen juntas por la espalda.',
-      'The locks of hair. All the lines start at the top, at the parting, go around the ear and fall together down the back.',
-      'Пряди волос. Все линии начинаются вверху, у пробора, огибают ухо и вместе спадают на спину.',
+  add('Los mechones del pelo. Todas las líneas nacen arriba, en la raya, rodean la oreja y caen en ondas sobre el hombro.',
+      'The locks of hair. All the lines start at the top, at the parting, go around the ear and fall in waves over the shoulder.',
+      'Пряди волос. Все линии начинаются вверху, у пробора, огибают ухо и волнами спадают на плечо.',
       lineas('mechones', 7000));
   add('Las uñas, los pliegues de los dedos y los nudillos. Son líneas muy cortas: si pones demasiadas, las manos envejecen.',
       'The nails, the creases of the fingers and the knuckles. They are very short lines: if you add too many, the hands look old.',
@@ -194,9 +194,9 @@
       'Fill the dress with parallel lines, all in the same direction. Place them closer together in the lower part and it will look darker.',
       'Платье заполняется параллельными линиями в одном направлении. Внизу проводите их чаще — там станет темнее.',
       lineas('rayado_v rayado_v2', 7000));
-  add('La sombra de los pliegues de la manga, con rayas cortas bajo cada curva. Después, unas pocas en el cuello y bajo la nariz.',
-      'The shadow of the sleeve folds, with short lines under each curve. Then just a few on the neck and under the nose.',
-      'Тень складок рукава — короткие штрихи под каждой дугой. Затем немного на шее и под носом.',
+  add('La sombra de los pliegues de la manga, con rayas cortas bajo cada curva. Después, unas pocas muy finas en el cuello, justo bajo la mandíbula.',
+      'The shadow of the sleeve folds, with short lines under each curve. Then just a few very fine ones on the neck, right under the jaw.',
+      'Тень складок рукава — короткие штрихи под каждой дугой. Затем несколько очень тонких на шее, сразу под челюстью.',
       lineas('rayado_m rayado_c', 8000));
   add('Repasa en negro el rectángulo del principio y mira el dibujo de lejos: la cara clara de la mujer debe destacar junto a las escamas. ¡Fírmalo!',
       'Go over the first rectangle in black and look at the drawing from a distance: the woman’s light face should stand out beside the scales. Sign it!',
