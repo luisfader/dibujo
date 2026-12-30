@@ -611,7 +611,7 @@
   }
 
   // Los pasos se construyen la primera vez que se necesitan
-  const lazy = (o, build) => { let s = null; Object.defineProperty(o, 'steps', { get: () => s || (s = build()), enumerable: true }); return o; };
+  const lazy = (o, build) => { let s = null; Object.defineProperty(o, 'steps', { get: () => s || (s = build()), enumerable: true, configurable: true }); return o; };
 
   window.MODULES.push({
     id: 'paisaje', n: '05', title: { es: 'Paisaje', ru: 'Пейзаж' },

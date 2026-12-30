@@ -296,8 +296,8 @@
     id: 'zorro', module: 'color',
     title: { es: 'El zorro de fuego', ru: 'Огненный лисёнок' },
     intro: {
-      es: 'Primero dibuja el zorro completo con lápiz HB. En el paso 24 tendrás el dibujo lineal listo para colorear. Prepara amarillo, naranja, rojo, marrón, gris y negro.',
-      ru: 'Сначала нарисуйте лисёнка карандашом HB. На шаге 24 линейный рисунок будет готов. Для раскрашивания приготовьте жёлтый, оранжевый, красный, коричневый, серый и чёрный карандаши.'
+      es: 'Primero dibuja el zorro completo con lápiz HB. En el paso 25 tendrás el dibujo lineal listo para colorear. Prepara amarillo, naranja, rojo, marrón, gris y negro.',
+      ru: 'Сначала нарисуйте лисёнка карандашом HB. На шаге 25 линейный рисунок будет готов. Для раскрашивания приготовьте жёлтый, оранжевый, красный, коричневый, серый и чёрный карандаши.'
     },
     ink: { src: 'img/zorro.webp', x, y, width: 512 * scale, height: 539 * scale, color: true, foreground: true },
     paper: '#fff',

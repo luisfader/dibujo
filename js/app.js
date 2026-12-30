@@ -34,6 +34,7 @@
 
     erasedAt(steps, item, k, limit) {
       for (let j = k + 1; j <= limit; j++) {
+        if (item.hasta === j) return j;
         const er = steps[j - 1].erase;
         if (!er) continue;
         if (er.includes(item.kind) || (item.id && er.includes(item.id))) return j;
@@ -96,9 +97,8 @@
       return mask;
     }
 
-    create(item, isCur) {
+    create(item) {
       const kind = item.kind || 'main';
-      const isNew = isCur && /^(main|guide|hidden|dot)$/.test(kind) ? ' is-new' : '';
       let n;
       if (kind === 'trace') {
         const paint = item.type === 'fill'
@@ -107,11 +107,11 @@
               'stroke-width': item.width, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
         n = mk('path', { d: item.d, ...paint });
       }
-      else if (item.type === 'dot') n = mk('circle', { cx: item.x, cy: item.y, r: item.r || 5, class: 'dot' + isNew });
+      else if (item.type === 'dot') n = mk('circle', { cx: item.x, cy: item.y, r: item.r || 5, class: 'dot' });
       else if (item.type === 'label') n = this.label(item);
       else if (item.type === 'fill') n = mk('path', { d: item.d, class: 'f f-' + kind, 'fill-rule': 'evenodd' });
       else {
-        n = mk('path', { d: item.d, class: 's s-' + kind + (item.light ? ' light' : '') + (item.dark ? ' dark' : '') + isNew });
+        n = mk('path', { d: item.d, class: 's s-' + kind + (item.light ? ' light' : '') + (item.dark ? ' dark' : '') });
         if (item.width) n.style.strokeWidth = item.width;
       }
       if (item.color) {
@@ -150,7 +150,7 @@
         else if (kind === 'leader') { e.dur = 380; e.lag = 300; }
         else if (item.dur) { e.dur = item.dur; e.lag = item.dur + 60; }
         else { e.dur = clamp(len / 0.42, 380, 2600); e.lag = e.dur + 140; }
-        e.tip = /^(main|guide|hidden|trace)$/.test(kind) && item.tip !== false;
+        e.tip = /^(main|guide|hidden|trace|esquema)$/.test(kind) && item.tip !== false;
       } else {
         node.style.opacity = 0;
         e.dur = item.dur ?? (type === 'fill' ? 750 : type === 'dot' ? 280 : 450);
@@ -173,6 +173,9 @@
         const { x, y, width, height, underlay } = lesson.ink;
         root.append(mk('image', { x, y, width, height, href: underlay }));
       }
+      // El esquema rojo queda debajo de las líneas definitivas.
+      const sketch = mk('g', { class: 'esquema' });
+      root.append(sketch);
       // Si el lápiz va encima, cada zona acabada cubre su boceto y su color base.
       const inkRoot = lesson.ink?.foreground ? mk('g') : root;
       const inkMask = lesson.ink && this.inkLayer(lesson.ink, inkRoot);
@@ -187,8 +190,13 @@
           if (this.opts.labels === false && (item.type === 'label' || item.kind === 'leader')) continue;
           const at = this.erasedAt(steps, item, k, stepIdx);
           if (at && (at < stepIdx || !animate)) continue;
-          const node = this.create(item, isCur && animate);
-          (item.kind === 'trace' ? inkMask : root).append(node);
+          const node = this.create(item);
+          // Las guías que se borran son construcción y van en rojo; las que se quedan son parte del dibujo.
+          if (item.kind === 'guide' && this.erasedAt(steps, item, k, steps.length)) {
+            node.classList.add('s-rojo');
+            node.style.stroke = '';
+          }
+          (item.kind === 'trace' ? inkMask : item.kind === 'esquema' ? sketch : root).append(node);
           if (isCur && animate) timeline.push(this.prep(node, item));
           if (at === stepIdx) erasing.push(node);
         }
@@ -201,6 +209,9 @@
       // muchos trazos de sombreado: se dibujan más juntos para que el paso no se haga eterno
       const nh = timeline.filter(e => e.kind === 'hatch').length;
       if (nh > 120) timeline.forEach(e => { if (e.kind === 'hatch') e.lag = Math.max(5, 3200 / nh); });
+      // el esquema entero se dibuja en unos segundos, aunque tenga muchas líneas
+      const total = timeline.reduce((s, e) => s + (e.kind === 'esquema' ? e.lag : 0), 0);
+      if (total > 9000) timeline.forEach(e => { if (e.kind === 'esquema') { e.lag *= 9000 / total; e.dur = Math.max(260, e.dur * 9000 / total); } });
       let t = erasing.length ? 480 : 90;
       for (const e of timeline) { e.start = t; t += e.lag; }
       const end = timeline.reduce((m, e) => Math.max(m, e.start + e.dur), erasing.length ? 450 : 0);
@@ -314,7 +325,7 @@
         <h2 class="section-title">${TI('Cómo funciona', 'How it works', 'Как это работает')}</h2>
         <ol class="how-list">
           <li><span class="num">1</span><div>${T({ es: 'Elige una lección.', en: 'Choose a lesson.', ru: 'Выберите урок.' })}</div></li>
-          <li><span class="num">2</span><div>${T({ es: 'Presiona «Siguiente» y mira cómo aparece cada línea, del punto A al punto B.', en: 'Press “Next” and watch each line appear, from point A to point B.', ru: 'Нажимайте «Далее» и смотрите, как появляется каждая линия — от точки A к точке B.' })}</div></li>
+          <li><span class="num">2</span><div>${T({ es: 'Presiona «Siguiente» y mira cómo aparece cada línea, del punto A al punto B. Primero, el esquema en rojo; encima, el dibujo definitivo.', en: 'Press “Next” and watch each line appear, from point A to point B. First the sketch in red; then the final drawing on top.', ru: 'Нажимайте «Далее» и смотрите, как появляется каждая линия — от точки A к точке B. Сначала красная схема, затем поверх неё — окончательный рисунок.' })}</div></li>
           <li><span class="num">3</span><div>${T({ es: 'Repite cada paso en tu hoja, a tu ritmo.', en: 'Repeat each step on your own sheet, at your own pace.', ru: 'Повторяйте каждый шаг на своём листе в своём темпе.' })}</div></li>
         </ol>
         <p class="teacher-tip">${T({

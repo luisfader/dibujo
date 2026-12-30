@@ -1675,8 +1675,8 @@ window.EN = {
   // zorro
   'El zorro de fuego':
     'The fire fox',
-  'Primero dibuja el zorro completo con lápiz HB. En el paso 24 tendrás el dibujo lineal listo para colorear. Prepara amarillo, naranja, rojo, marrón, gris y negro.':
-    'First draw the whole fox with an HB pencil. At step 24 you’ll have the line drawing ready to color. Get yellow, orange, red, brown, gray and black ready.',
+  'Primero dibuja el zorro completo con lápiz HB. En el paso 25 tendrás el dibujo lineal listo para colorear. Prepara amarillo, naranja, rojo, marrón, gris y negro.':
+    'First draw the whole fox with an HB pencil. At step 25 you’ll have the line drawing ready to color. Get yellow, orange, red, brown, gray and black ready.',
   'Dibujo lineal':
     'Line drawing',
   'Ver el lineal':

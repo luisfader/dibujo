@@ -8,7 +8,7 @@
   --muted: #8a8277;
   --line: #d8cdb9;
   --accent: #b4472b;
-  --accent-soft: #e3a28c;
+  --sketch: #d62f22;
   --display: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
   --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --radius: 10px;
@@ -94,12 +94,12 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; ma
 .s-hatch.light { opacity: .28; stroke-width: .9; }
 .s-hatch.dark { opacity: .85; stroke-width: 1.15; }
 .s-leader { stroke: var(--muted); stroke-width: 1; }
-.s-main.is-new, .s-hidden.is-new { stroke: var(--accent); }
-.s-guide.is-new { stroke: var(--accent-soft); stroke-width: 1.6; }
+/* el rojo queda reservado para el esquema: guías y líneas que luego se borran */
+.s-guide.s-rojo { stroke: var(--sketch); stroke-width: 1.5; opacity: .75; }
+.s-esquema { stroke: var(--sketch); stroke-width: 2; }
 .f-fill { fill: var(--ink); }
 .f-paper { fill: var(--sheet); }
 .dot { fill: var(--ink); }
-.dot.is-new { fill: var(--accent); }
 .lbl { font-family: var(--sans); font-size: 16px; font-weight: 600; fill: var(--ink-2); }
 .lbl-ru { font-weight: 500; font-style: italic; fill: var(--muted); }
 .lbl-pt { font-family: var(--display); font-size: 30px; font-style: italic; font-weight: 600; fill: var(--ink); }
