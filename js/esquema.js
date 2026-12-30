@@ -154,6 +154,11 @@
       en: 'Complete the red sketch of the fox, pressing lightly: the ears, the face, the eyes, the chest, the legs and the big tail. Then you will draw the final line on top.',
       ru: 'Дополните красную схему лисёнка, не нажимая на карандаш: уши, мордочка, глаза, грудь, лапы и большой хвост. Затем поверх вы проведёте окончательную линию.'
     },
+    pinguino: {
+      es: 'Completa el esquema rojo con el contorno del pingüino, sin apretar: el pico, la cabeza, las alas, el cuerpo y los pies. Después dibujarás encima la línea definitiva.',
+      en: 'Complete the red sketch with the outline of the penguin, pressing lightly: the beak, the head, the wings, the body and the feet. Then you will draw the final line on top.',
+      ru: 'Дополните красную схему контуром пингвина, не нажимая на карандаш: клюв, голова, крылья, туловище и лапы. Затем поверх вы проведёте окончательную линию.'
+    },
     matrioshka: {
       es: 'Completa el esquema rojo de la muñeca, sin apretar: el contorno, la cara, el pelo, el pañuelo, las mangas, el delantal y un círculo para cada rosa.',
       en: 'Complete the red sketch of the doll, pressing lightly: the outline, the face, the hair, the headscarf, the sleeves, the apron and a circle for each rose.',
@@ -393,6 +398,9 @@
   ],
   zorro: [
     { tras: 4, texto: 'zorro', de: '5 7 8 10 13 14 16 17 18 20 21 22' }
+  ],
+  pinguino: [
+    { tras: 6, texto: 'pinguino', de: '7 8 9 10 11 12 13 14' }
   ],
   matrioshka: [
     { tras: 3, texto: 'matrioshka', de: '4 5 6 7 8 11:0,1,2 12 13 14', trazos: [
