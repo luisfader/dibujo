@@ -99,6 +99,11 @@
       en: 'Complete the red sketch with the glasses and the features: eyebrows, eye, nose and mouth. Use simple lines, with no hatching. From here on you will draw everything else on top.',
       ru: 'Дополните красную схему очками и чертами лица: брови, глаз, нос и рот. Только простые линии, без штриховки. Дальше поверх схемы вы нарисуете всё остальное.'
     },
+    dragonS: {
+      es: 'Con todas las formas en su sitio, une el conjunto en un solo esquema rojo: el dragón, la cara, el pelo, las manos y el vestido. A partir de aquí dibujarás encima, en negro.',
+      en: 'With all the shapes in place, join everything into a single red sketch: the dragon, the face, the hair, the hands and the dress. From here on you will draw on top, in black.',
+      ru: 'Когда все формы на местах, объедините их в одну красную схему: дракон, лицо, волосы, руки и платье. Дальше вы будете рисовать поверх, чёрным.'
+    },
     vista: {
       es: 'Dibuja en rojo el esquema completo de esta vista con pocas líneas, sin apretar. Después repasarás cada parte con la línea definitiva.',
       en: 'Sketch this whole view in red with just a few lines, pressing lightly. Then you will go over each part with the final line.',
@@ -395,6 +400,9 @@
       [38, '350,440 385,453 424,458 465,450 505,428']
     ] },
     { tras: 4, texto: 'retratoF', de: '8 9 10 15 16 17 18' }
+  ],
+  'mujer-dragon': [
+    { tras: 9, texto: 'dragonS', de: '10 11 12:0 14 15 18 19:0 20:0,5 21 22' }
   ],
   zorro: [
     { tras: 4, texto: 'zorro', de: '5 7 8 10 13 14 16 17 18 20 21 22' }
