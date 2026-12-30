@@ -93,13 +93,13 @@
       'Go over the horns on top of the triangles, with smooth curves. Then the jagged outline of the back, behind them.',
       'Обведите рога поверх треугольников плавными кривыми. Затем — неровный контур спины позади.',
       lineas('cuernos dorso'));
-  add('La cara de la mujer: la frente se esconde detrás del dragón, la nariz sobresale un poco y la mandíbula sube en una curva limpia hasta la oreja.',
-      'The woman’s face: the forehead hides behind the dragon, the nose stands out slightly and the jaw rises in a clean curve to the ear.',
-      'Лицо женщины: лоб скрывается за драконом, нос немного выступает, а челюсть чистой дугой поднимается к уху.',
+  add('La cara de la mujer: la frente y el puente de la nariz se esconden detrás del dragón, la punta de la nariz asoma y la mandíbula sube en una curva limpia hasta la oreja.',
+      'The woman’s face: the forehead and the bridge of the nose hide behind the dragon, the tip of the nose peeks out and the jaw rises in a clean curve to the ear.',
+      'Лицо женщины: лоб и переносица скрываются за драконом, кончик носа выглядывает, а челюсть чистой дугой поднимается к уху.',
       lineas('cara'));
-  add('El ojo está cerrado: el párpado es una curva que cuelga, fina junto a la nariz y gruesa hacia fuera. Las pestañas salen de ella y se alargan en el extremo. La ceja es un arco suave que se afina. El otro ojo, junto al dragón, es igual pero más pequeño.',
-      'The eye is closed: the lid is a hanging curve, thin near the nose and thick toward the outside. The lashes grow from it and get longer at the outer end. The eyebrow is a soft arc that tapers. The other eye, beside the dragon, is the same but smaller.',
-      'Глаз закрыт: веко — провисающая дуга, тонкая у носа и толстая к внешнему краю. Ресницы растут из неё и удлиняются к концу. Бровь — мягкая дуга, которая постепенно утончается. Другой глаз, рядом с драконом, такой же, но меньше.',
+  add('El ojo está cerrado: el párpado es una curva que cuelga, fina junto a la nariz y gruesa hacia fuera. Las pestañas salen de ella y se alargan en el extremo. La ceja es un arco suave que se afina. El otro ojo no se dibuja: lo tapa la piel del dragón.',
+      'The eye is closed: the lid is a hanging curve, thin near the nose and thick toward the outside. The lashes grow from it and get longer at the outer end. The eyebrow is a soft arc that tapers. Don’t draw the other eye: the dragon’s skin covers it.',
+      'Глаз закрыт: веко — провисающая дуга, тонкая у носа и толстая к внешнему краю. Ресницы растут из неё и удлиняются к концу. Бровь — мягкая дуга, которая постепенно утончается. Второй глаз не рисуйте: его закрывает кожа дракона.',
       trazos('ojoF cejaF'));
   add('La nariz se resuelve con el orificio y una aleta muy suave. En la boca, dibuja primero la línea entre los labios y sube la comisura: es una sonrisa tranquila. El labio de abajo queda abierto y el de arriba lleva rayitas finas.',
       'The nose needs only the nostril and a very soft wing. For the mouth, draw the line between the lips first and raise the corner: it is a calm smile. Leave the lower lip open and add fine lines to the upper one.',
