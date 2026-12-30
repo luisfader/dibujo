@@ -18,6 +18,7 @@ A site for learning to draw step by step, for beginners, in Spanish, English and
 | 05 · Paisaje | El mar y la isla · Lago, bosque y montañas · El desierto · Siberia en invierno · El puente de Rialto |
 | 06 · Retrato (avanzado) | Una sonrisa · Miguel de Cervantes · Natalia en Venecia · Tatiana · El bogatir · Luciana · Eugenia · Jana junto a la puerta · Retrato de Fernando · Hombre con sintetizador · Mujer con dragón · Sofía de frente |
 | 07 · Color | Sofía en acuarela · El Principito y la rosa · El zorro de fuego · La matrioshka |
+| 08 · Animales | El pingüino |
 
 ## Uso en clase
 
@@ -88,6 +89,7 @@ python3 tools/miniaturas.py
 - `js/geometry.js`: formas (líneas, elipses, rayados, sombras)
 - `js/lessons.js`: contenido de las lecciones (módulos 01–04)
 - `js/paisajes.js`: módulo 05, paisajes (trazo orgánico generado)
+- `js/pinguino.js`: módulo 08, animales
 - `js/esquema.js`: esquema en rojo con el que empieza cada dibujo
 - `js/en.js`: traducción al inglés de las lecciones
 - `js/app.js`: animación, navegación e idiomas
