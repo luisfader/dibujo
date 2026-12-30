@@ -1,5 +1,5 @@
 /* Luis Fader Arte — service worker (generado por tools/sw.py). Permite usar la app sin internet. */
-const CACHE = 'lfa-b384c17962';
+const CACHE = 'lfa-6f51b5ca9a';
 const FILES = [
   './',
   'index.html',
@@ -23,6 +23,8 @@ const FILES = [
   'js/luciana.js',
   'js/matrioshka.js',
   'js/montana-lago.js',
+  'js/mujer-dragon-data.js',
+  'js/mujer-dragon.js',
   'js/natalia-data.js',
   'js/natalia.js',
   'js/natasha.js',
@@ -77,6 +79,7 @@ const FILES = [
   'img/lecciones/mar-isla.webp',
   'img/lecciones/matrioshka.webp',
   'img/lecciones/montana-y-lago.webp',
+  'img/lecciones/mujer-dragon.webp',
   'img/lecciones/nariz.webp',
   'img/lecciones/natalia.webp',
   'img/lecciones/natasha.webp',
@@ -95,6 +98,7 @@ const FILES = [
   'img/lecciones/zorro.webp',
   'img/luciana.webp',
   'img/matrioshka.webp',
+  'img/mujer-dragon.webp',
   'img/natalia.webp',
   'img/natasha.webp',
   'img/nina-capucha.webp',
