@@ -24,8 +24,10 @@
   };
   const negro = zonas => zonas.split(' ').map(z => fill(D[z].map(c => polyD(pares(c))).join(' ')));
 
-  // Trazos de contorno propio (párpados, pestañas, cejas): aparecen uno tras otro.
-  const trazos = zonas => zonas.split(' ').flatMap(z => D[z].map(c => fill(polyD(pares(c)), { dur: 260, lag: 150 })));
+  // Trazos de grosor variable (ojo, ceja, nariz, boca): una línea ancha que va
+  // descubriendo la forma exacta del trazo. [ancho, eje, contornos]
+  const pluma = zonas => zonas.split(' ').flatMap(z => D[z].map(([width, eje, cs]) =>
+    path(polyD(pares(eje), false), { width, clip: cs.map(c => polyD(pares(c))).join(' '), dur: 900 })));
 
   // ---- 1. Formas ----
   add('Primero, las formas. Dibuja un rectángulo vertical: será el borde de la escena. Todo este comienzo va en rojo y sin apretar.',
@@ -35,7 +37,7 @@
   add('La cabeza de la mujer es un óvalo inclinado hacia el dragón. Alrededor, otro óvalo más grande para el volumen del pelo.',
       'The woman’s head is an oval leaning toward the dragon. Around it, a larger oval for the volume of the hair.',
       'Голова женщины — овал, наклонённый к дракону. Вокруг — овал побольше для объёма волос.',
-      [curva('495,166 446,225 475,320 520,405 583,452 650,412 695,325 680,235 600,175', true),
+      [curva('495,166 446,225 475,320 515,395 573,442 640,405 692,325 680,235 600,175', true),
        curva('560,66 425,130 420,230 520,420 620,500 760,480 850,330 800,195 690,95', true)]);
   add('La cabeza del dragón es una cuña grande: ancha arriba, a la izquierda, y estrecha en el pico. La punta llega justo al pecho de la mujer.',
       'The dragon’s head is a big wedge: wide at the upper left and narrow at the beak. The tip reaches right to the woman’s chest.',
@@ -52,7 +54,7 @@
   add('Ahora, la geometría. En la cara de la mujer traza el eje, de la frente a la barbilla, y tres líneas paralelas: ojos, nariz y boca. Todas suben hacia la derecha.',
       'Now the geometry. On the woman’s face draw the axis, from forehead to chin, and three parallel lines: eyes, nose and mouth. They all rise to the right.',
       'Теперь — геометрия. На лице женщины проведите ось от лба к подбородку и три параллельные линии: глаза, нос и рот. Все они поднимаются вправо.',
-      [curva('495,166 497,260 512,350 545,410 583,452'), recta('462,325 690,228'), recta('498,366 695,300'), recta('522,406 670,350')]);
+      [curva('495,166 497,260 510,345 538,400 573,442'), recta('462,325 690,228'), recta('498,366 695,300'), recta('512,390 675,334')]);
   add('En el dragón, un círculo para el ojo y dos rectas: la que baja desde la ceja hasta la nariz y la de la boca. Las dos terminan cerca del pico.',
       'On the dragon, a circle for the eye and two straight lines: one running down from the brow to the nose, and the mouth line. Both end near the beak.',
       'У дракона — круг для глаза и две прямые: от брови к носу и линия рта. Обе заканчиваются возле клюва.',
@@ -97,14 +99,14 @@
       'The woman’s face: the forehead and the bridge of the nose hide behind the dragon, the tip of the nose peeks out and the jaw rises in a clean curve to the ear.',
       'Лицо женщины: лоб и переносица скрываются за драконом, кончик носа выглядывает, а челюсть чистой дугой поднимается к уху.',
       lineas('cara'));
-  add('El ojo está cerrado: el párpado es una curva que cuelga, fina junto a la nariz y gruesa hacia fuera. Las pestañas salen de ella y se alargan en el extremo. La ceja es un arco suave que se afina. El otro ojo no se dibuja: lo tapa la piel del dragón.',
-      'The eye is closed: the lid is a hanging curve, thin near the nose and thick toward the outside. The lashes grow from it and get longer at the outer end. The eyebrow is a soft arc that tapers. Don’t draw the other eye: the dragon’s skin covers it.',
-      'Глаз закрыт: веко — провисающая дуга, тонкая у носа и толстая к внешнему краю. Ресницы растут из неё и удлиняются к концу. Бровь — мягкая дуга, которая постепенно утончается. Второй глаз не рисуйте: его закрывает кожа дракона.',
-      trazos('ojoF cejaF'));
-  add('La nariz se resuelve con el orificio y una aleta muy suave. En la boca, dibuja primero la línea entre los labios y sube la comisura: es una sonrisa tranquila. El labio de abajo queda abierto y el de arriba lleva rayitas finas.',
-      'The nose needs only the nostril and a very soft wing. For the mouth, draw the line between the lips first and raise the corner: it is a calm smile. Leave the lower lip open and add fine lines to the upper one.',
-      'Для носа достаточно ноздри и очень мягкого крыла. Для рта сначала проведите линию между губами и поднимите уголок: это спокойная улыбка. Нижнюю губу оставьте незамкнутой, а на верхней сделайте тонкие штрихи.',
-      [...negro('narizF'), ...lineas('nariz boca labio', 5000)]);
+  add('El ojo está cerrado: el párpado es una curva que cuelga, fina junto a la nariz y gruesa hacia fuera. Las pestañas salen de ella y se alargan en el extremo. Encima, el pliegue del párpado, muy fino, y la ceja, un arco suave que se afina. El otro ojo no se dibuja: lo tapa la piel del dragón.',
+      'The eye is closed: the lid is a hanging curve, thin near the nose and thick toward the outside. The lashes grow from it and get longer at the outer end. Above it, the very fine crease of the eyelid and the eyebrow, a soft arc that tapers. Don’t draw the other eye: the dragon’s skin covers it.',
+      'Глаз закрыт: веко — провисающая дуга, тонкая у носа и толстая к внешнему краю. Ресницы растут из неё и удлиняются к концу. Выше — очень тонкая складка века и бровь, мягкая дуга, которая постепенно утончается. Второй глаз не рисуйте: его закрывает кожа дракона.',
+      pluma('pestanas parpado ceja'));
+  add('La nariz es pequeña: basta con el orificio y una aleta muy suave. En la boca, dibuja primero la línea entre los labios y sube la comisura: es una sonrisa tranquila. Los labios quedan blancos, y el de abajo, abierto hacia la comisura.',
+      'The nose is small: the nostril and a very soft wing are enough. For the mouth, draw the line between the lips first and raise the corner: it is a calm smile. Leave the lips white, and the lower one open toward the corner.',
+      'Нос маленький: достаточно ноздри и очень мягкого крыла. Для рта сначала проведите линию между губами и поднимите уголок: это спокойная улыбка. Губы оставьте белыми, а нижнюю — незамкнутой у уголка.',
+      pluma('nariz boca'));
   add('El contorno del pelo cubre la cabeza y cae detrás del hombro. Un mechón cruza la frente y deja ver la oreja.',
       'The outline of the hair covers the head and falls behind the shoulder. A lock crosses the forehead and leaves the ear visible.',
       'Контур волос покрывает голову и падает за плечо. Прядь пересекает лоб и оставляет ухо открытым.',
@@ -197,9 +199,9 @@
       'Fill the dress with parallel lines, all in the same direction. Place them closer together in the lower part and it will look darker.',
       'Платье заполняется параллельными линиями в одном направлении. Внизу проводите их чаще — там станет темнее.',
       lineas('rayado_v rayado_v2', 7000));
-  add('La sombra de los pliegues de la manga, con rayas cortas bajo cada curva. Después, unas pocas muy finas en el cuello, justo bajo la mandíbula.',
-      'The shadow of the sleeve folds, with short lines under each curve. Then just a few very fine ones on the neck, right under the jaw.',
-      'Тень складок рукава — короткие штрихи под каждой дугой. Затем несколько очень тонких на шее, сразу под челюстью.',
+  add('La sombra de los pliegues de la manga, con rayas cortas bajo cada curva. Después, unas pocas muy finas en el cuello, debajo de la oreja.',
+      'The shadow of the sleeve folds, with short lines under each curve. Then just a few very fine ones on the neck, below the ear.',
+      'Тень складок рукава — короткие штрихи под каждой дугой. Затем несколько очень тонких на шее, под ухом.',
       lineas('rayado_m rayado_c', 8000));
   add('Repasa en negro el rectángulo del principio y mira el dibujo de lejos: la cara clara de la mujer debe destacar junto a las escamas. ¡Fírmalo!',
       'Go over the first rectangle in black and look at the drawing from a distance: the woman’s light face should stand out beside the scales. Sign it!',
